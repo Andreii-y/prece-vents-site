@@ -1,7 +1,8 @@
-import { useState, useEffect } from 'react';
-import { motion, useScroll, useMotionValueEvent } from 'framer-motion';
-import { Button } from '@/components/ui/button';
-import { Hexagon } from 'lucide-react';
+import { useState } from "react";
+import { motion, useScroll, useMotionValueEvent } from "framer-motion";
+import { Button } from "@/components/ui/button";
+
+import Logo from "../../../../../attached_assets/generated_images/e-vents logo (no bg).png";
 
 export function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -14,40 +15,45 @@ export function Navbar() {
   const scrollTo = (id: string) => {
     const element = document.getElementById(id);
     if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
+      element.scrollIntoView({ behavior: "smooth" });
     }
   };
 
   return (
     <motion.header
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        isScrolled 
-          ? 'bg-dark-teal/90 backdrop-blur-md border-b border-white/10 py-3 shadow-lg' 
-          : 'bg-transparent py-5'
+        isScrolled
+          ? "bg-dark-teal/90 backdrop-blur-md border-b border-white/10 py-3 shadow-lg"
+          : "bg-transparent py-5"
       }`}
       initial={{ y: -100 }}
       animate={{ y: 0 }}
       transition={{ duration: 0.5 }}
     >
       <div className="container mx-auto px-4 md:px-6 flex items-center justify-between">
-        {/* Logo */}
-        <div 
-          className="flex items-center gap-2 cursor-pointer"
-          onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+        {/* Logo Section */}
+        <div
+          className="flex items-center gap-3 cursor-pointer"
+          onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
         >
-          <Hexagon className={`w-8 h-8 ${isScrolled ? 'text-gold' : 'text-white'} fill-current`} />
-          <div className={`font-display font-bold text-xl tracking-tight ${isScrolled ? 'text-white' : 'text-white'}`}>
-            PREC<span className={isScrolled ? 'text-gold' : 'text-gold'}>2026</span>
-          </div>
+          {/* Logo Image with filter to make the icon pure white */}
+          <img
+            src={Logo}
+            alt="e-vents logo"
+            className="w-8 h-8 object-contain brightness-0 invert"
+          />
+          <span className="font-display font-bold text-xl tracking-tight text-white">
+            e-vents
+          </span>
         </div>
 
         {/* Desktop Nav */}
         <nav className="hidden md:flex items-center gap-8">
           {[
-            { label: 'Event Details', id: 'about' },
-            { label: 'Speakers', id: 'speakers' },
-            { label: 'Sponsors', id: 'sponsors' },
-            { label: 'Gallery', id: 'gallery' },
+            { label: "Event Details", id: "about" },
+            { label: "Speakers", id: "speakers" },
+            { label: "Sponsors", id: "sponsors" },
+            { label: "Gallery", id: "gallery" },
           ].map((item) => (
             <button
               key={item.id}
@@ -60,8 +66,8 @@ export function Navbar() {
         </nav>
 
         {/* CTA */}
-        <Button 
-          onClick={() => scrollTo('register')}
+        <Button
+          onClick={() => scrollTo("register")}
           className="bg-gold hover:bg-gold/90 text-foreground font-bold border-none shadow-[0_0_15px_rgba(245,185,66,0.3)] transition-all hover:shadow-[0_0_20px_rgba(245,185,66,0.5)]"
         >
           Register Now
