@@ -1,0 +1,24 @@
+import { Navbar } from '@/components/layout/Navbar';
+import { Footer } from '@/components/layout/Footer';
+import { Hero } from '@/components/sections/Hero';
+import { Registration } from '@/components/sections/Registration';
+import { Speakers } from '@/components/sections/Speakers';
+import { Sponsors } from '@/components/sections/Sponsors';
+import { Gallery } from '@/components/sections/Gallery';
+
+export default function Home() {
+  return (
+    <div className="min-h-screen bg-background text-foreground flex flex-col">
+      <Navbar />
+      <main className="flex-1">
+        <Hero />
+        <div id="about" className="sr-only">About section anchor</div>
+        <Registration />
+        <Speakers />
+        <Sponsors />
+        <Gallery />
+      </main>
+      <Footer />
+    </div>
+  );
+}

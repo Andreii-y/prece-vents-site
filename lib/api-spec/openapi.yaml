@@ -3,13 +3,15 @@ info:
   # Do not change the title, if the title changes, the import paths will be broken
   title: Api
   version: 0.1.0
-  description: API specification
+  description: API specification for PREC 2026 event landing site
 servers:
   - url: /api
     description: Base API path
 tags:
   - name: health
     description: Health operations
+  - name: registrations
+    description: Event registration operations
 paths:
   /healthz:
     get:
@@ -24,6 +26,69 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/HealthStatus"
+
+  /register:
+    post:
+      operationId: createRegistration
+      tags: [registrations]
+      summary: Submit event registration
+      description: Validates and stores a registration submission for PREC 2026
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/RegistrationInput"
+      responses:
+        "201":
+          description: Registration submitted successfully
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Registration"
+        "400":
+          description: Validation error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "409":
+          description: Email already registered
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+  /registrations:
+    get:
+      operationId: listRegistrations
+      tags: [registrations]
+      summary: List all registrations
+      description: Returns all registration submissions for internal review. NOTE — add authentication before exposing publicly.
+      responses:
+        "200":
+          description: List of registrations
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Registration"
+
+  /registrations/stats:
+    get:
+      operationId: getRegistrationStats
+      tags: [registrations]
+      summary: Get registration statistics
+      description: Returns aggregate counts by inquiry type and total registrations
+      responses:
+        "200":
+          description: Registration statistics
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/RegistrationStats"
+
 components:
   schemas:
     HealthStatus:
@@ -34,3 +99,96 @@ components:
       required:
         - status
 
+    RegistrationInput:
+      type: object
+      required:
+        - prescreen_answer
+        - full_name
+        - job_title
+        - company_name
+        - email
+        - mobile_number
+        - inquiry_type
+      properties:
+        prescreen_answer:
+          type: string
+          enum: [yes, no, planning]
+          description: Does your company currently use renewable energy?
+        full_name:
+          type: string
+          minLength: 2
+        job_title:
+          type: string
+          minLength: 1
+        company_name:
+          type: string
+          minLength: 1
+        email:
+          type: string
+        mobile_number:
+          type: string
+          minLength: 7
+        inquiry_type:
+          type: string
+          enum: [attendee, sponsor, exhibitor, speaker]
+
+    Registration:
+      type: object
+      required:
+        - id
+        - prescreen_answer
+        - full_name
+        - job_title
+        - company_name
+        - email
+        - mobile_number
+        - inquiry_type
+        - created_at
+      properties:
+        id:
+          type: number
+        prescreen_answer:
+          type: string
+          enum: [yes, no, planning]
+        full_name:
+          type: string
+        job_title:
+          type: string
+        company_name:
+          type: string
+        email:
+          type: string
+        mobile_number:
+          type: string
+        inquiry_type:
+          type: string
+          enum: [attendee, sponsor, exhibitor, speaker]
+        created_at:
+          type: string
+          format: date-time
+
+    RegistrationStats:
+      type: object
+      required:
+        - total
+        - by_inquiry_type
+        - by_prescreen_answer
+      properties:
+        total:
+          type: number
+        by_inquiry_type:
+          type: object
+          additionalProperties:
+            type: number
+        by_prescreen_answer:
+          type: object
+          additionalProperties:
+            type: number
+
+    ErrorResponse:
+      type: object
+      required:
+        - error
+      properties:
+        error:
+          type: string

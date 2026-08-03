@@ -1,0 +1,28 @@
+kind = "web"
+previewPath = "/"
+title = "PREC 2026 Event Landing Page"
+description = "Single-page event landing site for the 4th Philippine Renewable Energy Conference & Exhibition 2026 (Oct 28-29, Manila). Features a hero, live countdown timer, registration form that submits to the backend API, speakers/sponsors grids, past events gallery with lightbox, and a footer. Fully responsive, mobile-first."
+version = "1.0.0"
+id = "artifacts/prec-landing"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 20980
+
+[services.development]
+run = "pnpm --filter @workspace/prec-landing run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/prec-landing", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/prec-landing/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "20980"
+BASE_PATH = "/"
