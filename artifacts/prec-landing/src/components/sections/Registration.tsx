@@ -12,7 +12,7 @@ import { useQueryClient } from "@tanstack/react-query";
 import { useToast } from "@/hooks/use-toast";
 
 // Relative import to access the poster asset
-import RegistrationPoster from "../../../../../attached_assets/generated_images/PHR.jpg";
+import RegistrationPoster from "../../../../../attached_assets/generated_images/PHR (with date).png";
 
 import {
   Form,
@@ -93,13 +93,13 @@ function CountdownTimer() {
   ];
 
   return (
-    <div className="flex flex-wrap gap-4 mt-4">
+    <div className="flex flex-wrap justify-center gap-4 sm:gap-6 mt-4">
       {timeBlocks.map((block) => (
         <div key={block.label} className="flex flex-col items-center">
-          <div className="w-20 h-24 bg-white rounded-lg shadow-sm border border-border flex items-center justify-center relative overflow-hidden group">
+          <div className="w-24 h-28 md:w-28 md:h-32 bg-white rounded-lg shadow-sm border border-border flex items-center justify-center relative overflow-hidden group">
             <div className="absolute inset-0 bg-gradient-to-b from-transparent to-black/5 pointer-events-none" />
             <div className="absolute top-1/2 left-0 right-0 h-px bg-border/50 pointer-events-none" />
-            <span className="text-4xl font-display font-bold text-dark-teal tabular-nums">
+            <span className="text-5xl md:text-6xl font-display font-bold text-dark-teal tabular-nums">
               {block.value.toString().padStart(2, "0")}
             </span>
           </div>
@@ -185,7 +185,7 @@ export function Registration() {
             </div>
 
             <div className="pt-8 border-t border-border">
-              <h3 className="text-sm font-bold text-muted-foreground uppercase tracking-wider mb-2">
+              <h3 className="text-sm font-bold text-muted-foreground uppercase tracking-wider mb-2 text-center">
                 Starts In
               </h3>
               <CountdownTimer />

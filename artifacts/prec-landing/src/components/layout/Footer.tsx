@@ -1,11 +1,12 @@
-import { Hexagon, Mail, Phone, MapPin, Linkedin, Facebook, Twitter } from 'lucide-react';
+import { Mail, Phone, MapPin, Linkedin, Facebook, Twitter } from "lucide-react";
+import Logo from "../../../../../attached_assets/generated_images/e-vents logo (no bg).png";
 
 export function Footer() {
   const scrollTo = (id: string, e: React.MouseEvent) => {
     e.preventDefault();
     const element = document.getElementById(id);
     if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
+      element.scrollIntoView({ behavior: "smooth" });
     }
   };
 
@@ -13,26 +14,39 @@ export function Footer() {
     <footer className="bg-[#1A1A1A] text-white pt-20 pb-10 border-t-4 border-gold">
       <div className="container mx-auto px-4 md:px-6">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-12 mb-16">
-          
           {/* Left: Branding */}
           <div>
             <div className="flex items-center gap-2 mb-6">
-              <Hexagon className="w-8 h-8 text-gold fill-current" />
+              <img
+                src={Logo}
+                alt="e-vents logo"
+                className="w-8 h-8 object-contain brightness-0 invert"
+              />
               <div className="font-display font-bold text-xl tracking-tight">
-                PREC<span className="text-gold">2026</span>
+                e-vents
               </div>
             </div>
             <p className="text-white/60 mb-6 max-w-sm">
-              The premier gathering for renewable energy professionals, policymakers, and innovators in Southeast Asia.
+              The premier gathering for renewable energy professionals,
+              policymakers, and innovators in Southeast Asia.
             </p>
             <div className="flex gap-4">
-              <a href="#" className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-gold hover:text-[#1A1A1A] transition-colors">
+              <a
+                href="#"
+                className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-gold hover:text-[#1A1A1A] transition-colors"
+              >
                 <Twitter className="w-4 h-4" />
               </a>
-              <a href="#" className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-gold hover:text-[#1A1A1A] transition-colors">
+              <a
+                href="#"
+                className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-gold hover:text-[#1A1A1A] transition-colors"
+              >
                 <Linkedin className="w-4 h-4" />
               </a>
-              <a href="#" className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-gold hover:text-[#1A1A1A] transition-colors">
+              <a
+                href="#"
+                className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-gold hover:text-[#1A1A1A] transition-colors"
+              >
                 <Facebook className="w-4 h-4" />
               </a>
             </div>
@@ -40,56 +54,114 @@ export function Footer() {
 
           {/* Center: Quick Links */}
           <div className="md:px-8">
-            <h4 className="font-display font-bold text-lg mb-6 uppercase tracking-wider">Quick Links</h4>
+            <h4 className="font-display font-bold text-lg mb-6 uppercase tracking-wider">
+              Quick Links
+            </h4>
             <ul className="space-y-4 text-white/60">
               <li>
-                <a href="#about" onClick={(e) => scrollTo('about', e)} className="hover:text-gold transition-colors">About the Event</a>
+                <a
+                  href="#about"
+                  onClick={(e) => scrollTo("about", e)}
+                  className="hover:text-gold transition-colors"
+                >
+                  About the Event
+                </a>
               </li>
               <li>
-                <a href="#speakers" onClick={(e) => scrollTo('speakers', e)} className="hover:text-gold transition-colors">Featured Speakers</a>
+                <a
+                  href="#speakers"
+                  onClick={(e) => scrollTo("speakers", e)}
+                  className="hover:text-gold transition-colors"
+                >
+                  Featured Speakers
+                </a>
               </li>
               <li>
-                <a href="#sponsors" onClick={(e) => scrollTo('sponsors', e)} className="hover:text-gold transition-colors">Sponsors & Partners</a>
+                <a
+                  href="#sponsors"
+                  onClick={(e) => scrollTo("sponsors", e)}
+                  className="hover:text-gold transition-colors"
+                >
+                  Sponsors & Partners
+                </a>
               </li>
               <li>
-                <a href="#gallery" onClick={(e) => scrollTo('gallery', e)} className="hover:text-gold transition-colors">Past Gallery</a>
+                <a
+                  href="#gallery"
+                  onClick={(e) => scrollTo("gallery", e)}
+                  className="hover:text-gold transition-colors"
+                >
+                  Past Gallery
+                </a>
               </li>
               <li>
-                <a href="#register" onClick={(e) => scrollTo('register', e)} className="hover:text-gold transition-colors text-gold">Register Now</a>
+                <a
+                  href="#register"
+                  onClick={(e) => scrollTo("register", e)}
+                  className="hover:text-gold transition-colors text-gold"
+                >
+                  Register Now
+                </a>
               </li>
             </ul>
           </div>
 
           {/* Right: Contact */}
           <div>
-            <h4 className="font-display font-bold text-lg mb-6 uppercase tracking-wider">Contact Us</h4>
+            <h4 className="font-display font-bold text-lg mb-6 uppercase tracking-wider">
+              Contact Us
+            </h4>
             <div className="space-y-4 text-white/60">
-              <p className="font-medium text-white/90">e-vents Philippines Events Team</p>
+              <p className="font-medium text-white/90">
+                e-vents Philippines Events Team
+              </p>
               <div className="flex items-start gap-3">
                 <Mail className="w-5 h-5 text-gold shrink-0 mt-0.5" />
-                <a href="mailto:info@e-vents.ph" className="hover:text-white transition-colors">info@e-vents.ph</a>
+                <a
+                  href="mailto:info@e-vents.ph"
+                  className="hover:text-white transition-colors"
+                >
+                  info@e-vents.ph
+                </a>
               </div>
               <div className="flex items-start gap-3">
                 <Phone className="w-5 h-5 text-gold shrink-0 mt-0.5" />
-                <a href="tel:+6328XXXXXXX" className="hover:text-white transition-colors">+63 2 8XXX XXXX</a>
+                <a
+                  href="tel:+6328XXXXXXX"
+                  className="hover:text-white transition-colors"
+                >
+                  +63 2 8XXX XXXX
+                </a>
               </div>
               <div className="flex items-start gap-3">
                 <MapPin className="w-5 h-5 text-gold shrink-0 mt-0.5" />
                 <span>
-                  SMX Convention Center<br />
-                  Seashell Lane, Mall of Asia Complex<br />
+                  SMX Convention Center
+                  <br />
+                  Seashell Lane, Mall of Asia Complex
+                  <br />
                   Pasay City, 1300 Philippines
                 </span>
               </div>
             </div>
           </div>
-          
         </div>
 
         <div className="pt-8 border-t border-white/10 flex flex-col md:flex-row justify-between items-center gap-4 text-sm text-white/40">
-          <p>&copy; {new Date().getFullYear()} 4th Philippine Renewable Energy Conference. All rights reserved.</p>
           <p>
-            Powered by <a href="https://e-vents.ph" target="_blank" rel="noopener noreferrer" className="text-gold hover:underline">e-vents.ph</a>
+            &copy; {new Date().getFullYear()} 4th Philippine Renewable Energy
+            Conference. All rights reserved.
+          </p>
+          <p>
+            Powered by{" "}
+            <a
+              href="https://e-vents.ph"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-gold hover:underline"
+            >
+              e-vents.ph
+            </a>
           </p>
         </div>
       </div>

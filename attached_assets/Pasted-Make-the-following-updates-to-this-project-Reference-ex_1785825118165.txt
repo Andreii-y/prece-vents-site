@@ -1,0 +1,168 @@
+Make the following updates to this project. Reference exact files below.
+
+═══════════════════════════════════════════════════════════
+1. MAKE THE COUNTDOWN TIMER BIGGER AND CENTER IT
+═══════════════════════════════════════════════════════════
+File: artifacts/prec-landing/src/components/sections/Registration.tsx
+Component: CountdownTimer (around line 55-113)
+
+- Increase the size of each time block: change the block div from
+  "w-20 h-24" to something like "w-24 h-28 md:w-28 md:h-32", and bump the
+  number text from "text-4xl" to "text-5xl md:text-6xl" so it reads clearly
+  bigger without overwhelming the layout.
+- Center the row of blocks: the wrapping div currently is
+  "flex flex-wrap gap-4 mt-4" — add "justify-center" (and increase the gap
+  slightly, e.g. "gap-4 sm:gap-6") so the four blocks sit centered under the
+  poster image rather than left-aligned.
+- Also center the "Starts In" label above it (the h3 with
+  "text-sm font-bold text-muted-foreground uppercase tracking-wider mb-2")
+  by adding "text-center" so the label and timer align visually.
+- Keep everything else (the poster image above it, the registration form on
+  the right column) exactly where it is — don't touch that layout.
+
+═══════════════════════════════════════════════════════════
+2. EMAIL NOTIFICATIONS ON NEW REGISTRATION
+═══════════════════════════════════════════════════════════
+File: artifacts/api-server/src/routes/registrations.ts
+Route: POST /register (around line 15-58)
+
+Goal: whenever someone successfully registers, send a notification email to
+our team (not the registrant) so we know a new signup came in.
+
+Implementation:
+- Add the "resend" npm package (https://resend.com) to
+  artifacts/api-server/package.json — it's the simplest transactional email
+  API for Node/Express and has a free tier (100 emails/day), so no Replit
+  paid plan or credit card is needed to get started.
+- Add two new Replit Secrets (environment variables) instead of hardcoding
+  anything:
+  - RESEND_API_KEY — the API key from a Resend account
+  - NOTIFY_EMAILS — a comma-separated list of recipient emails, e.g.
+    "PLACEHOLDER_RENEWABLE_EMAIL@e-vents.ph,rj@e-vents.ph"
+- In the POST /register handler, after the registration is successfully
+  inserted into the database (after the `db.insert(...).returning()` call
+  and before the response is sent), send an email via Resend to every
+  address in NOTIFY_EMAILS. Subject line like:
+  "New PhREC 2026 Registration: {full_name} ({inquiry_type})"
+  Body should include: full name, job title, company name, email, mobile
+  number, inquiry type, and the renewable-energy pre-screen answer.
+- Wrap the email send in a try/catch so that if the email fails to send
+  (bad API key, rate limit, etc.), it does NOT block or fail the
+  registration itself — log the error with req.log.error and still return
+  the successful 201 response to the user. Registrations must never be lost
+  just because an email failed.
+- Document the two new env vars in replit.md under "Required env" so future
+  sessions know they need to be set.
+
+Note for me (the developer): I need to replace PLACEHOLDER_RENEWABLE_EMAIL
+above with our actual event inbox address before this goes live — I'll set
+the real NOTIFY_EMAILS value directly in Replit Secrets, not in the code.
+
+═══════════════════════════════════════════════════════════
+3. SPONSORS SECTION — REMOVE TIERS, MATCH E-VENTS.PH STYLE
+═══════════════════════════════════════════════════════════
+File: artifacts/prec-landing/src/components/sections/Sponsors.tsx
+
+Reference: https://e-vents.ph/ "Partners & Sponsors" section — it's a single
+unified logo grid with no tier labels (no Platinum/Gold/Silver distinction),
+just one continuous responsive grid of all partner/sponsor logos at a
+consistent size.
+
+Changes:
+- Merge the `sponsors.platinum`, `sponsors.gold`, and `sponsors.silver`
+  arrays into a single flat array (e.g. `partners`), combining all the
+  entries into one list.
+- Remove the three separate `<motion.div>` blocks for Platinum/Gold/Silver
+  (currently around lines 85-127) and replace with ONE grid section, no tier
+  heading above it — just the section heading ("Sponsors & Exhibitors" or
+  similar) and the grid below.
+- Use a single consistent card size for all logos in `LogoPlaceholder`
+  (drop the platinum/gold/silver height differences — pick one size, e.g.
+  h-28, for everything) since e-vents.ph doesn't visually rank its partners.
+- Grid should be responsive: something like
+  "grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-6" to comfortably fit
+  a larger flat list of logos the way e-vents.ph does.
+- Completely REMOVE the "Media Partners & Supporters" section at the bottom
+  (currently lines 129-144, the `mediaPartners` array and its
+  `motion.div` block) — delete it entirely, not just hide it.
+
+═══════════════════════════════════════════════════════════
+4. GALLERY — MOVE BEHIND A "PAST EVENTS" BUTTON, USE REAL PHOTOS
+═══════════════════════════════════════════════════════════
+File: artifacts/prec-landing/src/components/sections/Gallery.tsx
+
+Currently the gallery grid renders inline and is always visible. Change this
+so the section shows a heading, a short line of copy, and one interactive
+"View Past Events" button. Clicking it opens the existing lightbox/grid
+experience (reuse the current lightbox component and logic — don't rebuild
+it, just gate the grid behind the button) as a modal/dialog using the
+shadcn/ui Dialog component already available in
+artifacts/prec-landing/src/components/ui/dialog.tsx.
+
+- Replace the always-visible grid (currently rendered directly in the
+  section) with: a centered "View Past Events" button styled consistently
+  with the site's gold/teal palette. On click, open a Dialog containing the
+  same grid-of-photos-with-lightbox-on-click behavior that already exists.
+- Keep the existing lightbox (prev/next/escape/click-to-close) working
+  exactly as it does now, just nested inside the Dialog instead of the
+  page section.
+
+Replace the placeholder gallery images with these real photos from past
+Philippine Renewable Energy Conference events (hosted by e-vents.ph — fetch
+and use these directly as the image sources):
+
+https://e-vents.ph/wp-content/uploads/2025/05/2022-Philippine-Renewable-Energy-Virtual-Conference-01.jpg
+https://e-vents.ph/wp-content/uploads/2025/05/2022-Philippine-Renewable-Energy-Virtual-Conference-02.jpg
+https://e-vents.ph/wp-content/uploads/2025/05/2022-Philippine-Renewable-Energy-Virtual-Conference-03.jpg
+https://e-vents.ph/wp-content/uploads/2025/05/2022-Philippine-Renewable-Energy-Virtual-Conference-04.png
+https://e-vents.ph/wp-content/uploads/2025/05/2022-Philippine-Renewable-Energy-Virtual-Conference-05.png
+https://e-vents.ph/wp-content/uploads/2025/05/2022-Philippine-Renewable-Energy-Virtual-Conference-06.png
+https://e-vents.ph/wp-content/uploads/2025/05/2022-Philippine-Renewable-Energy-Virtual-Conference-07.png
+https://e-vents.ph/wp-content/uploads/2025/05/2022-Philippine-Renewable-Energy-Virtual-Conference-08.png
+https://e-vents.ph/wp-content/uploads/2025/05/2022-Philippine-Renewable-Energy-Virtual-Conference-09.png
+https://e-vents.ph/wp-content/uploads/2025/05/2022-Philippine-Renewable-Energy-Virtual-Conference-10.png
+
+Use 6-10 of these (pick a clean number for the grid) with alt text like
+"Philippine Renewable Energy Conference — Past Event Highlights". If any of
+these URLs fail to load when fetched, fall back to the current placeholder
+gallery images rather than leaving broken image tags.
+
+═══════════════════════════════════════════════════════════
+5. FOOTER — REPLACE PLACEHOLDER HEXAGON ICON WITH THE REAL LOGO
+═══════════════════════════════════════════════════════════
+File: artifacts/prec-landing/src/components/layout/Footer.tsx
+
+Right now the branding block (around line 26-31) uses the lucide-react
+`Hexagon` icon as a placeholder logo:
+
+  <Hexagon className="w-8 h-8 text-gold fill-current" />
+
+Replace it with the actual e-vents logo image — the same diamond/spiral
+"e" mark already used in the Navbar (imported there from
+attached_assets/generated_images/e-vents logo (no bg).png). Use that same
+image file here instead of the Hexagon icon:
+
+  <img
+    src={Logo}
+    alt="e-vents logo"
+    className="w-8 h-8 object-contain"
+  />
+
+(Import it the same way Navbar.tsx does: a relative import of
+`../../../../../attached_assets/generated_images/e-vents logo (no bg).png`.)
+Since the footer background is dark charcoal (#1A1A1A) and the logo is a
+black mark, apply the same white-filter treatment Navbar.tsx uses
+(`brightness-0 invert`) so it's visible against the dark background — check
+Navbar.tsx's implementation and match it exactly for consistency. Remove the
+now-unused `Hexagon` import from lucide-react at the top of the file if
+nothing else in Footer.tsx still uses it.
+
+═══════════════════════════════════════════════════════════
+GENERAL
+═══════════════════════════════════════════════════════════
+- Keep all color usage on the existing CSS variables defined in
+  artifacts/prec-landing/src/index.css — don't hardcode new hex values.
+- After making these changes, update replit.md's "Where things live" and
+  "Architecture Decisions" sections briefly to reflect: unified sponsor
+  grid (no tiers), gallery-behind-a-button pattern, the new email
+  notification step + its two required env vars, and the footer logo swap.

@@ -1,10 +1,10 @@
 import { Router, type IRouter } from "express";
 import { db, registrationsTable } from "@workspace/db";
 import { sql } from "drizzle-orm";
+import { Resend } from "resend";
 import {
   CreateRegistrationBody,
   CreateRegistrationResponse,
-  ListRegistrationsResponseItem,
   ListRegistrationsResponse,
   GetRegistrationStatsResponse,
 } from "@workspace/api-zod";
@@ -49,6 +49,52 @@ router.post("/register", async (req, res): Promise<void> => {
     .returning();
 
   req.log.info({ id: inserted.id, inquiry_type: inserted.inquiry_type }, "New registration");
+
+  // Send notification email — fire-and-forget, never block the 201 response
+  const resendApiKey = process.env["RESEND_API_KEY"];
+  const notifyEmails = process.env["NOTIFY_EMAILS"];
+
+  if (resendApiKey && notifyEmails) {
+    const recipients = notifyEmails.split(",").map((e) => e.trim()).filter(Boolean);
+
+    if (recipients.length > 0) {
+      try {
+        const resend = new Resend(resendApiKey);
+        const prescreenLabel =
+          inserted.prescreen_answer === "yes"
+            ? "Yes"
+            : inserted.prescreen_answer === "no"
+              ? "No"
+              : "Planning to";
+
+        await resend.emails.send({
+          from: "PREC 2026 Registrations <onboarding@resend.dev>",
+          to: recipients,
+          subject: `New PhREC 2026 Registration: ${inserted.full_name} (${inserted.inquiry_type})`,
+          html: `
+            <h2>New Registration — 4th Philippine Renewable Energy Conference 2026</h2>
+            <table cellpadding="8" style="border-collapse:collapse;font-family:sans-serif;font-size:14px;">
+              <tr><td><strong>Full Name</strong></td><td>${inserted.full_name}</td></tr>
+              <tr><td><strong>Job Title</strong></td><td>${inserted.job_title}</td></tr>
+              <tr><td><strong>Company</strong></td><td>${inserted.company_name}</td></tr>
+              <tr><td><strong>Email</strong></td><td>${inserted.email}</td></tr>
+              <tr><td><strong>Mobile</strong></td><td>${inserted.mobile_number}</td></tr>
+              <tr><td><strong>Type of Inquiry</strong></td><td style="text-transform:capitalize">${inserted.inquiry_type}</td></tr>
+              <tr><td><strong>Uses Renewable Energy?</strong></td><td>${prescreenLabel}</td></tr>
+              <tr><td><strong>Registered At</strong></td><td>${inserted.created_at.toISOString()}</td></tr>
+            </table>
+          `,
+        });
+
+        req.log.info({ id: inserted.id, recipients }, "Notification email sent");
+      } catch (emailErr) {
+        // Never fail the registration because of an email error
+        req.log.error({ err: emailErr, id: inserted.id }, "Failed to send notification email");
+      }
+    }
+  } else {
+    req.log.debug("RESEND_API_KEY or NOTIFY_EMAILS not set — skipping notification email");
+  }
 
   const validated = CreateRegistrationResponse.parse({
     ...inserted,

@@ -1,13 +1,13 @@
-import { motion } from 'framer-motion';
-import { Button } from '@/components/ui/button';
-import { Calendar, MapPin, ArrowRight } from 'lucide-react';
-import heroBg from '@assets/generated_images/hero-bg.jpg';
+import { motion } from "framer-motion";
+import { Button } from "@/components/ui/button";
+import { Calendar, MapPin, ArrowRight } from "lucide-react";
+import heroBg from "@assets/generated_images/hero-bg.jpg";
 
 export function Hero() {
   const scrollTo = (id: string) => {
     const element = document.getElementById(id);
     if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
+      element.scrollIntoView({ behavior: "smooth" });
     }
   };
 
@@ -15,9 +15,9 @@ export function Hero() {
     <section className="relative min-h-[100dvh] flex items-center justify-center pt-20 overflow-hidden bg-dark-teal">
       {/* Background Image with Overlay */}
       <div className="absolute inset-0 z-0">
-        <img 
-          src={heroBg} 
-          alt="Philippine Renewable Energy Conference" 
+        <img
+          src={heroBg}
+          alt="Philippine Renewable Energy Conference"
           className="w-full h-full object-cover object-center opacity-40 mix-blend-overlay"
         />
         <div className="absolute inset-0 bg-gradient-to-b from-dark-teal/80 via-dark-teal/60 to-dark-teal/95" />
@@ -39,29 +39,31 @@ export function Hero() {
             Upcoming Event
           </motion.div>
 
-          <motion.h1 
+          <motion.h1
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.2 }}
             className="text-4xl md:text-6xl lg:text-7xl font-display font-bold text-white leading-tight md:leading-tight lg:leading-tight mb-6"
           >
-            4th Philippine <br className="hidden md:block" />
+            The 4th Philippine <br className="hidden md:block" />
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-secondary to-sky-blue">
               Renewable Energy
-            </span> <br className="hidden md:block" />
+            </span>{" "}
+            <br className="hidden md:block" />
             Conference & Exhibition
           </motion.h1>
 
-          <motion.p 
+          <motion.p
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.3 }}
             className="text-lg md:text-xl text-white/80 max-w-2xl mx-auto mb-10"
           >
-            Join industry leaders, policymakers, and innovators as we power the future of Southeast Asia's sustainable energy landscape.
+            Empowering the Philippines' renewable energy movement through
+            impactful events, conferences, and exhibitions.
           </motion.p>
 
-          <motion.div 
+          <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.4 }}
@@ -74,27 +76,27 @@ export function Hero() {
             <div className="hidden sm:block w-1.5 h-1.5 rounded-full bg-white/30" />
             <div className="flex items-center gap-2">
               <MapPin className="w-5 h-5 text-gold" />
-              <span className="font-medium">SMX Convention Center, Manila</span>
+              <span className="font-medium">Manila, Philippines</span>
             </div>
           </motion.div>
 
-          <motion.div 
+          <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.5 }}
             className="flex flex-col sm:flex-row items-center justify-center gap-4"
           >
-            <Button 
+            <Button
               size="lg"
-              onClick={() => scrollTo('register')}
+              onClick={() => scrollTo("register")}
               className="w-full sm:w-auto bg-gold hover:bg-gold/90 text-foreground font-bold h-14 px-8 text-lg"
             >
               Register Now
             </Button>
-            <Button 
+            <Button
               size="lg"
               variant="outline"
-              onClick={() => scrollTo('speakers')}
+              onClick={() => scrollTo("speakers")}
               className="w-full sm:w-auto bg-white/5 border-white/20 text-white hover:bg-white/10 hover:text-white h-14 px-8 text-lg group"
             >
               Learn More
