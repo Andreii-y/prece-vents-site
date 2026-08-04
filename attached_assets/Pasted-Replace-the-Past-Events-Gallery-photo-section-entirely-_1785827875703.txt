@@ -1,0 +1,57 @@
+Replace the "Past Events Gallery" photo section entirely with a "Past Events"
+list section, matching the past events listed on https://e-vents.ph/.
+
+File: artifacts/prec-landing/src/components/sections/Gallery.tsx
+(rename this file to PastEvents.tsx, and rename the exported component from
+`Gallery` to `PastEvents`)
+
+Remove all the photo-grid/lightbox/Dialog logic entirely — that's no longer
+needed. Replace it with a simple section listing these past e-vents.ph
+events (name, date where available, and a link out to the actual event page,
+opening in a new tab):
+
+1. The Smart City Convention Philippines 2026 — June 1-2, 2026
+   https://e-vents.ph/the-smart-city-convention-philippines-2026/
+2. The 3rd Philippine Renewable Energy Conference — 2025
+   https://e-vents.ph/the-3rd-philippine-renewable-energy-conference-2025/
+3. The 2nd Philippine Renewable Energy Virtual Conference
+   https://e-vents.ph/the-2nd-philippine-renewable-energy-virtual-conference/
+4. The Road to Economic Recovery Virtual Conference — Jul 1, 2021
+   https://e-vents.ph/the-road-to-economic-recovery-virtual-conference/
+5. The Philippine Renewable Energy Conference — November 18-19, 2021
+   https://e-vents.ph/the-philippine-renewable-energy-virtual-conference/
+6. The Philippine Smart Buildings Virtual Conference — April 2022
+   https://e-vents.ph/the-philippine-smart-buildings-virtual-conference/
+
+Design direction:
+- Section id stays "gallery" for now so existing nav anchors keep working
+  (see note below on renaming that too).
+- Same dark-teal background treatment and hex-pattern overlay as the
+  current section, for visual consistency with the rest of the page.
+- Heading: "Past Events" with a short line of supporting copy (e.g. "A look
+  at previous conferences and exhibitions hosted by e-vents Philippines.").
+- List each past event as a card or row: event name (bold), the date
+  underneath in smaller muted text (omit the date line entirely for #3,
+  since no date was listed on the source site), and a "View Event" link/
+  button with an external-link icon (lucide-react `ExternalLink`) that opens
+  the URL in a new tab via target="_blank" rel="noopener noreferrer".
+- Cards should have a hover state (border or background shift) consistent
+  with how other cards on the site behave (see Sponsors.tsx LogoPlaceholder
+  for the existing hover pattern) — bg-white/5 with hover:bg-white/10 or
+  similar, since this section has a dark background.
+- Responsive: single column on mobile, 2 columns on tablet/desktop is fine
+  given there are only 6 items.
+
+Update all references from "Gallery" to "PastEvents" / from "Past Gallery"
+to "Past Events" so labels stay consistent across the site:
+- artifacts/prec-landing/src/pages/Home.tsx — update the import and JSX
+  usage from `<Gallery />` to `<PastEvents />`
+- artifacts/prec-landing/src/components/layout/Navbar.tsx (line ~56) —
+  change the nav item label from "Gallery" to "Past Events"
+- artifacts/prec-landing/src/components/layout/Footer.tsx (line ~90-94) —
+  change the Quick Links label from "Past Gallery" to "Past Events"
+
+Both the Navbar and Footer links scroll to id="gallery" — keep that id as-is
+on the new section so those links don't break, or if you rename the id to
+"past-events" for clarity, update both scrollTo("gallery") references to
+scrollTo("past-events") to match. Pick one and keep it consistent.

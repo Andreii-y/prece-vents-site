@@ -1,27 +1,15 @@
-import { useState, useEffect } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { X, ChevronLeft, ChevronRight, Maximize2, Images } from 'lucide-react';
+import { useState, useEffect } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import { X, ChevronLeft, ChevronRight, Maximize2, Images } from "lucide-react";
 import {
   Dialog,
   DialogContent,
   DialogHeader,
   DialogTitle,
-} from '@/components/ui/dialog';
-import { Button } from '@/components/ui/button';
+} from "@/components/ui/dialog";
+import { Button } from "@/components/ui/button";
 
 const images = [
-  {
-    src: "https://e-vents.ph/wp-content/uploads/2025/05/2022-Philippine-Renewable-Energy-Virtual-Conference-01.jpg",
-    alt: "Philippine Renewable Energy Conference — Past Event Highlights",
-  },
-  {
-    src: "https://e-vents.ph/wp-content/uploads/2025/05/2022-Philippine-Renewable-Energy-Virtual-Conference-02.jpg",
-    alt: "Philippine Renewable Energy Conference — Past Event Highlights",
-  },
-  {
-    src: "https://e-vents.ph/wp-content/uploads/2025/05/2022-Philippine-Renewable-Energy-Virtual-Conference-03.jpg",
-    alt: "Philippine Renewable Energy Conference — Past Event Highlights",
-  },
   {
     src: "https://e-vents.ph/wp-content/uploads/2025/05/2022-Philippine-Renewable-Energy-Virtual-Conference-04.png",
     alt: "Philippine Renewable Energy Conference — Past Event Highlights",
@@ -110,12 +98,12 @@ export function Gallery() {
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (selectedIndex === null) return;
-      if (e.key === 'Escape') closeLightbox();
-      if (e.key === 'ArrowLeft') goToPrevious();
-      if (e.key === 'ArrowRight') goToNext();
+      if (e.key === "Escape") closeLightbox();
+      if (e.key === "ArrowLeft") goToPrevious();
+      if (e.key === "ArrowRight") goToNext();
     };
-    window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
   }, [selectedIndex]);
 
   return (
@@ -125,9 +113,12 @@ export function Gallery() {
       <div className="container mx-auto px-4 md:px-6 relative z-10">
         <div className="flex flex-col items-center text-center gap-6">
           <div>
-            <h2 className="text-3xl md:text-5xl font-display font-bold mb-4">Past Events Gallery</h2>
+            <h2 className="text-3xl md:text-5xl font-display font-bold mb-4">
+              Past Events Gallery
+            </h2>
             <p className="text-lg text-white/80 max-w-2xl mx-auto">
-              A look back at the moments that shaped the renewable energy discourse in Southeast Asia.
+              A look back at the moments that shaped the renewable energy
+              discourse in Southeast Asia.
             </p>
           </div>
 
@@ -146,7 +137,9 @@ export function Gallery() {
       <Dialog open={dialogOpen} onOpenChange={setDialogOpen}>
         <DialogContent className="max-w-6xl w-full max-h-[90vh] overflow-y-auto">
           <DialogHeader>
-            <DialogTitle className="font-display text-2xl">Past Events Gallery</DialogTitle>
+            <DialogTitle className="font-display text-2xl">
+              Past Events Gallery
+            </DialogTitle>
           </DialogHeader>
           <GalleryGrid onOpen={openLightbox} />
         </DialogContent>
@@ -164,7 +157,10 @@ export function Gallery() {
           >
             <button
               className="absolute top-6 right-6 text-white/70 hover:text-white transition-colors p-2 z-[201]"
-              onClick={(e) => { e.stopPropagation(); closeLightbox(); }}
+              onClick={(e) => {
+                e.stopPropagation();
+                closeLightbox();
+              }}
             >
               <X className="w-8 h-8" />
             </button>

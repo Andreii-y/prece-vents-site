@@ -87,11 +87,11 @@ export function Footer() {
               </li>
               <li>
                 <a
-                  href="#gallery"
-                  onClick={(e) => scrollTo("gallery", e)}
+                  href="#past-events"
+                  onClick={(e) => scrollTo("past-events", e)}
                   className="hover:text-gold transition-colors"
                 >
-                  Past Gallery
+                  Past Events
                 </a>
               </li>
               <li>

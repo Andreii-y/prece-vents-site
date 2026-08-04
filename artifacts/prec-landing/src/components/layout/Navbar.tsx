@@ -53,7 +53,7 @@ export function Navbar() {
             { label: "Event Details", id: "about" },
             { label: "Speakers", id: "speakers" },
             { label: "Sponsors", id: "sponsors" },
-            { label: "Gallery", id: "gallery" },
+            { label: "Past Events", id: "past-events" },
           ].map((item) => (
             <button
               key={item.id}

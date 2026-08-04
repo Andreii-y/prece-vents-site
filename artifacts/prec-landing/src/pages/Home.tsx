@@ -4,7 +4,7 @@ import { Hero } from '@/components/sections/Hero';
 import { Registration } from '@/components/sections/Registration';
 import { Speakers } from '@/components/sections/Speakers';
 import { Sponsors } from '@/components/sections/Sponsors';
-import { Gallery } from '@/components/sections/Gallery';
+import { PastEvents } from '@/components/sections/PastEvents';
 
 export default function Home() {
   return (
@@ -16,7 +16,7 @@ export default function Home() {
         <Registration />
         <Speakers />
         <Sponsors />
-        <Gallery />
+        <PastEvents />
       </main>
       <Footer />
     </div>
