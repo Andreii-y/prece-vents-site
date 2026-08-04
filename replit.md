@@ -57,12 +57,30 @@ A single-page event landing site and backend for the **4th Philippine Renewable 
 
 `prescreen_answer` (yes/no/planning), `full_name`, `job_title`, `company_name`, `email` (unique), `mobile_number`, `inquiry_type` (attendee/sponsor/exhibitor/speaker), `created_at`
 
+## Email Notifications
+
+On each successful registration, the API server sends a notification email via **Resend** (non-blocking — never fails the 201 response).
+
+- `RESEND_API_KEY` — Resend API key (secret)
+- `NOTIFY_EMAILS` — comma-separated recipient addresses, e.g. `events@e-vents.ph,rj@e-vents.ph` (secret)
+
+Both env vars are optional; if either is absent, email is silently skipped and a debug log is emitted.
+
+## Sponsors / Partners
+
+All sponsors are in a single flat `partners[]` array in `Sponsors.tsx` — no Platinum/Gold/Silver tiers. Rendered as a uniform `grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5` with equal `h-28` cards. There is no separate Media Partners section.
+
+## Gallery
+
+The past-events grid is hidden behind a **"View Past Events"** button that opens a shadcn `Dialog`. Inside the dialog, 10 real images are served directly from `e-vents.ph/wp-content/uploads/2025/05/2022-Philippine-Renewable-Energy-Virtual-Conference-0{1-10}.(jpg|png)`. A fullscreen lightbox (keyboard + click navigation) renders above the dialog at `z-[200]`.
+
 ## Architecture Decisions
 
 - All CSS color tokens live in `src/index.css` CSS custom properties — never hardcoded inline — so minor brand tweaks are a single-file change.
 - The registrations endpoint deduplicates on email (case-insensitive) and returns 409 on duplicate.
 - `GET /api/registrations` intentionally has no auth for now; the code comment marks where auth middleware should be added.
 - Zod v4 methods (`zod.int()`, `zod.email()`) are not available in the workspace's Zod v3 catalog. Use `type: number` (not `type: integer`) and omit `format: email` in the OpenAPI spec to avoid Orval generating unsupported validators.
+- Footer and Navbar logos both use `<img src={Logo} className="brightness-0 invert" />` — same asset path `attached_assets/generated_images/e-vents logo (no bg).png`.
 
 ## User Preferences
 
