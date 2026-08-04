@@ -50,7 +50,7 @@ export function Hero() {
               Renewable Energy
             </span>{" "}
             <br className="hidden md:block" />
-            Conference & Exhibition
+            Conference & Exhibition 2026
           </motion.h1>
 
           <motion.p
@@ -59,7 +59,7 @@ export function Hero() {
             transition={{ duration: 0.6, delay: 0.3 }}
             className="text-lg md:text-xl text-white/80 max-w-2xl mx-auto mb-10"
           >
-            Empowering the Philippines' renewable energy movement through
+            EmPOWERing the Philippines' renewable energy movement through
             impactful events, conferences, and exhibitions.
           </motion.p>
 

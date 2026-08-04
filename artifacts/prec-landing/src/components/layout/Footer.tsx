@@ -1,4 +1,12 @@
-import { Mail, Phone, MapPin, Linkedin, Facebook, Twitter } from "lucide-react";
+import {
+  Mail,
+  Phone,
+  MapPin,
+  Linkedin,
+  Facebook,
+  Twitter,
+  User,
+} from "lucide-react";
 import Logo from "../../../../../attached_assets/generated_images/e-vents logo (no bg).png";
 
 export function Footer() {
@@ -112,36 +120,44 @@ export function Footer() {
               Contact Us
             </h4>
             <div className="space-y-4 text-white/60">
-              <p className="font-medium text-white/90">
-                e-vents Philippines Events Team
-              </p>
+              <p className="font-medium text-white/90">e-vents Events Team</p>
               <div className="flex items-start gap-3">
-                <Mail className="w-5 h-5 text-gold shrink-0 mt-0.5" />
-                <a
-                  href="mailto:info@e-vents.ph"
-                  className="hover:text-white transition-colors"
-                >
-                  info@e-vents.ph
-                </a>
+                <User className="w-5 h-5 text-gold shrink-0 mt-0.5" />
+                <div>
+                  <p className="text-white/90 font-medium">Pau Buenaventura</p>
+                  <p className="text-white/50 text-sm">Marketing Manager</p>
+                </div>
               </div>
               <div className="flex items-start gap-3">
                 <Phone className="w-5 h-5 text-gold shrink-0 mt-0.5" />
                 <a
-                  href="tel:+6328XXXXXXX"
+                  href="tel:+639686047774"
                   className="hover:text-white transition-colors"
                 >
-                  +63 2 8XXX XXXX
+                  0968 604 7774
+                </a>
+              </div>
+              <div className="flex items-start gap-3">
+                <Mail className="w-5 h-5 text-gold shrink-0 mt-0.5" />
+                <a
+                  href="mailto:renewableenergyconference@e-vents.ph"
+                  className="hover:text-white transition-colors"
+                >
+                  renewableenergyconference@e-vents.ph
+                </a>
+              </div>
+              <div className="flex items-start gap-3">
+                <Mail className="w-5 h-5 text-gold shrink-0 mt-0.5" />
+                <a
+                  href="mailto:rj@e-vents.ph"
+                  className="hover:text-white transition-colors"
+                >
+                  rj@e-vents.ph
                 </a>
               </div>
               <div className="flex items-start gap-3">
                 <MapPin className="w-5 h-5 text-gold shrink-0 mt-0.5" />
-                <span>
-                  SMX Convention Center
-                  <br />
-                  Seashell Lane, Mall of Asia Complex
-                  <br />
-                  Pasay City, 1300 Philippines
-                </span>
+                <span>Manila, Philippines</span>
               </div>
             </div>
           </div>
