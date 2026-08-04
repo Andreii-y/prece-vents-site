@@ -35,8 +35,9 @@ export function Footer() {
               </div>
             </div>
             <p className="text-white/60 mb-6 max-w-sm">
-              The premier gathering for renewable energy professionals,
-              policymakers, and innovators in Southeast Asia.
+              E-vents is a fully Filipino-owned company with team of event
+              organizers, and producers, with extensive experience managing
+              events in all major venues across the country.
             </p>
             <div className="flex gap-4">
               <a

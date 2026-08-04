@@ -3,34 +3,19 @@ import { ExternalLink } from 'lucide-react';
 
 const events = [
   {
-    name: "The Smart City Convention Philippines 2026",
-    date: "June 1–2, 2026",
-    url: "https://e-vents.ph/the-smart-city-convention-philippines-2026/",
-  },
-  {
     name: "The 3rd Philippine Renewable Energy Conference",
     date: "2025",
     url: "https://e-vents.ph/the-3rd-philippine-renewable-energy-conference-2025/",
   },
   {
     name: "The 2nd Philippine Renewable Energy Virtual Conference",
-    date: null,
+    date: '2022',
     url: "https://e-vents.ph/the-2nd-philippine-renewable-energy-virtual-conference/",
-  },
-  {
-    name: "The Road to Economic Recovery Virtual Conference",
-    date: "July 1, 2021",
-    url: "https://e-vents.ph/the-road-to-economic-recovery-virtual-conference/",
   },
   {
     name: "The Philippine Renewable Energy Conference",
     date: "November 18–19, 2021",
     url: "https://e-vents.ph/the-philippine-renewable-energy-virtual-conference/",
-  },
-  {
-    name: "The Philippine Smart Buildings Virtual Conference",
-    date: "April 2022",
-    url: "https://e-vents.ph/the-philippine-smart-buildings-virtual-conference/",
   },
 ];
 
@@ -50,7 +35,7 @@ export function PastEvents() {
             className="flex items-center justify-center gap-3 mb-4"
           >
             <div className="w-12 h-[2px] bg-gold" />
-            <span className="text-gold font-bold uppercase tracking-widest text-sm">e-vents Philippines</span>
+            <span className="text-gold font-bold uppercase tracking-widest text-sm">e-vents</span>
             <div className="w-12 h-[2px] bg-gold" />
           </motion.div>
 
@@ -76,7 +61,7 @@ export function PastEvents() {
         </div>
 
         {/* Event cards */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 max-w-4xl mx-auto">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 max-w-6xl mx-auto">
           {events.map((event, idx) => (
             <motion.a
               key={event.url}
@@ -87,9 +72,9 @@ export function PastEvents() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: idx * 0.07 }}
-              className="group flex items-start justify-between gap-4 rounded-xl border border-white/10 bg-white/5 hover:bg-white/10 hover:border-white/20 transition-all duration-300 p-5 cursor-pointer"
+              className="group flex flex-col items-start gap-3 rounded-xl border border-white/10 bg-white/5 hover:bg-white/10 hover:border-white/20 transition-all duration-300 p-5 cursor-pointer"
             >
-              <div className="flex-1 min-w-0">
+              <div className="w-full min-w-0">
                 <p className="font-display font-bold text-white text-base leading-snug mb-1 group-hover:text-gold transition-colors duration-200">
                   {event.name}
                 </p>
@@ -97,7 +82,7 @@ export function PastEvents() {
                   <p className="text-sm text-white/50">{event.date}</p>
                 )}
               </div>
-              <div className="shrink-0 mt-1 flex items-center gap-1.5 text-sm font-semibold text-gold/80 group-hover:text-gold transition-colors duration-200 whitespace-nowrap">
+              <div className="shrink-0 flex items-center gap-1.5 text-sm font-semibold text-gold/80 group-hover:text-gold transition-colors duration-200 whitespace-nowrap">
                 View Event
                 <ExternalLink className="w-4 h-4" />
               </div>
