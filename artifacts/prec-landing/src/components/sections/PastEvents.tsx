@@ -1,5 +1,5 @@
-import { motion } from 'framer-motion';
-import { ExternalLink } from 'lucide-react';
+import { motion } from "framer-motion";
+import { ExternalLink } from "lucide-react";
 
 const events = [
   {
@@ -9,7 +9,7 @@ const events = [
   },
   {
     name: "The 2nd Philippine Renewable Energy Virtual Conference",
-    date: '2022',
+    date: "2022",
     url: "https://e-vents.ph/the-2nd-philippine-renewable-energy-virtual-conference/",
   },
   {
@@ -21,7 +21,10 @@ const events = [
 
 export function PastEvents() {
   return (
-    <section id="past-events" className="py-24 bg-dark-teal relative text-white">
+    <section
+      id="past-events"
+      className="py-24 bg-dark-teal relative text-white"
+    >
       {/* Hex pattern overlay */}
       <div className="absolute inset-0 opacity-10 bg-[url('data:image/svg+xml,%3Csvg width=\'60\' height=\'103.92304845413263\' xmlns=\'http://www.w3.org/2000/svg\'%3E%3Cpath d=\'M30 103.92304845413263L0 86.60254037844386L0 51.96152422706631L30 34.64101615137755L60 51.96152422706631L60 86.60254037844386Z\' fill=\'none\' stroke=\'%23ffffff\' stroke-width=\'1\'/%3E%3Cpath d=\'M30 51.96152422706631L0 34.64101615137755L0 0L30 -17.32050807568877L60 0L60 34.64101615137755Z\' fill=\'none\' stroke=\'%23ffffff\' stroke-width=\'1\'/%3E%3C/svg%3E')]" />
 
@@ -33,11 +36,7 @@ export function PastEvents() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             className="flex items-center justify-center gap-3 mb-4"
-          >
-            <div className="w-12 h-[2px] bg-gold" />
-            <span className="text-gold font-bold uppercase tracking-widest text-sm">e-vents</span>
-            <div className="w-12 h-[2px] bg-gold" />
-          </motion.div>
+          ></motion.div>
 
           <motion.h2
             initial={{ opacity: 0, y: 20 }}
@@ -56,7 +55,8 @@ export function PastEvents() {
             transition={{ delay: 0.2 }}
             className="text-white/70 text-lg"
           >
-            A look at previous conferences and exhibitions hosted by e-vents Philippines.
+            A look at previous conferences and exhibitions hosted by e-vents
+            Philippines.
           </motion.p>
         </div>
 

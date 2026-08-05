@@ -1,12 +1,4 @@
-import {
-  Mail,
-  Phone,
-  MapPin,
-  Linkedin,
-  Facebook,
-  Twitter,
-  User,
-} from "lucide-react";
+import { Mail, Phone, MapPin, Linkedin, Facebook, User } from "lucide-react";
 import Logo from "../../../../../attached_assets/generated_images/e-vents logo (no bg).png";
 
 export function Footer() {
@@ -19,7 +11,10 @@ export function Footer() {
   };
 
   return (
-    <footer className="bg-[#1A1A1A] text-white pt-20 pb-10 border-t-4 border-gold">
+    <footer
+      id="contact"
+      className="bg-[#1A1A1A] text-white pt-20 pb-10 border-t-4 border-gold"
+    >
       <div className="container mx-auto px-4 md:px-6">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-12 mb-16">
           {/* Left: Branding */}
@@ -34,7 +29,8 @@ export function Footer() {
                 e-vents
               </div>
             </div>
-            <p className="text-white/60 mb-6 max-w-sm">
+
+            <p className="text-sm text-white/60 text-justify mb-6 max-w-sm">
               E-vents is the Philippines' leading and most trusted organizer of
               high-level renewable energy conferences and exhibitions.
               Recognized for its commitment to advancing the country's clean
@@ -47,15 +43,23 @@ export function Footer() {
               transition toward a secure, sustainable, and resilient energy
               future.
             </p>
+
             <div className="flex gap-4">
               <a
-                href="#"
+                href="https://www.linkedin.com/company/e-vents-philippines?trk=feed_main-feed-card_feed-actor-name"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="LinkedIn"
                 className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-gold hover:text-[#1A1A1A] transition-colors"
               >
                 <Linkedin className="w-4 h-4" />
               </a>
+
               <a
-                href="#"
+                href="https://www.facebook.com/share/1D15oqJVrf/?mibextid=wwXIfr"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Facebook"
                 className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-gold hover:text-[#1A1A1A] transition-colors"
               >
                 <Facebook className="w-4 h-4" />
@@ -68,16 +72,18 @@ export function Footer() {
             <h4 className="font-display font-bold text-lg mb-6 uppercase tracking-wider">
               Quick Links
             </h4>
+
             <ul className="space-y-4 text-white/60">
               <li>
                 <a
-                  href="#about"
-                  onClick={(e) => scrollTo("about", e)}
+                  href="#introduction"
+                  onClick={(e) => scrollTo("introduction", e)}
                   className="hover:text-gold transition-colors"
                 >
                   About the Event
                 </a>
               </li>
+
               <li>
                 <a
                   href="#speakers"
@@ -87,15 +93,17 @@ export function Footer() {
                   Featured Speakers
                 </a>
               </li>
+
               <li>
                 <a
                   href="#sponsors"
                   onClick={(e) => scrollTo("sponsors", e)}
                   className="hover:text-gold transition-colors"
                 >
-                  Sponsors & Partners
+                  Sponsors &amp; Partners
                 </a>
               </li>
+
               <li>
                 <a
                   href="#past-events"
@@ -105,6 +113,7 @@ export function Footer() {
                   Past Events
                 </a>
               </li>
+
               <li>
                 <a
                   href="#register"
@@ -122,6 +131,7 @@ export function Footer() {
             <h4 className="font-display font-bold text-lg mb-6 uppercase tracking-wider">
               Contact Us
             </h4>
+
             <div className="space-y-4 text-white/60">
               <div className="flex items-start gap-3">
                 <User className="w-5 h-5 text-gold shrink-0 mt-0.5" />
@@ -130,6 +140,7 @@ export function Footer() {
                   <p className="text-white/50 text-sm">Marketing Manager</p>
                 </div>
               </div>
+
               <div className="flex items-start gap-3">
                 <Phone className="w-5 h-5 text-gold shrink-0 mt-0.5" />
                 <a
@@ -139,6 +150,7 @@ export function Footer() {
                   0912 345 6789
                 </a>
               </div>
+
               <div className="flex items-start gap-3">
                 <Mail className="w-5 h-5 text-gold shrink-0 mt-0.5" />
                 <a
@@ -148,6 +160,7 @@ export function Footer() {
                   renewableenergyconference@e-vents.ph
                 </a>
               </div>
+
               <div className="flex items-start gap-3">
                 <Mail className="w-5 h-5 text-gold shrink-0 mt-0.5" />
                 <a
@@ -157,6 +170,7 @@ export function Footer() {
                   rj@e-vents.ph
                 </a>
               </div>
+
               <div className="flex items-start gap-3">
                 <MapPin className="w-5 h-5 text-gold shrink-0 mt-0.5" />
                 <span>Manila, Philippines</span>
@@ -170,6 +184,7 @@ export function Footer() {
             &copy; {new Date().getFullYear()} 4th Philippine Renewable Energy
             Conference. All rights reserved.
           </p>
+
           <p>
             Powered by{" "}
             <a

@@ -1,9 +1,49 @@
+import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { Calendar, MapPin, ArrowRight } from "lucide-react";
 import heroBg from "@assets/generated_images/hero-bg-2.png";
 
 export function Hero() {
+  const [timeLeft, setTimeLeft] = useState({
+    days: 0,
+    hours: 0,
+    minutes: 0,
+    seconds: 0,
+  });
+
+  useEffect(() => {
+    // Target date: Oct 28, 2026 08:00 AM PHT (UTC+8)
+    const targetDate = new Date("2026-10-28T08:00:00+08:00").getTime();
+
+    const interval = setInterval(() => {
+      const now = new Date().getTime();
+      const difference = targetDate - now;
+
+      if (difference > 0) {
+        setTimeLeft({
+          days: Math.floor(difference / (1000 * 60 * 60 * 24)),
+          hours: Math.floor(
+            (difference % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60),
+          ),
+          minutes: Math.floor((difference % (1000 * 60 * 60)) / (1000 * 60)),
+          seconds: Math.floor((difference % (1000 * 60)) / 1000),
+        });
+      } else {
+        clearInterval(interval);
+      }
+    }, 1000);
+
+    return () => clearInterval(interval);
+  }, []);
+
+  const timeBlocks = [
+    { label: "Days", value: timeLeft.days },
+    { label: "Hours", value: timeLeft.hours },
+    { label: "Mins", value: timeLeft.minutes },
+    { label: "Secs", value: timeLeft.seconds },
+  ];
+
   const scrollTo = (id: string) => {
     const element = document.getElementById(id);
     if (element) {
@@ -40,15 +80,28 @@ export function Hero() {
             Conference & Exhibition 2026
           </motion.h1>
 
-          <motion.p
+          {/* Countdown Timer replacing the tagline block directly under the heading */}
+          <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.3 }}
-            className="text-lg md:text-xl text-white max-w-2xl mx-auto mb-10"
+            className="flex flex-wrap justify-center gap-4 max-w-2xl mx-auto mb-10"
           >
-            EmPOWERing the Philippines' renewable energy movement through
-            impactful events, conferences, and exhibitions.
-          </motion.p>
+            {timeBlocks.map((block) => (
+              <div key={block.label} className="flex flex-col items-center">
+                <div className="w-20 h-24 sm:w-24 sm:h-28 bg-white/90 backdrop-blur-sm rounded-xl shadow-md border border-border flex items-center justify-center relative overflow-hidden">
+                  <div className="absolute inset-0 bg-gradient-to-b from-transparent to-black/5 pointer-events-none" />
+                  <div className="absolute top-1/2 left-0 right-0 h-px bg-border/50 pointer-events-none" />
+                  <span className="text-3xl sm:text-4xl font-display font-bold text-dark-teal tabular-nums">
+                    {block.value.toString().padStart(2, "0")}
+                  </span>
+                </div>
+                <span className="text-xs font-semibold text-white/80 mt-2 uppercase tracking-wider">
+                  {block.label}
+                </span>
+              </div>
+            ))}
+          </motion.div>
 
           <motion.div
             initial={{ opacity: 0, y: 20 }}

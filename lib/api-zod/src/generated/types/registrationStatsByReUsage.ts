@@ -6,4 +6,4 @@
  * OpenAPI spec version: 0.1.0
  */
 
-export type RegistrationStatsByInquiryType = {[key: string]: number};
+export type RegistrationStatsByReUsage = {[key: string]: number};

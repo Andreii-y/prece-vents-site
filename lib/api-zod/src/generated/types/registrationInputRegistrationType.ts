@@ -6,12 +6,12 @@
  * OpenAPI spec version: 0.1.0
  */
 
-export type RegistrationInquiryType = typeof RegistrationInquiryType[keyof typeof RegistrationInquiryType];
+export type RegistrationInputRegistrationType = typeof RegistrationInputRegistrationType[keyof typeof RegistrationInputRegistrationType];
 
 
-export const RegistrationInquiryType = {
-  attendee: 'attendee',
+export const RegistrationInputRegistrationType = {
   sponsor: 'sponsor',
   exhibitor: 'exhibitor',
   speaker: 'speaker',
+  others: 'others',
 } as const;

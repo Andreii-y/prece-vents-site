@@ -5,11 +5,11 @@
  * API specification for PREC 2026 event landing site
  * OpenAPI spec version: 0.1.0
  */
-import type { RegistrationStatsByInquiryType } from './registrationStatsByInquiryType';
-import type { RegistrationStatsByPrescreenAnswer } from './registrationStatsByPrescreenAnswer';
+import type { RegistrationStatsByRegistrationType } from './registrationStatsByRegistrationType';
+import type { RegistrationStatsByReUsage } from './registrationStatsByReUsage';
 
 export interface RegistrationStats {
   total: number;
-  by_inquiry_type: RegistrationStatsByInquiryType;
-  by_prescreen_answer: RegistrationStatsByPrescreenAnswer;
+  by_registration_type: RegistrationStatsByRegistrationType;
+  by_re_usage: RegistrationStatsByReUsage;
 }

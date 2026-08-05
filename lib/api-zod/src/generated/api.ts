@@ -21,33 +21,50 @@ export const HealthCheckResponse = zod.object({
  * Validates and stores a registration submission for PREC 2026
  * @summary Submit event registration
  */
-export const createRegistrationBodyFullNameMin = 2;
 
+
+
+export const createRegistrationBodyFullNameMin = 2;
 
 
 export const createRegistrationBodyMobileNumberMin = 7;
 
 
 
+
+
+
 export const CreateRegistrationBody = zod.object({
-  "prescreen_answer": zod.enum(['yes', 'no', 'planning']).describe('Does your company currently use renewable energy?'),
+  "company_name": zod.string().min(1),
+  "company_office_number": zod.string().min(1),
+  "company_address": zod.string().min(1),
+  "company_email": zod.string(),
   "full_name": zod.string().min(createRegistrationBodyFullNameMin),
   "job_title": zod.string().min(1),
-  "company_name": zod.string().min(1),
-  "email": zod.string(),
   "mobile_number": zod.string().min(createRegistrationBodyMobileNumberMin),
-  "inquiry_type": zod.enum(['attendee', 'sponsor', 'exhibitor', 'speaker'])
+  "email": zod.string(),
+  "registration_type": zod.enum(['sponsor', 'exhibitor', 'speaker', 'others']),
+  "registration_type_other": zod.string().optional(),
+  "re_usage": zod.string().min(1).describe('Are you currently using Renewable Energy Technology in your buildings\/facilities?'),
+  "re_solutions": zod.string().min(1),
+  "re_recommendations": zod.string().min(1)
 })
 
 export const CreateRegistrationResponse = zod.object({
   "id": zod.number(),
-  "prescreen_answer": zod.enum(['yes', 'no', 'planning']),
+  "company_name": zod.string(),
+  "company_office_number": zod.string(),
+  "company_address": zod.string(),
+  "company_email": zod.string(),
   "full_name": zod.string(),
   "job_title": zod.string(),
-  "company_name": zod.string(),
-  "email": zod.string(),
   "mobile_number": zod.string(),
-  "inquiry_type": zod.enum(['attendee', 'sponsor', 'exhibitor', 'speaker']),
+  "email": zod.string(),
+  "registration_type": zod.enum(['sponsor', 'exhibitor', 'speaker', 'others']),
+  "registration_type_other": zod.string().optional(),
+  "re_usage": zod.string(),
+  "re_solutions": zod.string(),
+  "re_recommendations": zod.string(),
   "created_at": zod.coerce.date()
 })
 
@@ -58,13 +75,19 @@ export const CreateRegistrationResponse = zod.object({
  */
 export const ListRegistrationsResponseItem = zod.object({
   "id": zod.number(),
-  "prescreen_answer": zod.enum(['yes', 'no', 'planning']),
+  "company_name": zod.string(),
+  "company_office_number": zod.string(),
+  "company_address": zod.string(),
+  "company_email": zod.string(),
   "full_name": zod.string(),
   "job_title": zod.string(),
-  "company_name": zod.string(),
-  "email": zod.string(),
   "mobile_number": zod.string(),
-  "inquiry_type": zod.enum(['attendee', 'sponsor', 'exhibitor', 'speaker']),
+  "email": zod.string(),
+  "registration_type": zod.enum(['sponsor', 'exhibitor', 'speaker', 'others']),
+  "registration_type_other": zod.string().optional(),
+  "re_usage": zod.string(),
+  "re_solutions": zod.string(),
+  "re_recommendations": zod.string(),
   "created_at": zod.coerce.date()
 })
 export const ListRegistrationsResponse = zod.array(ListRegistrationsResponseItem)
@@ -76,8 +99,8 @@ export const ListRegistrationsResponse = zod.array(ListRegistrationsResponseItem
  */
 export const GetRegistrationStatsResponse = zod.object({
   "total": zod.number(),
-  "by_inquiry_type": zod.record(zod.string(), zod.number()),
-  "by_prescreen_answer": zod.record(zod.string(), zod.number())
+  "by_registration_type": zod.record(zod.string(), zod.number()),
+  "by_re_usage": zod.record(zod.string(), zod.number())
 })
 
 

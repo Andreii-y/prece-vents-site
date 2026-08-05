@@ -5,20 +5,32 @@
  * API specification for PREC 2026 event landing site
  * OpenAPI spec version: 0.1.0
  */
-import type { RegistrationInputInquiryType } from './registrationInputInquiryType';
-import type { RegistrationInputPrescreenAnswer } from './registrationInputPrescreenAnswer';
+import type { RegistrationInputRegistrationType } from './registrationInputRegistrationType';
 
 export interface RegistrationInput {
-  /** Does your company currently use renewable energy? */
-  prescreen_answer: RegistrationInputPrescreenAnswer;
+  /** @minLength 1 */
+  company_name: string;
+  /** @minLength 1 */
+  company_office_number: string;
+  /** @minLength 1 */
+  company_address: string;
+  company_email: string;
   /** @minLength 2 */
   full_name: string;
   /** @minLength 1 */
   job_title: string;
-  /** @minLength 1 */
-  company_name: string;
-  email: string;
   /** @minLength 7 */
   mobile_number: string;
-  inquiry_type: RegistrationInputInquiryType;
+  email: string;
+  registration_type: RegistrationInputRegistrationType;
+  registration_type_other?: string;
+  /**
+     * Are you currently using Renewable Energy Technology in your buildings/facilities?
+     * @minLength 1
+     */
+  re_usage: string;
+  /** @minLength 1 */
+  re_solutions: string;
+  /** @minLength 1 */
+  re_recommendations: string;
 }

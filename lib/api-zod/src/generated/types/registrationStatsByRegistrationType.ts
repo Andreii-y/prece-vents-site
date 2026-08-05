@@ -6,4 +6,4 @@
  * OpenAPI spec version: 0.1.0
  */
 
-export type RegistrationStatsByPrescreenAnswer = {[key: string]: number};
+export type RegistrationStatsByRegistrationType = {[key: string]: number};

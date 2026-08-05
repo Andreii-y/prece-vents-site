@@ -5,17 +5,22 @@
  * API specification for PREC 2026 event landing site
  * OpenAPI spec version: 0.1.0
  */
-import type { RegistrationInquiryType } from './registrationInquiryType';
-import type { RegistrationPrescreenAnswer } from './registrationPrescreenAnswer';
+import type { RegistrationRegistrationType } from './registrationRegistrationType';
 
 export interface Registration {
   id: number;
-  prescreen_answer: RegistrationPrescreenAnswer;
+  company_name: string;
+  company_office_number: string;
+  company_address: string;
+  company_email: string;
   full_name: string;
   job_title: string;
-  company_name: string;
-  email: string;
   mobile_number: string;
-  inquiry_type: RegistrationInquiryType;
+  email: string;
+  registration_type: RegistrationRegistrationType;
+  registration_type_other?: string;
+  re_usage: string;
+  re_solutions: string;
+  re_recommendations: string;
   created_at: Date;
 }

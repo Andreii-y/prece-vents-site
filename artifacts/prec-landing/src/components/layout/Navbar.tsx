@@ -15,9 +15,19 @@ export function Navbar() {
   const scrollTo = (id: string) => {
     const element = document.getElementById(id);
     if (element) {
-      element.scrollIntoView({ behavior: "smooth" });
+      element.scrollIntoView({
+        behavior: "smooth",
+      });
     }
   };
+
+  const navItems = [
+    { label: "Event Details", id: "about" },
+    { label: "Speakers", id: "speakers" },
+    { label: "Sponsors", id: "sponsors" },
+    { label: "Past Events", id: "past-events" },
+    { label: "Contacts", id: "contact" },
+  ];
 
   return (
     <motion.header
@@ -31,30 +41,25 @@ export function Navbar() {
       transition={{ duration: 0.5 }}
     >
       <div className="container mx-auto px-4 md:px-6 flex items-center justify-between">
-        {/* Logo Section */}
+        {/* Logo */}
         <div
           className="flex items-center gap-3 cursor-pointer"
           onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
         >
-          {/* Logo Image with filter to make the icon pure white */}
           <img
             src={Logo}
             alt="e-vents logo"
             className="w-8 h-8 object-contain brightness-0 invert"
           />
+
           <span className="font-display font-bold text-xl tracking-tight text-white">
             e-vents
           </span>
         </div>
 
-        {/* Desktop Nav */}
+        {/* Desktop Navigation */}
         <nav className="hidden md:flex items-center gap-8">
-          {[
-            { label: "Event Details", id: "about" },
-            { label: "Speakers", id: "speakers" },
-            { label: "Sponsors", id: "sponsors" },
-            { label: "Past Events", id: "past-events" },
-          ].map((item) => (
+          {navItems.map((item) => (
             <button
               key={item.id}
               onClick={() => scrollTo(item.id)}
@@ -65,7 +70,7 @@ export function Navbar() {
           ))}
         </nav>
 
-        {/* CTA */}
+        {/* Register Button */}
         <Button
           onClick={() => scrollTo("register")}
           className="bg-gold hover:bg-gold/90 hover:text-black text-black font-bold border-none shadow-[0_0_15px_rgba(245,185,66,0.3)] hover:shadow-[0_0_20px_rgba(245,185,66,0.5)]"

@@ -9,82 +9,80 @@ export interface HealthStatus {
   status: string;
 }
 
-/**
- * Does your company currently use renewable energy?
- */
-export type RegistrationInputPrescreenAnswer = typeof RegistrationInputPrescreenAnswer[keyof typeof RegistrationInputPrescreenAnswer];
+export type RegistrationInputRegistrationType = typeof RegistrationInputRegistrationType[keyof typeof RegistrationInputRegistrationType];
 
 
-export const RegistrationInputPrescreenAnswer = {
-  yes: 'yes',
-  no: 'no',
-  planning: 'planning',
-} as const;
-
-export type RegistrationInputInquiryType = typeof RegistrationInputInquiryType[keyof typeof RegistrationInputInquiryType];
-
-
-export const RegistrationInputInquiryType = {
-  attendee: 'attendee',
+export const RegistrationInputRegistrationType = {
   sponsor: 'sponsor',
   exhibitor: 'exhibitor',
   speaker: 'speaker',
+  others: 'others',
 } as const;
 
 export interface RegistrationInput {
-  /** Does your company currently use renewable energy? */
-  prescreen_answer: RegistrationInputPrescreenAnswer;
+  /** @minLength 1 */
+  company_name: string;
+  /** @minLength 1 */
+  company_office_number: string;
+  /** @minLength 1 */
+  company_address: string;
+  company_email: string;
   /** @minLength 2 */
   full_name: string;
   /** @minLength 1 */
   job_title: string;
-  /** @minLength 1 */
-  company_name: string;
-  email: string;
   /** @minLength 7 */
   mobile_number: string;
-  inquiry_type: RegistrationInputInquiryType;
+  email: string;
+  registration_type: RegistrationInputRegistrationType;
+  registration_type_other?: string;
+  /**
+     * Are you currently using Renewable Energy Technology in your buildings/facilities?
+     * @minLength 1
+     */
+  re_usage: string;
+  /** @minLength 1 */
+  re_solutions: string;
+  /** @minLength 1 */
+  re_recommendations: string;
 }
 
-export type RegistrationPrescreenAnswer = typeof RegistrationPrescreenAnswer[keyof typeof RegistrationPrescreenAnswer];
+export type RegistrationRegistrationType = typeof RegistrationRegistrationType[keyof typeof RegistrationRegistrationType];
 
 
-export const RegistrationPrescreenAnswer = {
-  yes: 'yes',
-  no: 'no',
-  planning: 'planning',
-} as const;
-
-export type RegistrationInquiryType = typeof RegistrationInquiryType[keyof typeof RegistrationInquiryType];
-
-
-export const RegistrationInquiryType = {
-  attendee: 'attendee',
+export const RegistrationRegistrationType = {
   sponsor: 'sponsor',
   exhibitor: 'exhibitor',
   speaker: 'speaker',
+  others: 'others',
 } as const;
 
 export interface Registration {
   id: number;
-  prescreen_answer: RegistrationPrescreenAnswer;
+  company_name: string;
+  company_office_number: string;
+  company_address: string;
+  company_email: string;
   full_name: string;
   job_title: string;
-  company_name: string;
-  email: string;
   mobile_number: string;
-  inquiry_type: RegistrationInquiryType;
+  email: string;
+  registration_type: RegistrationRegistrationType;
+  registration_type_other?: string;
+  re_usage: string;
+  re_solutions: string;
+  re_recommendations: string;
   created_at: string;
 }
 
-export type RegistrationStatsByInquiryType = {[key: string]: number};
+export type RegistrationStatsByRegistrationType = {[key: string]: number};
 
-export type RegistrationStatsByPrescreenAnswer = {[key: string]: number};
+export type RegistrationStatsByReUsage = {[key: string]: number};
 
 export interface RegistrationStats {
   total: number;
-  by_inquiry_type: RegistrationStatsByInquiryType;
-  by_prescreen_answer: RegistrationStatsByPrescreenAnswer;
+  by_registration_type: RegistrationStatsByRegistrationType;
+  by_re_usage: RegistrationStatsByReUsage;
 }
 
 export interface ErrorResponse {

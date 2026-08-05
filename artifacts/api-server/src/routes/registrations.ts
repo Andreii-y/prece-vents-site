@@ -31,69 +31,90 @@ router.post("/register", async (req, res): Promise<void> => {
 
   if (existing.length > 0) {
     req.log.info({ email: data.email }, "Duplicate registration attempt");
-    res.status(409).json({ error: "This email address is already registered." });
+    res
+      .status(409)
+      .json({ error: "This email address is already registered." });
     return;
   }
 
   const [inserted] = await db
     .insert(registrationsTable)
     .values({
-      prescreen_answer: data.prescreen_answer,
+      company_name: data.company_name,
+      company_office_number: data.company_office_number,
+      company_address: data.company_address,
+      company_email: data.company_email,
       full_name: data.full_name,
       job_title: data.job_title,
-      company_name: data.company_name,
-      email: data.email,
       mobile_number: data.mobile_number,
-      inquiry_type: data.inquiry_type,
+      email: data.email,
+      registration_type: data.registration_type,
+      registration_type_other: data.registration_type_other ?? null,
+      re_usage: data.re_usage,
+      re_solutions: data.re_solutions,
+      re_recommendations: data.re_recommendations,
     })
     .returning();
 
-  req.log.info({ id: inserted.id, inquiry_type: inserted.inquiry_type }, "New registration");
+  req.log.info(
+    { id: inserted.id, registration_type: inserted.registration_type },
+    "New registration",
+  );
 
   // Send notification email — fire-and-forget, never block the 201 response
   const resendApiKey = process.env["RESEND_API_KEY"];
   const notifyEmails = process.env["NOTIFY_EMAILS"];
 
   if (resendApiKey && notifyEmails) {
-    const recipients = notifyEmails.split(",").map((e) => e.trim()).filter(Boolean);
+    const recipients = notifyEmails
+      .split(",")
+      .map((e) => e.trim())
+      .filter(Boolean);
 
     if (recipients.length > 0) {
       try {
         const resend = new Resend(resendApiKey);
-        const prescreenLabel =
-          inserted.prescreen_answer === "yes"
-            ? "Yes"
-            : inserted.prescreen_answer === "no"
-              ? "No"
-              : "Planning to";
 
         await resend.emails.send({
-          from: "PREC 2026 Registrations <onboarding@resend.dev>",
+          from: "PhREC 2026 Registrations <onboarding@resend.dev>",
           to: recipients,
-          subject: `New PhREC 2026 Registration: ${inserted.full_name} (${inserted.inquiry_type})`,
+          subject: `New PhREC 2026 Registration: ${inserted.full_name} (${inserted.registration_type})`,
           html: `
             <h2>New Registration — 4th Philippine Renewable Energy Conference 2026</h2>
             <table cellpadding="8" style="border-collapse:collapse;font-family:sans-serif;font-size:14px;">
               <tr><td><strong>Full Name</strong></td><td>${inserted.full_name}</td></tr>
               <tr><td><strong>Job Title</strong></td><td>${inserted.job_title}</td></tr>
               <tr><td><strong>Company</strong></td><td>${inserted.company_name}</td></tr>
-              <tr><td><strong>Email</strong></td><td>${inserted.email}</td></tr>
+              <tr><td><strong>Company Office #</strong></td><td>${inserted.company_office_number}</td></tr>
+              <tr><td><strong>Company Address</strong></td><td>${inserted.company_address}</td></tr>
+              <tr><td><strong>Company Email</strong></td><td>${inserted.company_email}</td></tr>
+              <tr><td><strong>Personal Email</strong></td><td>${inserted.email}</td></tr>
               <tr><td><strong>Mobile</strong></td><td>${inserted.mobile_number}</td></tr>
-              <tr><td><strong>Type of Inquiry</strong></td><td style="text-transform:capitalize">${inserted.inquiry_type}</td></tr>
-              <tr><td><strong>Uses Renewable Energy?</strong></td><td>${prescreenLabel}</td></tr>
+              <tr><td><strong>Registration Type</strong></td><td style="text-transform:capitalize">${inserted.registration_type}${inserted.registration_type_other ? ` (${inserted.registration_type_other})` : ""}</td></tr>
+              <tr><td><strong>Uses Renewable Energy?</strong></td><td>${inserted.re_usage}</td></tr>
+              <tr><td><strong>RE Solutions Needed/Recommended</strong></td><td>${inserted.re_solutions}</td></tr>
+              <tr><td><strong>Referral Recommendation</strong></td><td>${inserted.re_recommendations}</td></tr>
               <tr><td><strong>Registered At</strong></td><td>${inserted.created_at.toISOString()}</td></tr>
             </table>
           `,
         });
 
-        req.log.info({ id: inserted.id, recipients }, "Notification email sent");
+        req.log.info(
+          { id: inserted.id, recipients },
+          "Notification email sent",
+        );
       } catch (emailErr) {
         // Never fail the registration because of an email error
-        req.log.error({ err: emailErr, id: inserted.id }, "Failed to send notification email");
+        req.log.error(
+          { err: emailErr, id: inserted.id },
+          "Failed to send notification email",
+        );
       }
     }
   } else {
-    req.log.debug("RESEND_API_KEY or NOTIFY_EMAILS not set — skipping notification email");
+    req.log.debug(
+      "RESEND_API_KEY or NOTIFY_EMAILS not set — skipping notification email",
+    );
   }
 
   const validated = CreateRegistrationResponse.parse({
@@ -114,7 +135,7 @@ router.get("/registrations", async (req, res): Promise<void> => {
     rows.map((r) => ({
       ...r,
       created_at: r.created_at.toISOString(),
-    }))
+    })),
   );
   res.json(validated);
 });
@@ -123,22 +144,27 @@ router.get("/registrations", async (req, res): Promise<void> => {
 router.get("/registrations/stats", async (req, res): Promise<void> => {
   const rows = await db
     .select({
-      inquiry_type: registrationsTable.inquiry_type,
-      prescreen_answer: registrationsTable.prescreen_answer,
+      registration_type: registrationsTable.registration_type,
+      re_usage: registrationsTable.re_usage,
     })
     .from(registrationsTable);
 
   const total = rows.length;
 
-  const by_inquiry_type: Record<string, number> = {};
-  const by_prescreen_answer: Record<string, number> = {};
+  const by_registration_type: Record<string, number> = {};
+  const by_re_usage: Record<string, number> = {};
 
   for (const row of rows) {
-    by_inquiry_type[row.inquiry_type] = (by_inquiry_type[row.inquiry_type] ?? 0) + 1;
-    by_prescreen_answer[row.prescreen_answer] = (by_prescreen_answer[row.prescreen_answer] ?? 0) + 1;
+    by_registration_type[row.registration_type] =
+      (by_registration_type[row.registration_type] ?? 0) + 1;
+    by_re_usage[row.re_usage] = (by_re_usage[row.re_usage] ?? 0) + 1;
   }
 
-  const validated = GetRegistrationStatsResponse.parse({ total, by_inquiry_type, by_prescreen_answer });
+  const validated = GetRegistrationStatsResponse.parse({
+    total,
+    by_registration_type,
+    by_re_usage,
+  });
   res.json(validated);
 });
 

@@ -102,67 +102,104 @@ components:
     RegistrationInput:
       type: object
       required:
-        - prescreen_answer
+        - company_name
+        - company_office_number
+        - company_address
+        - company_email
         - full_name
         - job_title
-        - company_name
-        - email
         - mobile_number
-        - inquiry_type
+        - email
+        - registration_type
+        - re_usage
+        - re_solutions
+        - re_recommendations
       properties:
-        prescreen_answer:
+        company_name:
           type: string
-          enum: [yes, no, planning]
-          description: Does your company currently use renewable energy?
+          minLength: 1
+        company_office_number:
+          type: string
+          minLength: 1
+        company_address:
+          type: string
+          minLength: 1
+        company_email:
+          type: string
         full_name:
           type: string
           minLength: 2
         job_title:
           type: string
           minLength: 1
-        company_name:
-          type: string
-          minLength: 1
-        email:
-          type: string
         mobile_number:
           type: string
           minLength: 7
-        inquiry_type:
+        email:
           type: string
-          enum: [attendee, sponsor, exhibitor, speaker]
+        registration_type:
+          type: string
+          enum: [sponsor, exhibitor, speaker, others]
+        registration_type_other:
+          type: string
+        re_usage:
+          type: string
+          minLength: 1
+          description: Are you currently using Renewable Energy Technology in your buildings/facilities?
+        re_solutions:
+          type: string
+          minLength: 1
+        re_recommendations:
+          type: string
+          minLength: 1
 
     Registration:
       type: object
       required:
         - id
-        - prescreen_answer
+        - company_name
+        - company_office_number
+        - company_address
+        - company_email
         - full_name
         - job_title
-        - company_name
-        - email
         - mobile_number
-        - inquiry_type
+        - email
+        - registration_type
+        - re_usage
+        - re_solutions
+        - re_recommendations
         - created_at
       properties:
         id:
           type: number
-        prescreen_answer:
+        company_name:
           type: string
-          enum: [yes, no, planning]
+        company_office_number:
+          type: string
+        company_address:
+          type: string
+        company_email:
+          type: string
         full_name:
           type: string
         job_title:
           type: string
-        company_name:
+        mobile_number:
           type: string
         email:
           type: string
-        mobile_number:
+        registration_type:
           type: string
-        inquiry_type:
+          enum: [sponsor, exhibitor, speaker, others]
+        registration_type_other:
           type: string
-          enum: [attendee, sponsor, exhibitor, speaker]
+        re_usage:
+          type: string
+        re_solutions:
+          type: string
+        re_recommendations:
+          type: string
         created_at:
           type: string
           format: date-time
@@ -171,16 +208,16 @@ components:
       type: object
       required:
         - total
-        - by_inquiry_type
-        - by_prescreen_answer
+        - by_registration_type
+        - by_re_usage
       properties:
         total:
           type: number
-        by_inquiry_type:
+        by_registration_type:
           type: object
           additionalProperties:
             type: number
-        by_prescreen_answer:
+        by_re_usage:
           type: object
           additionalProperties:
             type: number

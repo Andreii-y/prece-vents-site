@@ -4,13 +4,19 @@ import { z } from "zod/v4";
 
 export const registrationsTable = pgTable("registrations", {
   id: serial("id").primaryKey(),
-  prescreen_answer: text("prescreen_answer").notNull(), // yes | no | planning
+  company_name: text("company_name").notNull(),
+  company_office_number: text("company_office_number").notNull(),
+  company_address: text("company_address").notNull(),
+  company_email: text("company_email").notNull(),
   full_name: text("full_name").notNull(),
   job_title: text("job_title").notNull(),
-  company_name: text("company_name").notNull(),
-  email: text("email").notNull().unique(),
   mobile_number: text("mobile_number").notNull(),
-  inquiry_type: text("inquiry_type").notNull(), // attendee | sponsor | exhibitor | speaker
+  email: text("email").notNull().unique(),
+  registration_type: text("registration_type").notNull(), // sponsor | exhibitor | speaker | others
+  registration_type_other: text("registration_type_other"),
+  re_usage: text("re_usage").notNull(), // Yes | No | Planning
+  re_solutions: text("re_solutions").notNull(),
+  re_recommendations: text("re_recommendations").notNull(),
   created_at: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
 });
 
