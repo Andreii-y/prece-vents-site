@@ -35,17 +35,19 @@ export function Footer() {
               </div>
             </div>
             <p className="text-white/60 mb-6 max-w-sm">
-              E-vents is a fully Filipino-owned company with team of event
-              organizers, and producers, with extensive experience managing
-              events in all major venues across the country.
+              E-vents is the Philippines' leading and most trusted organizer of
+              high-level renewable energy conferences and exhibitions.
+              Recognized for its commitment to advancing the country's clean
+              energy agenda and highly commended by the President of the
+              Philippines, E-vents brings together government leaders,
+              policymakers, global innovators, investors, utilities, independent
+              power producers, technology providers, and major energy consumers
+              on one influential platform to shape policy, accelerate
+              investments, forge strategic partnerships, and drive the nation's
+              transition toward a secure, sustainable, and resilient energy
+              future.
             </p>
             <div className="flex gap-4">
-              <a
-                href="#"
-                className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-gold hover:text-[#1A1A1A] transition-colors"
-              >
-                <Twitter className="w-4 h-4" />
-              </a>
               <a
                 href="#"
                 className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-gold hover:text-[#1A1A1A] transition-colors"
@@ -121,7 +123,6 @@ export function Footer() {
               Contact Us
             </h4>
             <div className="space-y-4 text-white/60">
-              <p className="font-medium text-white/90">e-vents Events Team</p>
               <div className="flex items-start gap-3">
                 <User className="w-5 h-5 text-gold shrink-0 mt-0.5" />
                 <div>
@@ -135,7 +136,7 @@ export function Footer() {
                   href="tel:+639686047774"
                   className="hover:text-white transition-colors"
                 >
-                  0968 604 7774
+                  0912 345 6789
                 </a>
               </div>
               <div className="flex items-start gap-3">

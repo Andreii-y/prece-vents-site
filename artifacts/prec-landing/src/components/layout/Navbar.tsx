@@ -68,7 +68,7 @@ export function Navbar() {
         {/* CTA */}
         <Button
           onClick={() => scrollTo("register")}
-          className="bg-gold hover:bg-gold/90 text-foreground font-bold border-none shadow-[0_0_15px_rgba(245,185,66,0.3)] transition-all hover:shadow-[0_0_20px_rgba(245,185,66,0.5)]"
+          className="bg-gold hover:bg-gold/90 hover:text-black text-black font-bold border-none shadow-[0_0_15px_rgba(245,185,66,0.3)] hover:shadow-[0_0_20px_rgba(245,185,66,0.5)]"
         >
           Register Now
         </Button>
