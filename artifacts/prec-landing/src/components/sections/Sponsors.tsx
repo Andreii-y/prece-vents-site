@@ -13,8 +13,7 @@ const allSponsors: Sponsor[] = [
   },
   {
     name: "Cargill",
-    logoUrl:
-      "https://e-vents.ph/wp-content/uploads/2025/07/FR3-Cargill-01.jpg",
+    logoUrl: "https://e-vents.ph/wp-content/uploads/2025/07/FR3-Cargill-01.jpg",
   },
   {
     name: "Meralco PowerGen",
@@ -23,8 +22,7 @@ const allSponsors: Sponsor[] = [
   },
   {
     name: "AndSolar Technology",
-    logoUrl:
-      "https://e-vents.ph/wp-content/uploads/2025/07/And-Solar-01.png",
+    logoUrl: "https://e-vents.ph/wp-content/uploads/2025/07/And-Solar-01.png",
   },
   {
     name: "Green Tiger Markets",
@@ -47,8 +45,7 @@ const allSponsors: Sponsor[] = [
   },
   {
     name: "Meralco MPower",
-    logoUrl:
-      "https://e-vents.ph/wp-content/uploads/2025/07/Meralco-MPower.jpg",
+    logoUrl: "https://e-vents.ph/wp-content/uploads/2025/07/Meralco-MPower.jpg",
   },
   {
     name: "Domestic Trading",
@@ -70,8 +67,7 @@ const allSponsors: Sponsor[] = [
   },
   {
     name: "MENRE-BARMM",
-    logoUrl:
-      "https://e-vents.ph/wp-content/uploads/2025/05/MENRE-BARMM.png",
+    logoUrl: "https://e-vents.ph/wp-content/uploads/2025/05/MENRE-BARMM.png",
   },
   {
     name: "Philippine Energy Research and Policy Institute",
@@ -124,13 +120,11 @@ const allSponsors: Sponsor[] = [
   },
   {
     name: "ZNSHINE SOLAR",
-    logoUrl:
-      "https://e-vents.ph/wp-content/uploads/2025/07/ZNSHINE-SOLAR.jpg",
+    logoUrl: "https://e-vents.ph/wp-content/uploads/2025/07/ZNSHINE-SOLAR.jpg",
   },
   {
     name: "AirSpeed",
-    logoUrl:
-      "https://e-vents.ph/wp-content/uploads/2025/07/AirSpeed-Logo.jpg",
+    logoUrl: "https://e-vents.ph/wp-content/uploads/2025/07/AirSpeed-Logo.jpg",
   },
   {
     name: "Siemens",
@@ -138,8 +132,7 @@ const allSponsors: Sponsor[] = [
   },
   {
     name: "SkySails Power",
-    logoUrl:
-      "https://e-vents.ph/wp-content/uploads/2025/07/SkySails-Power.jpg",
+    logoUrl: "https://e-vents.ph/wp-content/uploads/2025/07/SkySails-Power.jpg",
   },
   {
     name: "Greenway Trading",
@@ -148,8 +141,7 @@ const allSponsors: Sponsor[] = [
   },
   {
     name: "Gemwood",
-    logoUrl:
-      "https://e-vents.ph/wp-content/uploads/2025/07/Gemwood-Logo.jpg",
+    logoUrl: "https://e-vents.ph/wp-content/uploads/2025/07/Gemwood-Logo.jpg",
   },
   {
     name: "Sea Trench Offshore",
@@ -232,8 +224,7 @@ const allSponsors: Sponsor[] = [
   },
   {
     name: "ACEN RES",
-    logoUrl:
-      "https://e-vents.ph/wp-content/uploads/2022/08/ACEN-RES-Logo.png",
+    logoUrl: "https://e-vents.ph/wp-content/uploads/2022/08/ACEN-RES-Logo.png",
   },
   {
     name: "SN Aboitiz Power Group",
@@ -242,8 +233,7 @@ const allSponsors: Sponsor[] = [
   },
   {
     name: "SolarNRG",
-    logoUrl:
-      "https://e-vents.ph/wp-content/uploads/2022/07/SolarNRG-Logo.jpg",
+    logoUrl: "https://e-vents.ph/wp-content/uploads/2022/07/SolarNRG-Logo.jpg",
   },
   {
     name: "Solid Green Energy",
@@ -269,8 +259,7 @@ const allSponsors: Sponsor[] = [
   },
   {
     name: "VAntage Energy",
-    logoUrl:
-      "https://e-vents.ph/wp-content/uploads/2022/07/VAntage-Energy.jpg",
+    logoUrl: "https://e-vents.ph/wp-content/uploads/2022/07/VAntage-Energy.jpg",
   },
   {
     name: "Advanced Energy Technologies",
@@ -287,11 +276,11 @@ const allSponsors: Sponsor[] = [
       "https://e-vents.ph/wp-content/uploads/2022/08/1.-NEA-LOGO_TEXT.png",
   },
 
-// smart city sponsors
-// {
-//   name: "            ",
-//   logoUrl: "         ",
-// },
+  // smart city sponsors
+  // {
+  //   name: "            ",
+  //   logoUrl: "         ",
+  // },
 ];
 
 function LogoCard({ name, logoUrl }: Sponsor) {
@@ -319,8 +308,11 @@ export function Sponsors() {
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="w-12 h-[2px] bg-gold mx-auto mb-6"
           />
+          {/* Decorative Divider */}
+          <div className="flex items-center justify-center gap-4 mb-6">
+            <div className="h-1 w-150 bg-[#002b49]"></div>
+          </div>
 
           <motion.h2
             initial={{ opacity: 0, y: 20 }}
@@ -331,17 +323,6 @@ export function Sponsors() {
           >
             Previous Sponsors
           </motion.h2>
-
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.2 }}
-            className="text-lg text-muted-foreground"
-          >
-            PhREC 2026 is made possible by the support of industry leaders
-            committed to a sustainable future.
-          </motion.p>
         </div>
 
         <motion.div
