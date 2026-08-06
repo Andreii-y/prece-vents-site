@@ -20,10 +20,6 @@ export default function Home() {
         <Introduction />
         <EventHighlights />
 
-        <div id="about" className="sr-only">
-          About section anchor
-        </div>
-
         <Registration />
         <MessagePresident />
         <MessageSenator />

@@ -16,7 +16,7 @@ export function Introduction() {
         >
           {/* Decorative Divider */}
           <div className="flex items-center justify-center gap-4 mb-6">
-            <div className="h-px w-150 bg-[#002b49]"></div>
+            <div className="h-1 w-150 bg-[#002b49]"></div>
           </div>
 
           <h2 className="text-3xl md:text-4xl font-display font-bold text-foreground mb-6">

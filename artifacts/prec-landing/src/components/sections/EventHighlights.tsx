@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { PlayCircle } from "lucide-react";
+import HeroVideo from "@assets/generated_images/hero-vid.mp4";
 
 export function EventHighlights() {
   return (
@@ -17,7 +17,7 @@ export function EventHighlights() {
         >
           {/* Decorative Divider */}
           <div className="flex items-center justify-center gap-4 mb-6">
-            <div className="h-px w-150 bg-[#002b49]"></div>
+            <div className="h-1 w-150 bg-[#002b49]"></div>
           </div>
 
           <h2 className="text-3xl md:text-4xl font-display font-bold text-center text-foreground mb-12">
@@ -34,17 +34,18 @@ export function EventHighlights() {
             </p>
           </div>
 
-          {/* Placeholder Video */}
+          {/* Recap Video */}
           <div className="mb-12">
-            <div className="aspect-video w-full rounded-2xl border border-border bg-white shadow-lg flex flex-col items-center justify-center">
-              <PlayCircle className="w-20 h-20 text-primary mb-4" />
-              <p className="text-lg font-semibold text-foreground">
-                Official Recap Video
-              </p>
-              <p className="text-sm text-muted-foreground mt-2">
-                Placeholder — Recap video will be available after the
-                conference.
-              </p>
+            <div className="aspect-video w-full rounded-2xl border border-border bg-black shadow-lg overflow-hidden">
+              <video
+                src={HeroVideo}
+                controls
+                playsInline
+                preload="metadata"
+                className="w-full h-full object-cover"
+              >
+                Your browser does not support the video tag.
+              </video>
             </div>
           </div>
         </motion.div>

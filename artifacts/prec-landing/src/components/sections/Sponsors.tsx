@@ -2,91 +2,246 @@ import { motion } from "framer-motion";
 
 interface Sponsor {
   name: string;
-  symbol: string;
+  logoUrl: string;
 }
 
-interface SponsorTier {
-  category: string;
+interface SponsorCategory {
+  title: string;
+  cardHeight: string;
+  cardWidth: string;
   sponsors: Sponsor[];
 }
 
-const sponsorTiers: SponsorTier[] = [
+const sponsorCategories: SponsorCategory[] = [
   {
-    category: "Platinum Sponsors",
+    title: "Platinum Sponsor",
+    cardHeight: "h-36",
+    cardWidth: "w-56",
     sponsors: [
-      { name: "First Gen Corporation", symbol: "FIRST GEN" },
-      { name: "MGEN Renewable Energy, Inc.", symbol: "MGEN RE" },
+      {
+        name: "San Miguel Global Power",
+        logoUrl:
+          "https://e-vents.ph/wp-content/uploads/2025/04/San-Miguel-Global-Power.png",
+      },
     ],
   },
   {
-    category: "Gold Sponsors",
+    title: "Gold Sponsors",
+    cardHeight: "h-32",
+    cardWidth: "w-48",
     sponsors: [
-      { name: "Terra Solar Philippines, Inc.", symbol: "TERRA SOLAR" },
-      { name: "AndSolar Technology Co., Ltd.", symbol: "ANDSOLAR" },
+      {
+        name: "Cargill",
+        logoUrl:
+          "https://e-vents.ph/wp-content/uploads/2025/07/FR3-Cargill-01.jpg",
+      },
+      {
+        name: "Meralco PowerGen",
+        logoUrl:
+          "https://e-vents.ph/wp-content/uploads/2026/01/Meralco-Gen-Logo.jpg",
+      },
     ],
   },
   {
-    category: "Documentation Sponsors",
-    sponsors: [{ name: "Green Tiger Markets", symbol: "GTM" }],
-  },
-  {
-    category: "Supporting Associates",
+    title: "Documentation Sponsors",
+    cardHeight: "h-28",
+    cardWidth: "w-44",
     sponsors: [
-      { name: "Berde Renewables", symbol: "BERDE" },
-      { name: "Arthaland Corporation", symbol: "ARTHALAND" },
-      { name: "Cargill Asia Pacific", symbol: "CARGILL" },
+      {
+        name: "AndSolar Technology",
+        logoUrl:
+          "https://e-vents.ph/wp-content/uploads/2025/07/And-Solar-01.png",
+      },
+      {
+        name: "Green Tiger Markets",
+        logoUrl:
+          "https://e-vents.ph/wp-content/uploads/2025/07/Green-Tiger-Markets.jpg",
+      },
+      {
+        name: "SGV & Co.",
+        logoUrl: "https://e-vents.ph/wp-content/uploads/2025/07/SGV-Logo.jpg",
+      },
     ],
   },
   {
-    category: "Event Supporters",
+    title: "Supporting Associates",
+    cardHeight: "h-24",
+    cardWidth: "w-40",
     sponsors: [
-      { name: "Department of Energy (DOE)", symbol: "DOE" },
-      { name: "Renewable Energy Management Bureau", symbol: "REMB" },
       {
-        name: "European Chamber of Commerce of the Philippines",
-        symbol: "ECCP",
+        name: "Berde Renewables",
+        logoUrl:
+          "https://e-vents.ph/wp-content/uploads/2025/07/Berde-Renewables.jpg",
       },
       {
-        name: "Independent Electricity Market Operator of the Philippines",
-        symbol: "IEMOP",
+        name: "Power Structure Solutions",
+        logoUrl:
+          "https://e-vents.ph/wp-content/uploads/2025/07/Power-Structure-Solutions.jpg",
       },
-      { name: "National Grid Corporation of the Philippines", symbol: "NGCP" },
       {
-        name: "Developers of Renewable Energy for Advancement, Inc.",
-        symbol: "DREAM",
+        name: "Meralco MPower",
+        logoUrl:
+          "https://e-vents.ph/wp-content/uploads/2025/07/Meralco-MPower.jpg",
       },
-      { name: "Philippine Green Building Council", symbol: "PHILGBC" },
+      {
+        name: "Domestic Trading",
+        logoUrl:
+          "https://e-vents.ph/wp-content/uploads/2025/07/Domestic-Trading.jpg",
+      },
+      {
+        name: "Exist",
+        logoUrl: "https://e-vents.ph/wp-content/uploads/2025/07/Exist-Logo.jpg",
+      },
+      {
+        name: "Sharp",
+        logoUrl: "https://e-vents.ph/wp-content/uploads/2025/07/Sharp-Logo.jpg",
+      },
+    ],
+  },
+  {
+    title: "Event Supporters",
+    cardHeight: "h-24",
+    cardWidth: "w-40",
+    sponsors: [
+      {
+        name: "Office of Sen. Win Gatchalian",
+        logoUrl:
+          "https://e-vents.ph/wp-content/uploads/2025/04/Win-Gatchalian-2025.jpg",
+      },
+      {
+        name: "MENRE-BARMM",
+        logoUrl:
+          "https://e-vents.ph/wp-content/uploads/2025/05/MENRE-BARMM.png",
+      },
+      {
+        name: "Philippine Energy Research and Policy Institute",
+        logoUrl:
+          "https://e-vents.ph/wp-content/uploads/2025/07/Philippine-Energy-Research-and-Policy-Institute.jpg",
+      },
+      {
+        name: "Philippine Green Building Council",
+        logoUrl:
+          "https://e-vents.ph/wp-content/uploads/2025/07/Philippine-Green-Building-Council-Logo.jpg",
+      },
+      {
+        name: "Arthaland",
+        logoUrl: "https://e-vents.ph/wp-content/uploads/2025/03/Arthaland.jpg",
+      },
+      {
+        name: "PHILRECA",
+        logoUrl:
+          "https://e-vents.ph/wp-content/uploads/2025/05/PHILRECA-PWE2025.jpg",
+      },
       {
         name: "The Climate Reality Project Philippines",
-        symbol: "CLIMATE REALITY",
+        logoUrl:
+          "https://e-vents.ph/wp-content/uploads/2025/06/Climate-Reality-Project.jpg",
       },
-      { name: "Mindanao Development Authority", symbol: "MinDA" },
-      { name: "Bangko Sentral ng Pilipinas", symbol: "BSP" },
-      { name: "Board of Investments", symbol: "BOI" },
       {
-        name: "Center for Renewable Energy and Sustainable Technology",
-        symbol: "CREST",
+        name: "IEMOP",
+        logoUrl: "https://e-vents.ph/wp-content/uploads/2025/06/IEMOP.jpg",
+      },
+      {
+        name: "ECCP",
+        logoUrl: "https://e-vents.ph/wp-content/uploads/2025/06/ECCP.jpg",
+      },
+      {
+        name: "PhilSurv",
+        logoUrl: "https://e-vents.ph/wp-content/uploads/2025/07/PhilSurv.jpg",
+      },
+      {
+        name: "Syneria",
+        logoUrl: "https://e-vents.ph/wp-content/uploads/2025/07/Syneria.jpg",
+      },
+      {
+        name: "InterBiz",
+        logoUrl: "https://e-vents.ph/wp-content/uploads/2025/07/InterBiz.jpg",
+      },
+      {
+        name: "BOI Philippines",
+        logoUrl:
+          "https://e-vents.ph/wp-content/uploads/2025/07/BOI-Philippines.jpg",
+      },
+      {
+        name: "ZNSHINE SOLAR",
+        logoUrl:
+          "https://e-vents.ph/wp-content/uploads/2025/07/ZNSHINE-SOLAR.jpg",
+      },
+      {
+        name: "AirSpeed",
+        logoUrl:
+          "https://e-vents.ph/wp-content/uploads/2025/07/AirSpeed-Logo.jpg",
+      },
+      {
+        name: "Siemens",
+        logoUrl: "https://e-vents.ph/wp-content/uploads/2025/07/Siemens.jpg",
+      },
+      {
+        name: "SkySails Power",
+        logoUrl:
+          "https://e-vents.ph/wp-content/uploads/2025/07/SkySails-Power.jpg",
+      },
+      {
+        name: "Greenway Trading",
+        logoUrl:
+          "https://e-vents.ph/wp-content/uploads/2025/07/Greenway-Trading.jpg",
+      },
+      {
+        name: "Gemwood",
+        logoUrl:
+          "https://e-vents.ph/wp-content/uploads/2025/07/Gemwood-Logo.jpg",
+      },
+      {
+        name: "Sea Trench Offshore",
+        logoUrl:
+          "https://e-vents.ph/wp-content/uploads/2025/08/Sea-Trench-Offshore.jpg",
+      },
+      {
+        name: "Australian Government Trade and Investment Commission",
+        logoUrl:
+          "https://e-vents.ph/wp-content/uploads/2025/08/Australian-Government-Trade-and-Investment-Commission.jpg",
+      },
+      {
+        name: "UGEP",
+        logoUrl: "https://e-vents.ph/wp-content/uploads/2025/08/UGEP.jpg",
       },
     ],
   },
   {
-    category: "Media Partners",
+    title: "Media Partners",
+    cardHeight: "h-24",
+    cardWidth: "w-40",
     sponsors: [
-      { name: "Power Philippines", symbol: "POWER PH" },
-      { name: "E-VENTS Worldwide", symbol: "E-VENTS" },
+      {
+        name: "Power Philippines",
+        logoUrl:
+          "https://e-vents.ph/wp-content/uploads/2025/04/Power-Philippines.jpg",
+      },
+      {
+        name: "Maps Globe",
+        logoUrl: "https://e-vents.ph/wp-content/uploads/2025/05/Maps-Globe.jpg",
+      },
     ],
   },
 ];
 
-function LogoCard({ name, symbol }: Sponsor) {
+function LogoCard({
+  name,
+  logoUrl,
+  cardHeight,
+  cardWidth,
+}: Sponsor & { cardHeight: string; cardWidth: string }) {
   return (
-    <div className="bg-white border border-border/60 shadow-sm rounded-xl flex flex-col items-center justify-center p-6 h-32 transition-all duration-300 hover:shadow-md hover:border-primary/40 hover:-translate-y-1">
-      <span className="font-display font-bold text-xl md:text-2xl mb-1 text-primary tracking-wide">
-        {symbol}
-      </span>
-      <span className="font-medium text-xs md:text-sm text-center text-muted-foreground line-clamp-2">
-        {name}
-      </span>
+    <div
+      className={`bg-white border border-border/60 shadow-sm rounded-xl flex items-center justify-center p-4 ${cardHeight} ${cardWidth} transition-all duration-300 hover:shadow-md hover:border-primary/40 hover:-translate-y-1`}
+      title={name}
+    >
+      <img
+        src={logoUrl}
+        alt={name}
+        loading="lazy"
+        className="max-h-full max-w-full object-contain"
+      />
     </div>
   );
 }
@@ -96,6 +251,13 @@ export function Sponsors() {
     <section id="sponsors" className="py-24 bg-background">
       <div className="container mx-auto px-4 md:px-6">
         <div className="text-center max-w-3xl mx-auto mb-16">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            className="w-12 h-[2px] bg-gold mx-auto mb-6"
+          />
+
           <motion.h2
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -103,41 +265,41 @@ export function Sponsors() {
             transition={{ delay: 0.1 }}
             className="text-3xl md:text-5xl font-display font-bold text-foreground mb-6"
           >
-            Event Sponsors &amp; Partners
+            Events Sponsors, Supporters &amp; Partners
           </motion.h2>
+
+          <motion.p
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ delay: 0.2 }}
+            className="text-lg text-muted-foreground"
+          >
+            PhREC 2026 is made possible by the support of industry leaders
+            committed to a sustainable future.
+          </motion.p>
         </div>
 
-        <div className="space-y-12 max-w-5xl mx-auto">
-          {sponsorTiers.map((tier, tierIdx) => (
+        <div className="space-y-14 max-w-5xl mx-auto">
+          {sponsorCategories.map((category, catIdx) => (
             <motion.div
-              key={tier.category}
+              key={category.title}
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ delay: tierIdx * 0.1 }}
+              transition={{ delay: catIdx * 0.05 }}
             >
-              <h3 className="text-center font-display font-bold text-[#002b49] text-base uppercase tracking-widest mb-2">
-                {tier.category}
+              <h3 className="text-center font-display font-bold text-[#002b49] text-sm uppercase tracking-widest mb-6">
+                {category.title}
               </h3>
-
-              <div className="w-75 h-[2px] bg-[#002b49] mx-auto mb-6 rounded-full" />
-
-              <div
-                className={`grid gap-4 md:gap-6 justify-center ${
-                  tier.sponsors.length === 1
-                    ? "grid-cols-1 max-w-xs mx-auto"
-                    : tier.sponsors.length === 2
-                      ? "grid-cols-1 sm:grid-cols-2 max-w-lg mx-auto"
-                      : tier.sponsors.length === 3
-                        ? "grid-cols-1 sm:grid-cols-3 max-w-3xl mx-auto"
-                        : "grid-cols-2 sm:grid-cols-3 md:grid-cols-4"
-                }`}
-              >
-                {tier.sponsors.map((sponsor) => (
+              <div className="flex flex-wrap justify-center gap-6">
+                {category.sponsors.map((sponsor) => (
                   <LogoCard
                     key={sponsor.name}
                     name={sponsor.name}
-                    symbol={sponsor.symbol}
+                    logoUrl={sponsor.logoUrl}
+                    cardHeight={category.cardHeight}
+                    cardWidth={category.cardWidth}
                   />
                 ))}
               </div>

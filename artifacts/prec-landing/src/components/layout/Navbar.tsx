@@ -22,7 +22,7 @@ export function Navbar() {
   };
 
   const navItems = [
-    { label: "Event Details", id: "about" },
+    { label: "Event Details", id: "introduction" },
     { label: "Speakers", id: "speakers" },
     { label: "Sponsors", id: "sponsors" },
     { label: "Past Events", id: "past-events" },
