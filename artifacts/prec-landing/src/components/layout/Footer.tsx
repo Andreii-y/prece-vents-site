@@ -164,6 +164,16 @@ export function Footer() {
               <div className="flex items-start gap-3">
                 <Mail className="w-5 h-5 text-gold shrink-0 mt-0.5" />
                 <a
+                  href="mailto:marketing@e-vents"
+                  className="hover:text-white transition-colors"
+                >
+                  marketing@e-vents
+                </a>
+              </div>
+
+              <div className="flex items-start gap-3">
+                <Mail className="w-5 h-5 text-gold shrink-0 mt-0.5" />
+                <a
                   href="mailto:rj@e-vents.ph"
                   className="hover:text-white transition-colors"
                 >

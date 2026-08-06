@@ -23,7 +23,7 @@ export function MessageSenator() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.5 }}
-          className="grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch max-w-3xl mx-auto"
+          className="grid grid-cols-2 gap-3 sm:gap-6 items-stretch max-w-3xl mx-auto"
         >
           <div className="rounded-sm overflow-hidden shadow-2xl">
             <img
@@ -33,12 +33,12 @@ export function MessageSenator() {
             />
           </div>
 
-          <div className="bg-white text-slate-800 rounded-sm shadow-2xl flex flex-col items-center justify-center text-center p-8">
-            <p className="text-xs uppercase tracking-widest text-gold font-bold mb-3">
+          <div className="bg-white text-slate-800 rounded-sm shadow-2xl flex flex-col items-center justify-center text-center p-3 sm:p-8">
+            <p className="text-[9px] sm:text-xs uppercase tracking-widest text-gold font-bold mb-1 sm:mb-3">
               Placeholder
             </p>
-            <p className="text-sm text-slate-600 leading-relaxed">
-              Official message pending — to be added once received from the
+            <p className="text-[10px] sm:text-sm text-slate-600 leading-relaxed">
+              Official message pending, to be added once received from the
               Office of Sen. Win Gatchalian for the 4th Philippine Renewable
               Energy Conference & Exhibition 2026.
             </p>

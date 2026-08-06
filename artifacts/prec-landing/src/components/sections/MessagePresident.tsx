@@ -22,11 +22,11 @@ export function MessagePresident() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.5 }}
-          className="grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch max-w-5xl mx-auto"
+          className="grid grid-cols-2 gap-3 sm:gap-6 items-stretch max-w-5xl mx-auto"
         >
           {/* Left: Letter image, clearly marked as a draft placeholder */}
           <div className="relative rounded-sm overflow-hidden shadow-2xl bg-white">
-            <div className="absolute top-0 left-0 right-0 z-10 bg-gold text-[#1A1A1A] text-center text-xs font-bold uppercase tracking-widest py-2">
+            <div className="absolute top-0 left-0 right-0 z-10 bg-gold text-[#1A1A1A] text-center text-[8px] sm:text-xs font-bold uppercase tracking-widest py-1 sm:py-2 px-1">
               Placeholder — pending official 2026 message
             </div>
             <img

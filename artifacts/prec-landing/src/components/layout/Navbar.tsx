@@ -26,7 +26,7 @@ export function Navbar() {
     { label: "Speakers", id: "speakers" },
     { label: "Sponsors", id: "sponsors" },
     { label: "Past Events", id: "past-events" },
-    { label: "Contacts", id: "contact" },
+    { label: "Contact Us", id: "contact" },
   ];
 
   return (
