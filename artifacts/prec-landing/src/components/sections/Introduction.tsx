@@ -12,12 +12,22 @@ export function Introduction() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-100px" }}
           transition={{ duration: 0.6 }}
+          className="grid grid-cols-1 lg:grid-cols-3 gap-10 lg:gap-16"
         >
-          <h2 className="text-center whitespace-nowrap text-[clamp(0.85rem,3.4vw,2.25rem)] font-display font-bold text-[#3D7A8C] mb-10">
-            EmPOWERing the Philippines Through Sustainable &amp; Reliable Power
-          </h2>
+          {/* Title - Left */}
+          <div className="lg:col-span-1">
+            <h2 className="lg:sticky lg:top-24 text-left text-2xl md:text-3xl font-display font-bold text-[#3D7A8C] leading-tight">
+              Em
+              <span className="text-[#4CAF50]">POWER</span>
+              ing the Philippines Through Sustainable &amp; Reliable Power
+            </h2>
+          </div>
 
-          <div className="max-w-3xl mx-auto space-y-5 text-base leading-7 text-muted-foreground">
+          {/* Divider */}
+          <div className="hidden lg:block absolute left-[35%] top-15 bottom-15 w-[3px] bg-gradient-to-b from-[#3D7A8C] to-[#1B5E20]" />
+
+          {/* Body - Right */}
+          <div className="lg:col-span-2 space-y-5 text-base text-justify leading-7 text-muted-foreground">
             <p>
               The Philippines is experiencing record-high demand for energy,
               driven by rapid urbanization, industrial growth, and expanding
@@ -26,7 +36,6 @@ export function Introduction() {
               delivering not only cleaner power but also long-term economic
               resilience and energy security.
             </p>
-
             <p>
               The government has outlined ambitious renewable energy targets,
               aiming to increase the share of renewables in the power generation
@@ -35,7 +44,6 @@ export function Introduction() {
               Philippines is opening the door for both local and global players
               to participate in building a cleaner energy future.
             </p>
-
             <p>
               <span className="font-semibold text-foreground">
                 The 4th Philippine Renewable Energy Conference &amp; Exhibition
@@ -48,7 +56,6 @@ export function Introduction() {
               on a bold mission to drive the nation's transition toward a
               sustainable, reliable, and future-ready energy landscape.
             </p>
-
             <p>
               More than just a conference, this is where ideas ignite action and
               opportunities turn into impact. Experience two days of high-level

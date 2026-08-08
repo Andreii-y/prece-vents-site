@@ -3,6 +3,7 @@ import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { Calendar, MapPin, ArrowRight } from "lucide-react";
 import heroBg from "@assets/generated_images/hero-bg-2.png";
+import firstGenLogo from "@assets/generated_images/FirstGen-Hero.png";
 
 export function Hero() {
   const [timeLeft, setTimeLeft] = useState({
@@ -52,7 +53,7 @@ export function Hero() {
   };
 
   return (
-    <section className="relative min-h-[100dvh] flex items-center justify-center pt-20 overflow-hidden bg-dark-teal">
+    <section className="relative min-h-[100dvh] flex items-center justify-center pt-5 overflow-hidden bg-dark-teal">
       {/* Background Image with Overlay */}
       <div className="absolute inset-0 z-0">
         <img
@@ -109,11 +110,16 @@ export function Hero() {
             transition={{ duration: 0.6, delay: 0.4 }}
             className="flex flex-col sm:flex-row items-center justify-center gap-6 mb-12 text-white/90"
           >
-            <div className="flex items-center gap-2">
-              <Calendar className="w-5 h-5 text-gold" />
-              <span className="font-medium text-white">
-                Oct 28–29, 2026 (Wednesday-Thursday)
-              </span>
+            <div className="flex items-start gap-2">
+              <Calendar className="w-5 h-5 text-gold mt-0.5" />
+              <div className="flex flex-col">
+                <span className="font-medium text-white">
+                  October 28 to 29, 2026
+                </span>
+                <span className="text-sm text-white/70">
+                  (Wednesday, Thursday)
+                </span>
+              </div>
             </div>
             <div className="hidden sm:block w-1.5 h-1.5 rounded-full bg-white/30" />
             <div className="flex items-center gap-2">

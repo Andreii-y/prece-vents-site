@@ -5,7 +5,7 @@ import winLogo from "../../../../../attached_assets/generated_images/winlogo.png
 export function MessageSenator() {
   return (
     <section id="message-senator" className="py-16 bg-[#2B4379] text-white">
-      <div className="container mx-auto px-4 md:px-6 max-w-4xl">
+      <div className="container mx-auto px-4 md:px-6 max-w-6xl">
         {/* Header Title & Logo Accent */}
         <div className="text-center mb-10 flex flex-col items-center">
           <img src={winLogo} alt="" className="w-20 h-20 object-contain mb-3" />
@@ -23,7 +23,7 @@ export function MessageSenator() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.5 }}
-          className="grid grid-cols-2 gap-3 sm:gap-6 items-stretch max-w-10xl mx-auto"
+          className="grid grid-cols-2 gap-3 sm:gap-6 items-stretch max-w-5xl mx-auto"
         >
           <div className="rounded-sm overflow-hidden shadow-2xl">
             <img

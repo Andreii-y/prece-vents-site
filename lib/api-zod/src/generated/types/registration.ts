@@ -13,6 +13,8 @@ export interface Registration {
   company_office_number: string;
   company_address: string;
   company_email: string;
+  /** @minLength 1 */
+  industry: string;
   full_name: string;
   job_title: string;
   mobile_number: string;

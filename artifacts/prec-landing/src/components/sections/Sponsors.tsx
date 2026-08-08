@@ -5,6 +5,12 @@ interface Sponsor {
   logoUrl: string;
 }
 
+const energySponsor: Sponsor = {
+  name: "First Gen",
+  logoUrl:
+    "https://e-vents.ph/wp-content/uploads/2025/05/First-Gen-Energy-Partners.png",
+};
+
 const allSponsors: Sponsor[] = [
   {
     name: "San Miguel Global Power",
@@ -186,11 +192,6 @@ const allSponsors: Sponsor[] = [
     logoUrl: "https://e-vents.ph/wp-content/uploads/2021/10/ciac.jpg",
   },
   {
-    name: "First Gen",
-    logoUrl:
-      "https://e-vents.ph/wp-content/uploads/2021/10/First-Gen-Horizontal-Logo-with-Tagline.jpg",
-  },
-  {
     name: "Sungrow",
     logoUrl:
       "https://e-vents.ph/wp-content/uploads/2022/07/Sungrow-white-bg.png",
@@ -277,16 +278,204 @@ const allSponsors: Sponsor[] = [
   },
 
   // smart city sponsors
-  // {
-  //   name: "            ",
-  //   logoUrl: "         ",
-  // },
+  {
+    name: "Motorola Solutions",
+    logoUrl:
+      "https://e-vents.ph/wp-content/uploads/2026/01/Motorola-Solutions.jpg",
+  },
+  {
+    name: "Maxnet",
+    logoUrl: "https://e-vents.ph/wp-content/uploads/2026/04/Maxnet.jpg",
+  },
+  {
+    name: "Schindler",
+    logoUrl: "https://e-vents.ph/wp-content/uploads/2026/04/Schindler.jpg",
+  },
+  {
+    name: "VS Techs (Dell)",
+    logoUrl: "https://e-vents.ph/wp-content/uploads/2026/05/VS-Techs-DELL.jpg",
+  },
+  {
+    name: "Hiraya Tech",
+    logoUrl: "https://e-vents.ph/wp-content/uploads/2026/05/Hiraya-Tech.jpg",
+  },
+  {
+    name: "Lancaster",
+    logoUrl: "https://e-vents.ph/wp-content/uploads/2026/05/Lancaster.jpg",
+  },
+  {
+    name: "Viruni",
+    logoUrl: "https://e-vents.ph/wp-content/uploads/2026/05/Viruni.jpg",
+  },
+  {
+    name: "Arkotech",
+    logoUrl: "https://e-vents.ph/wp-content/uploads/2026/05/Arkotech.jpg",
+  },
+  {
+    name: "Netpoleon",
+    logoUrl: "https://e-vents.ph/wp-content/uploads/2026/05/Netpoleon.jpg",
+  },
+  {
+    name: "Trancelestial",
+    logoUrl: "https://e-vents.ph/wp-content/uploads/2026/05/Trancelestial.jpg",
+  },
+  {
+    name: "Zimo System",
+    logoUrl: "https://e-vents.ph/wp-content/uploads/2026/05/Zimo-System.jpg",
+  },
+  {
+    name: "V-Office",
+    logoUrl: "https://e-vents.ph/wp-content/uploads/2026/01/V-Office.jpg",
+  },
+  {
+    name: "MedsTech",
+    logoUrl: "https://e-vents.ph/wp-content/uploads/2026/04/MedsTech.jpg",
+  },
+  {
+    name: "TPP Power",
+    logoUrl: "https://e-vents.ph/wp-content/uploads/2026/04/TPP-Power.jpg",
+  },
+  {
+    name: "IOT Technology",
+    logoUrl: "https://e-vents.ph/wp-content/uploads/2026/01/IOT-Technology.jpg",
+  },
+  {
+    name: "Hytera",
+    logoUrl: "https://e-vents.ph/wp-content/uploads/2026/04/Hytera.jpg",
+  },
+  {
+    name: "Sangfor",
+    logoUrl: "https://e-vents.ph/wp-content/uploads/2026/05/Sangfor.jpg",
+  },
+  {
+    name: "SMDC",
+    logoUrl: "https://e-vents.ph/wp-content/uploads/2026/04/smdc.jpg",
+  },
+  {
+    name: "SMDC Nature",
+    logoUrl: "https://e-vents.ph/wp-content/uploads/2026/05/SMDC-Nature.jpg",
+  },
+  {
+    name: "Hik-Vision",
+    logoUrl: "https://e-vents.ph/wp-content/uploads/2026/04/Hik-Vision.jpg",
+  },
+  {
+    name: "Acceler8",
+    logoUrl: "https://e-vents.ph/wp-content/uploads/2026/04/Acceler8.jpg",
+  },
+  {
+    name: "VS Techs",
+    logoUrl: "https://e-vents.ph/wp-content/uploads/2026/05/VS-Techs.jpg",
+  },
+  {
+    name: "Dito",
+    logoUrl: "https://e-vents.ph/wp-content/uploads/2026/05/Dito.jpg",
+  },
+  {
+    name: "Asus",
+    logoUrl: "https://e-vents.ph/wp-content/uploads/2026/05/Asus.jpg",
+  },
+  {
+    name: "YFC",
+    logoUrl: "https://e-vents.ph/wp-content/uploads/2026/05/YFC.jpg",
+  },
+  {
+    name: "MPWS",
+    logoUrl: "https://e-vents.ph/wp-content/uploads/2026/05/MPWS.jpg",
+  },
+  {
+    name: "Muyano",
+    logoUrl: "https://e-vents.ph/wp-content/uploads/2026/05/Muyano.jpg",
+  },
+  {
+    name: "Trends",
+    logoUrl: "https://e-vents.ph/wp-content/uploads/2026/05/Trends.jpg",
+  },
+  {
+    name: "Canadian Chamber of Commerce Philippines",
+    logoUrl:
+      "https://e-vents.ph/wp-content/uploads/2026/01/Canadian-Chambers.jpg",
+  },
+  {
+    name: "British Chamber of Commerce Philippines",
+    logoUrl:
+      "https://e-vents.ph/wp-content/uploads/2026/02/British-Chamber-of-Commerce.jpg",
+  },
+  {
+    name: "CCI France Philippines",
+    logoUrl:
+      "https://e-vents.ph/wp-content/uploads/2026/02/CCI-France-Philippines.jpg",
+  },
+  {
+    name: "JCI",
+    logoUrl: "https://e-vents.ph/wp-content/uploads/2026/05/JCI.jpg",
+  },
+  {
+    name: "City of Baguio",
+    logoUrl: "https://e-vents.ph/wp-content/uploads/2026/03/Baguio.jpg",
+  },
+  {
+    name: "City of Pasay",
+    logoUrl: "https://e-vents.ph/wp-content/uploads/2026/05/Pasay.jpg",
+  },
+  {
+    name: "Smart Cities",
+    logoUrl: "https://e-vents.ph/wp-content/uploads/2026/04/smart-cities.jpg",
+  },
+  {
+    name: "NordCham Philippines",
+    logoUrl: "https://e-vents.ph/wp-content/uploads/2026/03/NordCham.jpg",
+  },
+  {
+    name: "TradeIL",
+    logoUrl: "https://e-vents.ph/wp-content/uploads/2026/03/TradeIL.jpg",
+  },
+  {
+    name: "BFBC",
+    logoUrl: "https://e-vents.ph/wp-content/uploads/2026/03/BFBC.jpg",
+  },
+  {
+    name: "DOST",
+    logoUrl: "https://e-vents.ph/wp-content/uploads/2025/12/DOST.jpg",
+  },
+  {
+    name: "BCDA",
+    logoUrl: "https://e-vents.ph/wp-content/uploads/2026/03/BCDA.jpg",
+  },
+  {
+    name: "MMDA",
+    logoUrl: "https://e-vents.ph/wp-content/uploads/2026/05/MMDA.jpg",
+  },
+  {
+    name: "PCCI",
+    logoUrl: "https://e-vents.ph/wp-content/uploads/2026/05/PCCI.jpg",
+  },
+  {
+    name: "ANC",
+    logoUrl: "https://e-vents.ph/wp-content/uploads/2026/05/ANC.jpg",
+  },
+  {
+    name: "Keepital",
+    logoUrl: "https://e-vents.ph/wp-content/uploads/2025/11/Keepital.jpg",
+  },
+  {
+    name: "Ticketoc",
+    logoUrl: "https://e-vents.ph/wp-content/uploads/2026/05/ticketoc.jpg",
+  },
 ];
 
-function LogoCard({ name, logoUrl }: Sponsor) {
+function LogoCard({
+  name,
+  logoUrl,
+  size = "default",
+}: Sponsor & { size?: "default" | "large" }) {
   return (
     <div
-      className="bg-white border border-border/60 shadow-sm rounded-xl flex items-center justify-center p-2 sm:p-3 md:p-4 h-16 sm:h-24 md:h-28 w-24 sm:w-36 md:w-44 transition-all duration-300 hover:shadow-md hover:border-primary/40 hover:-translate-y-1"
+      className={
+        size === "large"
+          ? "bg-white border border-border/60 shadow-sm rounded-xl flex items-center justify-center p-4 sm:p-6 md:p-8 h-28 sm:h-40 md:h-48 w-40 sm:w-64 md:w-80 transition-all duration-300 hover:shadow-md hover:border-primary/40 hover:-translate-y-1"
+          : "bg-white border border-border/60 shadow-sm rounded-xl flex items-center justify-center p-2 sm:p-3 md:p-4 h-16 sm:h-24 md:h-28 w-24 sm:w-36 md:w-44 transition-all duration-300 hover:shadow-md hover:border-primary/40 hover:-translate-y-1"
+      }
       title={name}
     >
       <img
@@ -311,7 +500,7 @@ export function Sponsors() {
           />
           {/* Decorative Divider */}
           <div className="flex items-center justify-center gap-4 mb-6">
-            <div className="h-1 w-150 bg-[#002b49]"></div>
+            <div className="h-1 w-[150px] bg-[#002b49]"></div>
           </div>
 
           <motion.h2
@@ -325,6 +514,25 @@ export function Sponsors() {
           </motion.h2>
         </div>
 
+        {/* Previous Energy Sponsor */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          className="mb-14"
+        >
+          <h3 className="text-center font-display font-bold text-[#002b49] text-sm uppercase tracking-widest mb-6">
+            Previous Energy Sponsor
+          </h3>
+          <div className="flex justify-center">
+            <LogoCard
+              name={energySponsor.name}
+              logoUrl={energySponsor.logoUrl}
+              size="large"
+            />
+          </div>
+        </motion.div>
+
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -333,7 +541,7 @@ export function Sponsors() {
         >
           {allSponsors.map((sponsor) => (
             <LogoCard
-              key={sponsor.name}
+              key={sponsor.logoUrl}
               name={sponsor.name}
               logoUrl={sponsor.logoUrl}
             />

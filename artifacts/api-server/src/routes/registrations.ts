@@ -44,6 +44,7 @@ router.post("/register", async (req, res): Promise<void> => {
       company_office_number: data.company_office_number,
       company_address: data.company_address,
       company_email: data.company_email,
+      industry: data.industry,
       full_name: data.full_name,
       job_title: data.job_title,
       mobile_number: data.mobile_number,
@@ -88,6 +89,7 @@ router.post("/register", async (req, res): Promise<void> => {
               <tr><td><strong>Company Office #</strong></td><td>${inserted.company_office_number}</td></tr>
               <tr><td><strong>Company Address</strong></td><td>${inserted.company_address}</td></tr>
               <tr><td><strong>Company Email</strong></td><td>${inserted.company_email}</td></tr>
+              <tr><td><strong>Industry</strong></td><td>${inserted.industry}</td></tr>
               <tr><td><strong>Personal Email</strong></td><td>${inserted.email}</td></tr>
               <tr><td><strong>Mobile</strong></td><td>${inserted.mobile_number}</td></tr>
               <tr><td><strong>Registration Type</strong></td><td style="text-transform:capitalize">${inserted.registration_type}${inserted.registration_type_other ? ` (${inserted.registration_type_other})` : ""}</td></tr>

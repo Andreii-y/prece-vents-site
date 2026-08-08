@@ -1,231 +1,239 @@
-openapi: 3.1.0
-info:
-  # Do not change the title, if the title changes, the import paths will be broken
-  title: Api
-  version: 0.1.0
-  description: API specification for PREC 2026 event landing site
-servers:
-  - url: /api
-    description: Base API path
-tags:
-  - name: health
-    description: Health operations
-  - name: registrations
-    description: Event registration operations
-paths:
-  /healthz:
-    get:
-      operationId: healthCheck
-      tags: [health]
-      summary: Health check
-      description: Returns server health status
-      responses:
-        "200":
-          description: Healthy
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/HealthStatus"
+              openapi: 3.1.0
+              info:
+                # Do not change the title, if the title changes, the import paths will be broken
+                title: Api
+                version: 0.1.0
+                description: API specification for PREC 2026 event landing site
+              servers:
+                - url: /api
+                  description: Base API path
+              tags:
+                - name: health
+                  description: Health operations
+                - name: registrations
+                  description: Event registration operations
+              paths:
+                /healthz:
+                  get:
+                    operationId: healthCheck
+                    tags: [health]
+                    summary: Health check
+                    description: Returns server health status
+                    responses:
+                      "200":
+                        description: Healthy
+                        content:
+                          application/json:
+                            schema:
+                              $ref: "#/components/schemas/HealthStatus"
 
-  /register:
-    post:
-      operationId: createRegistration
-      tags: [registrations]
-      summary: Submit event registration
-      description: Validates and stores a registration submission for PREC 2026
-      requestBody:
-        required: true
-        content:
-          application/json:
-            schema:
-              $ref: "#/components/schemas/RegistrationInput"
-      responses:
-        "201":
-          description: Registration submitted successfully
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/Registration"
-        "400":
-          description: Validation error
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/ErrorResponse"
-        "409":
-          description: Email already registered
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/ErrorResponse"
+                /register:
+                  post:
+                    operationId: createRegistration
+                    tags: [registrations]
+                    summary: Submit event registration
+                    description: Validates and stores a registration submission for PREC 2026
+                    requestBody:
+                      required: true
+                      content:
+                        application/json:
+                          schema:
+                            $ref: "#/components/schemas/RegistrationInput"
+                    responses:
+                      "201":
+                        description: Registration submitted successfully
+                        content:
+                          application/json:
+                            schema:
+                              $ref: "#/components/schemas/Registration"
+                      "400":
+                        description: Validation error
+                        content:
+                          application/json:
+                            schema:
+                              $ref: "#/components/schemas/ErrorResponse"
+                      "409":
+                        description: Email already registered
+                        content:
+                          application/json:
+                            schema:
+                              $ref: "#/components/schemas/ErrorResponse"
 
-  /registrations:
-    get:
-      operationId: listRegistrations
-      tags: [registrations]
-      summary: List all registrations
-      description: Returns all registration submissions for internal review. NOTE — add authentication before exposing publicly.
-      responses:
-        "200":
-          description: List of registrations
-          content:
-            application/json:
-              schema:
-                type: array
-                items:
-                  $ref: "#/components/schemas/Registration"
+                /registrations:
+                  get:
+                    operationId: listRegistrations
+                    tags: [registrations]
+                    summary: List all registrations
+                    description: Returns all registration submissions for internal review. NOTE — add authentication before exposing publicly.
+                    responses:
+                      "200":
+                        description: List of registrations
+                        content:
+                          application/json:
+                            schema:
+                              type: array
+                              items:
+                                $ref: "#/components/schemas/Registration"
 
-  /registrations/stats:
-    get:
-      operationId: getRegistrationStats
-      tags: [registrations]
-      summary: Get registration statistics
-      description: Returns aggregate counts by inquiry type and total registrations
-      responses:
-        "200":
-          description: Registration statistics
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/RegistrationStats"
+                /registrations/stats:
+                  get:
+                    operationId: getRegistrationStats
+                    tags: [registrations]
+                    summary: Get registration statistics
+                    description: Returns aggregate counts by inquiry type and total registrations
+                    responses:
+                      "200":
+                        description: Registration statistics
+                        content:
+                          application/json:
+                            schema:
+                              $ref: "#/components/schemas/RegistrationStats"
 
-components:
-  schemas:
-    HealthStatus:
-      type: object
-      properties:
-        status:
-          type: string
-      required:
-        - status
+              components:
+                schemas:
+                  HealthStatus:
+                    type: object
+                    properties:
+                      status:
+                        type: string
+                    required:
+                      - status
 
-    RegistrationInput:
-      type: object
-      required:
-        - company_name
-        - company_office_number
-        - company_address
-        - company_email
-        - full_name
-        - job_title
-        - mobile_number
-        - email
-        - registration_type
-        - re_usage
-        - re_solutions
-        - re_recommendations
-      properties:
-        company_name:
-          type: string
-          minLength: 1
-        company_office_number:
-          type: string
-          minLength: 1
-        company_address:
-          type: string
-          minLength: 1
-        company_email:
-          type: string
-        full_name:
-          type: string
-          minLength: 2
-        job_title:
-          type: string
-          minLength: 1
-        mobile_number:
-          type: string
-          minLength: 7
-        email:
-          type: string
-        registration_type:
-          type: string
-          enum: [sponsor, exhibitor, speaker, others]
-        registration_type_other:
-          type: string
-        re_usage:
-          type: string
-          minLength: 1
-          description: Are you currently using Renewable Energy Technology in your buildings/facilities?
-        re_solutions:
-          type: string
-          minLength: 1
-        re_recommendations:
-          type: string
-          minLength: 1
+                  RegistrationInput:
+                    type: object
+                    required:
+                      - company_name
+                      - company_office_number
+                      - company_address
+                      - company_email
+                      - industry
+                      - full_name
+                      - job_title
+                      - mobile_number
+                      - email
+                      - registration_type
+                      - re_usage
+                      - re_solutions
+                      - re_recommendations
+                    properties:
+                      company_name:
+                        type: string
+                        minLength: 1
+                      company_office_number:
+                        type: string
+                        minLength: 1
+                      company_address:
+                        type: string
+                        minLength: 1
+                      company_email:
+                        type: string
+                      industry:
+                        type: string
+                        minLength: 1
+                      full_name:
+                        type: string
+                        minLength: 2
+                      job_title:
+                        type: string
+                        minLength: 1
+                      mobile_number:
+                        type: string
+                        minLength: 7
+                      email:
+                        type: string
+                      registration_type:
+                        type: string
+                        enum: [sponsor, exhibitor, speaker, others]
+                      registration_type_other:
+                        type: string
+                      re_usage:
+                        type: string
+                        minLength: 1
+                        description: Are you currently using Renewable Energy Technology in your buildings/facilities?
+                      re_solutions:
+                        type: string
+                        minLength: 1
+                      re_recommendations:
+                        type: string
+                        minLength: 1
 
-    Registration:
-      type: object
-      required:
-        - id
-        - company_name
-        - company_office_number
-        - company_address
-        - company_email
-        - full_name
-        - job_title
-        - mobile_number
-        - email
-        - registration_type
-        - re_usage
-        - re_solutions
-        - re_recommendations
-        - created_at
-      properties:
-        id:
-          type: number
-        company_name:
-          type: string
-        company_office_number:
-          type: string
-        company_address:
-          type: string
-        company_email:
-          type: string
-        full_name:
-          type: string
-        job_title:
-          type: string
-        mobile_number:
-          type: string
-        email:
-          type: string
-        registration_type:
-          type: string
-          enum: [sponsor, exhibitor, speaker, others]
-        registration_type_other:
-          type: string
-        re_usage:
-          type: string
-        re_solutions:
-          type: string
-        re_recommendations:
-          type: string
-        created_at:
-          type: string
-          format: date-time
+                  Registration:
+                    type: object
+                    required:
+                      - id
+                      - company_name
+                      - company_office_number
+                      - company_address
+                      - company_email
+                      - industry
+                      - full_name
+                      - job_title
+                      - mobile_number
+                      - email
+                      - registration_type
+                      - re_usage
+                      - re_solutions
+                      - re_recommendations
+                      - created_at
+                    properties:
+                      id:
+                        type: number
+                      company_name:
+                        type: string
+                      company_office_number:
+                        type: string
+                      company_address:
+                        type: string
+                      company_email:
+                        type: string
+                      industry:
+                        type: string
+                        minLength: 1
+                      full_name:
+                        type: string
+                      job_title:
+                        type: string
+                      mobile_number:
+                        type: string
+                      email:
+                        type: string
+                      registration_type:
+                        type: string
+                        enum: [sponsor, exhibitor, speaker, others]
+                      registration_type_other:
+                        type: string
+                      re_usage:
+                        type: string
+                      re_solutions:
+                        type: string
+                      re_recommendations:
+                        type: string
+                      created_at:
+                        type: string
+                        format: date-time
 
-    RegistrationStats:
-      type: object
-      required:
-        - total
-        - by_registration_type
-        - by_re_usage
-      properties:
-        total:
-          type: number
-        by_registration_type:
-          type: object
-          additionalProperties:
-            type: number
-        by_re_usage:
-          type: object
-          additionalProperties:
-            type: number
+                  RegistrationStats:
+                    type: object
+                    required:
+                      - total
+                      - by_registration_type
+                      - by_re_usage
+                    properties:
+                      total:
+                        type: number
+                      by_registration_type:
+                        type: object
+                        additionalProperties:
+                          type: number
+                      by_re_usage:
+                        type: object
+                        additionalProperties:
+                          type: number
 
-    ErrorResponse:
-      type: object
-      required:
-        - error
-      properties:
-        error:
-          type: string
+                  ErrorResponse:
+                    type: object
+                    required:
+                      - error
+                    properties:
+                      error:
+                        type: string

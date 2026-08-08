@@ -8,6 +8,7 @@ export const registrationsTable = pgTable("registrations", {
   company_office_number: text("company_office_number").notNull(),
   company_address: text("company_address").notNull(),
   company_email: text("company_email").notNull(),
+  industry: text("industry").notNull(),
   full_name: text("full_name").notNull(),
   job_title: text("job_title").notNull(),
   mobile_number: text("mobile_number").notNull(),
@@ -17,10 +18,14 @@ export const registrationsTable = pgTable("registrations", {
   re_usage: text("re_usage").notNull(), // Yes | No | Planning
   re_solutions: text("re_solutions").notNull(),
   re_recommendations: text("re_recommendations").notNull(),
-  created_at: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+  created_at: timestamp("created_at", { withTimezone: true })
+    .notNull()
+    .defaultNow(),
 });
 
-export const insertRegistrationSchema = createInsertSchema(registrationsTable).omit({
+export const insertRegistrationSchema = createInsertSchema(
+  registrationsTable,
+).omit({
   id: true,
   created_at: true,
 });

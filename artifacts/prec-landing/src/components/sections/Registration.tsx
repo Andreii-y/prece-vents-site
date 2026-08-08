@@ -48,6 +48,7 @@ const formSchema = z
       .min(1, "Company Office Number is required"),
     company_address: z.string().min(1, "Company Address is required"),
     company_email: z.string().email("Invalid company email address"),
+    industry: z.string().min(1, "Industry is required"),
 
     // Your Information
     full_name: z.string().min(2, "Full Name is required"),
@@ -102,6 +103,7 @@ export function Registration() {
       company_office_number: "",
       company_address: "",
       company_email: "",
+      industry: "",
       full_name: "",
       job_title: "",
       mobile_number: "",
@@ -263,6 +265,25 @@ export function Registration() {
                           <FormControl>
                             <Input
                               type="email"
+                              className="bg-white text-foreground h-11"
+                              {...field}
+                            />
+                          </FormControl>
+                          <FormMessage />
+                        </FormItem>
+                      )}
+                    />
+                    <FormField
+                      control={form.control}
+                      name="industry"
+                      render={({ field }) => (
+                        <FormItem className="sm:col-span-2">
+                          <FormLabel className="text-white">
+                            Industry *
+                          </FormLabel>
+                          <FormControl>
+                            <Input
+                              placeholder="e.g. Food Manufacturing, Steel, Data Center, Logistics"
                               className="bg-white text-foreground h-11"
                               {...field}
                             />

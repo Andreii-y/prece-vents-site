@@ -24,6 +24,7 @@ export const HealthCheckResponse = zod.object({
 
 
 
+
 export const createRegistrationBodyFullNameMin = 2;
 
 
@@ -39,6 +40,7 @@ export const CreateRegistrationBody = zod.object({
   "company_office_number": zod.string().min(1),
   "company_address": zod.string().min(1),
   "company_email": zod.string(),
+  "industry": zod.string().min(1),
   "full_name": zod.string().min(createRegistrationBodyFullNameMin),
   "job_title": zod.string().min(1),
   "mobile_number": zod.string().min(createRegistrationBodyMobileNumberMin),
@@ -50,12 +52,16 @@ export const CreateRegistrationBody = zod.object({
   "re_recommendations": zod.string().min(1)
 })
 
+
+
+
 export const CreateRegistrationResponse = zod.object({
   "id": zod.number(),
   "company_name": zod.string(),
   "company_office_number": zod.string(),
   "company_address": zod.string(),
   "company_email": zod.string(),
+  "industry": zod.string().min(1),
   "full_name": zod.string(),
   "job_title": zod.string(),
   "mobile_number": zod.string(),
@@ -73,12 +79,16 @@ export const CreateRegistrationResponse = zod.object({
  * Returns all registration submissions for internal review. NOTE — add authentication before exposing publicly.
  * @summary List all registrations
  */
+
+
+
 export const ListRegistrationsResponseItem = zod.object({
   "id": zod.number(),
   "company_name": zod.string(),
   "company_office_number": zod.string(),
   "company_address": zod.string(),
   "company_email": zod.string(),
+  "industry": zod.string().min(1),
   "full_name": zod.string(),
   "job_title": zod.string(),
   "mobile_number": zod.string(),

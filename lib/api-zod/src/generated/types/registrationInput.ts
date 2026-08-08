@@ -15,6 +15,8 @@ export interface RegistrationInput {
   /** @minLength 1 */
   company_address: string;
   company_email: string;
+  /** @minLength 1 */
+  industry: string;
   /** @minLength 2 */
   full_name: string;
   /** @minLength 1 */

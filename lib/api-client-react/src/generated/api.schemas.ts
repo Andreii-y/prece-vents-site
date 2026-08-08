@@ -27,6 +27,8 @@ export interface RegistrationInput {
   /** @minLength 1 */
   company_address: string;
   company_email: string;
+  /** @minLength 1 */
+  industry: string;
   /** @minLength 2 */
   full_name: string;
   /** @minLength 1 */
@@ -63,6 +65,8 @@ export interface Registration {
   company_office_number: string;
   company_address: string;
   company_email: string;
+  /** @minLength 1 */
+  industry: string;
   full_name: string;
   job_title: string;
   mobile_number: string;

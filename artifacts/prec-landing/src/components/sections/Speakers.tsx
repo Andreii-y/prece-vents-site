@@ -1,178 +1,123 @@
 import { motion } from "framer-motion";
 import { User } from "lucide-react";
-import speaker1 from "@assets/generated_images/speaker-1sherwin.jpg";
-import speaker2 from "@assets/generated_images/speaker-2mylene.png";
-import speaker3 from "@assets/generated_images/speaker-3brahim.jpg";
-import speaker5 from "@assets/generated_images/speaker-5ruth.jpg";
+import winGatchalian from "@assets/Speakers_Images/1.-SENATOR-WIN-GATCHALIAN.png";
+import myleneCapongcol from "@assets/Speakers_Images/2.-Usec.-Mylene-Celestino-Capongcol-Department-of-Energy.png";
+import akmadBrahim from "@assets/Speakers_Images/3.-Minister-Akmad-A.-Brahim-Ministry-of-Environment-Natural-Resources-and-Energy-MENRE-BARMM.png";
+import rubyDeGuzman from "@assets/Speakers_Images/4.-Dir.-Ruby-B.-De-Guzman-Department-of-Energy-REMB-Confirmed.png";
+import ruthYuOwen from "@assets/Speakers_Images/5.-Ms.-Ruth-Yu-Owen-ECCP-European-Chamber-of-Commerce-of-The-Philippines.png";
+import lizaPangilinan from "@assets/Speakers_Images/6.-Ms.-Liza-V.-Pangilinan-Department-of-Energy-REMB.png";
+import romeoMontenegro from "@assets/Speakers_Images/7.-Asec.-Romeo-Montenegro-Mindanao-Development-Authority.png";
+import ellenJoyceSuficiencia from "@assets/Speakers_Images/8.-Dir.-Ellen-Joyce-L.-Suficiencia-Bangko-Sentral-ng-Pilipinas.png";
+import roseMarieMendoza from "@assets/Speakers_Images/9.-Dr.-Rose-Marie-Mendoza-Philippine-Board-of-Investments.png";
+import joseLayug from "@assets/Speakers_Images/10.-Atty.-Jose-M.-Layug-Jr.-DREAM-Developers-Of-Renewable-Energy-For-Advancement.png";
+import richieAvigaleRamosPilares from "@assets/Speakers_Images/11.-Atty.-Richie-Avigale-Ramos-Pilares-DREAM-Developers-Of-Renewable-Energy-For-Advancement.png";
+import dennisJordan from "@assets/Speakers_Images/12.-Dennis-B.-Jordan-Meralco-PowerGen-Corporation.png";
+import gilesPuno from "@assets/Speakers_Images/13.-Mr.-Giles-B.-Puno-First-Gen.png";
+import arjonValencia from "@assets/Speakers_Images/14.-Engr.-Arjon-B.-Valencia-Independent-Electricity-Market-Operator-of-the-Philippines-Inc.-IEMOP.png";
+import eufemioBuluran from "@assets/Speakers_Images/15.-Mr.-Eufemio-C.-Buluran-Jr.-National-Grid-Corporation-Of-The-Philippines-Confirmed.png";
+import ryanBragais from "@assets/Speakers_Images/16.-Mr.-Ryan-Jayson-E.-Bragais-National-Grid-Corporation-of-The-Philippines.png";
+import kristinaPobre from "@assets/Speakers_Images/17.-Ar.-Kristina-Samantha-Pobre-Arthaland-Corporation.png";
+import sheilaTrance from "@assets/Speakers_Images/18.-Ms.-Sheila-Trance-Austrade-Australian-Embassy.png";
+import joseUyIII from "@assets/Speakers_Images/19.-Mr.-Jose-Uy-III-Nestle-Philippines.png";
+import marioSuelto from "@assets/Speakers_Images/20.-Mr.-Mario-Lawrence-C-Suelto-Philippine-Green-Building-Council.png";
+import giancarloEnriquez from "@assets/Speakers_Images/21.-Mr.-Giancarlo-Pocholo-Enriquez-The-Climate-Reality-Project-Philippines.png";
+import jobJacobGonzales from "@assets/Speakers_Images/22.-Engr.-Job-Jacob-JJ-Gonzales-Center-for-Renewable-Energy-and-Sustainable-Technology-CREST.png";
+import smithLim from "@assets/Speakers_Images/23.-Mr.-Smith-C.-Lim-SGV-Co.png";
+import kinYuLam from "@assets/Speakers_Images/24.-Mr.-Kin-Yu-Lam-Cargill-Bioindustrial.png";
+import andrewKoger from "@assets/Speakers_Images/25.-Mr.-Andrew-Koger-Green-Tiger-Markets.png";
+import andyChiu from "@assets/Speakers_Images/26.-Mr.-Andy-Chiu-AndSolar-Technology-Co.-Ltd.png";
 
 const speakers = [
   {
-    name: "Senator Win Gatchalian",
-    title: "Chairman",
-    company: "Senate Committee on Ways and Means",
-    image: speaker1,
+    image: winGatchalian,
   },
   {
-    name: "Usec. Mylene Celestino Capongcol",
-    title: "Undersecretary",
-    company: "Department of Energy",
-    image: speaker2,
+    image: myleneCapongcol,
   },
   {
-    name: "Minister Akmad A. Brahim",
-    title: "Minister",
-    company:
-      "Ministry of Environment, Natural Resources and Energy (MENRE) - BARMM",
-    image: speaker3,
+    image: akmadBrahim,
   },
   {
-    name: "Dir. Ruby B. De Guzman",
-    title: "Assistant Director",
-    company:
-      "Department of Energy - Renewable Energy Management Bureau (DOE-REMB)",
-    image: null,
+    image: rubyDeGuzman,
   },
   {
-    name: "Ms. Ruth Yu-Owen",
-    title: "Renewable Energy and Energy Efficiency Chairperson",
-    company: "European Chamber of Commerce of the Philippines (ECCP)",
-    image: speaker5,
+    image: ruthYuOwen,
   },
   {
-    name: "Ms. Liza V. Pangilinan",
-    title: "Chief of the Technical Services Management Division",
-    company:
-      "Department of Energy - Renewable Energy Management Bureau (DOE-REMB)",
-    image: null,
+    image: lizaPangilinan,
   },
   {
-    name: "Asec. Romeo Montenegro",
-    title: "Director for Investment Promotion and Public Affairs Office",
-    company: "Mindanao Development Authority",
-    image: null,
+    image: romeoMontenegro,
   },
   {
-    name: "Dir. Ellen Joyce L. Suficienca",
-    title: "Director of the Sustainability Office",
-    company: "Bangko Sentral ng Pilipinas",
-    image: null,
+    image: ellenJoyceSuficiencia,
   },
   {
-    name: "Ms. Rose Marie O. Mendoza, PHD",
-    title: "Acting Director, Manufacturing Industries Service",
-    company: "Board of Investments",
-    image: null,
+    image: roseMarieMendoza,
   },
   {
-    name: "Atty. Jose M. Layug, JR.",
-    title: "President",
-    company: "Developers of Renewable Energy for AdvanceMent, Inc",
-    image: null,
+    image: joseLayug,
   },
   {
-    name: "Atty. Richie Avigale Ramos-Pilares",
-    title: "Assistant Corporate Secretary and Board Trustee",
-    company: "Developers of Renewable Energy for Advancement, Inc.",
-    image: null,
+    image: richieAvigaleRamosPilares,
   },
   {
-    name: "Mr. Dennis B. Jordan",
-    title: "President and Chief Executive Officer",
-    company: "MGEN Renewable Energy, Inc. and Terra Solar Philippines, Inc.",
-    image: null,
+    image: dennisJordan,
   },
   {
-    name: "Mr. Francis Giles B. Puno",
-    title: "Director, Vice Chairman, President & Chief Operating Officer",
-    company: "First Gen Corporation",
-    image: null,
+    image: gilesPuno,
   },
   {
-    name: "Engr. Arjon B. Valencia",
-    title: "Manager for Corporate Planning and Communications",
-    company:
-      "Independent Electricity Market Operator of the Philippines (IEMOP)",
-    image: null,
+    image: arjonValencia,
   },
   {
-    name: "Mr. Eufemio C. Buluran, Jr.",
-    title: "Manager, Regional Transmission Planning",
-    company: "National Grid Corporation of the Philippines (NGCP)",
-    image: null,
+    image: eufemioBuluran,
   },
   {
-    name: "Mr. Ryan Jayson E. Bragais",
-    title: "Planning Standards and Studies Special Supervisor",
-    company: "National Grid Corporation of the Philippines (NGCP)",
-    image: null,
+
+    image: ryanBragais,
   },
   {
-    name: "Ar. Kristina Samantha Pobre",
-    title: "Head of Sustainability",
-    company: "Arthaland Corporation",
-    image: null,
+    image: kristinaPobre,
   },
   {
-    name: "Ms. Sheila Trance",
-    title: "Business Development Manager",
-    company: "Australian Trade and Investment Commission",
-    image: null,
+    image: sheilaTrance,
   },
   {
-    name: "Mr. Jose Uy III",
-    title: "Head of Corporate Affairs",
-    company: "Nestlé Philippines, Inc.",
-    image: null,
+    image: joseUyIII,
   },
   {
-    name: "Mr. Mario Lawrence C. Suelto",
-    title: "Technical Coordinator, PHILGBC and ANZ/PH Program Manager",
-    company: "Philippine Green Building Council",
-    image: null,
+    image: marioSuelto,
   },
   {
-    name: "Mr. Giancarlo Pocholo Enriquez",
-    title: "Energy Program Lead",
-    company: "The Climate Reality Project Philippines",
-    image: null,
+    image: giancarloEnriquez,
   },
   {
-    name: "Engr. Job Jacob Gonzales",
-    title: "Board Member",
-    company: "Center for Renewable Energy and Sustainable Technology (CREST)",
-    image: null,
+    image: jobJacobGonzales,
   },
   {
-    name: "Mr. Smitch C. Lim",
-    title: "Energy Sector Leader; Partner, Strategy and Transactions",
-    company: "SGV & Co.",
-    image: null,
+    image: smithLim,
   },
   {
-    name: "Mr. Kin Yu Lam",
-    title: "Regional Application Engineering Leader",
-    company: "Cargill Asia Pacific Holdings",
-    image: null,
+    image: kinYuLam,
   },
   {
-    name: "Mr. Andrew Koger",
-    title: "Head of Business Development",
-    company: "Green Tiger Markets",
-    image: null,
+    image: andrewKoger,
   },
   {
-    name: "Mr. Andy Chiu",
-    title: "Sales Manager",
-    company: "AndSolar Technology Co., Ltd.",
-    image: null,
+    image: andyChiu,
   },
 ];
-
 export function Speakers() {
   return (
     <section id="speakers" className="py-24 bg-white relative">
       <div className="container mx-auto px-4 md:px-6">
         <div className="text-center max-w-3xl mx-auto mb-16">
+          {/* Decorative Divider */}
+          <div className="flex items-center justify-center gap-4 mb-6">
+            <div className="h-1 w-[150px] bg-[#002b49]"></div>
+          </div>
+
           <motion.h2
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -193,28 +138,18 @@ export function Speakers() {
               transition={{ delay: index * 0.1, duration: 0.5 }}
               className="group"
             >
-              <div className="relative overflow-hidden rounded-2xl aspect-[4/5] mb-6 bg-slate-100 flex items-center justify-center border border-slate-200">
+              <div className="relative overflow-hidden rounded-2xl bg-slate-100 flex items-center justify-center border border-slate-200">
                 {speaker.image ? (
                   <img
                     src={speaker.image}
-                    alt={speaker.name}
-                    className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                    className="w-full h-auto transition-transform duration-700 group-hover:scale-105"
                     loading="lazy"
                   />
                 ) : (
-                  <div className="flex flex-col items-center justify-center text-slate-400">
+                  <div className="w-full aspect-[4/5] flex flex-col items-center justify-center text-slate-400">
                     <User className="w-24 h-24 stroke-[1.5]" />
                   </div>
                 )}
-              </div>
-              <div className="text-center px-4">
-                <h3 className="text-xl font-display font-bold text-foreground mb-1">
-                  {speaker.name}
-                </h3>
-                <p className="text-primary font-medium mb-1">{speaker.title}</p>
-                <p className="text-sm text-muted-foreground uppercase tracking-wide">
-                  {speaker.company}
-                </p>
               </div>
             </motion.div>
           ))}
