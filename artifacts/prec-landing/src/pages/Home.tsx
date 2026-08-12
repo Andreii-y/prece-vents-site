@@ -9,6 +9,7 @@ import { Registration } from "@/components/sections/Registration";
 import { Speakers } from "@/components/sections/Speakers";
 import { Sponsors } from "@/components/sections/Sponsors";
 import { PastEvents } from "@/components/sections/PastEvents";
+import { PastEventsGallery } from "@/components/sections/PastEventsGallery";
 
 export default function Home() {
   return (
@@ -25,6 +26,7 @@ export default function Home() {
         <MessageSenator />
         <Speakers />
         <Sponsors />
+        <PastEventsGallery />
         <PastEvents />
       </main>
 
