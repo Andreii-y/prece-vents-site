@@ -18,6 +18,7 @@ import waltermart from "@assets/generated_images/supporters/WALTERMART.png";
 interface Supporter {
   name: string;
   logoUrl: string;
+  scale?: number;
 }
 
 const allSupporters: Supporter[] = [
@@ -32,6 +33,7 @@ const allSupporters: Supporter[] = [
   {
     name: "Beeinfotech",
     logoUrl: beeif,
+    scale: 1.6,
   },
   {
     name: "DataOne",
@@ -87,13 +89,14 @@ function LogoCard({
   name,
   logoUrl,
   size = "default",
+  scale,
 }: Supporter & { size?: "default" | "large" }) {
   return (
     <div
       className={
         size === "large"
           ? "bg-white border border-border/60 shadow-sm rounded-xl flex items-center justify-center p-4 sm:p-6 md:p-8 h-28 sm:h-40 md:h-48 w-40 sm:w-64 md:w-80 transition-all duration-300 hover:shadow-md hover:border-primary/40 hover:-translate-y-1"
-          : "bg-white border border-border/60 shadow-sm rounded-xl flex items-center justify-center p-2 sm:p-3 md:p-4 h-16 sm:h-24 md:h-28 w-24 sm:w-36 md:w-44 transition-all duration-300 hover:shadow-md hover:border-primary/40 hover:-translate-y-1"
+          : "bg-white border border-border/60 shadow-sm rounded-xl flex items-center justify-center p-2 sm:p-3 md:p-4 h-16 sm:h-24 md:h-28 w-24 sm:w-36 md:w-44 transition-all duration-300 hover:shadow-md hover:border-primary/40 hover:-translate-y-1 overflow-hidden"
       }
       title={name}
     >
@@ -102,6 +105,7 @@ function LogoCard({
         alt={name}
         loading="lazy"
         className="max-h-full max-w-full object-contain"
+        style={scale ? { transform: `scale(${scale})` } : undefined}
       />
     </div>
   );
@@ -144,6 +148,7 @@ export function Supporters() {
               key={supporter.logoUrl}
               name={supporter.name}
               logoUrl={supporter.logoUrl}
+              scale={supporter.scale}
             />
           ))}
         </motion.div>

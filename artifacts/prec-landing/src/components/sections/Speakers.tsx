@@ -74,7 +74,6 @@ const speakers = [
     image: eufemioBuluran,
   },
   {
-
     image: ryanBragais,
   },
   {
@@ -138,16 +137,16 @@ export function Speakers() {
               transition={{ delay: index * 0.1, duration: 0.5 }}
               className="group"
             >
-              <div className="relative aspect-[4/5] overflow-hidden rounded-2xl bg-slate-100 flex items-center justify-center border border-slate-200">
+              <div className="relative aspect-square overflow-hidden rounded-lg bg-slate-100 flex items-center justify-center border border-slate-200">
                 {speaker.image ? (
                   <img
                     src={speaker.image}
                     alt={`Previous event speaker ${index + 1}`}
-                    className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                    className="w-full h-full object-contain transition-transform duration-700 group-hover:scale-105"
                     loading="lazy"
                   />
                 ) : (
-                  <div className="w-full aspect-[4/5] flex flex-col items-center justify-center text-slate-400">
+                  <div className="w-full aspect-square flex flex-col items-center justify-center text-slate-400">
                     <User className="w-24 h-24 stroke-[1.5]" />
                   </div>
                 )}

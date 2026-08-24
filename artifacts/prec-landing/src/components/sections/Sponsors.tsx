@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import firstGenLogo from "@assets/generated_images/FGen-white.png";
+import firstGenLogo from "@assets/generated_images/FGen.png";
 import smgp from "@assets/generated_images/sponsors/SMGP.png";
 import berde from "@assets/generated_images/sponsors/BERDE.png";
 import tlg from "@assets/generated_images/sponsors/TLG.jpg";
@@ -472,7 +472,6 @@ const allSponsors: Sponsor[] = [
     logoUrl: "https://e-vents.ph/wp-content/uploads/2026/05/ticketoc.jpg",
   },
 ];
-
 
 function LogoCard({
   name,

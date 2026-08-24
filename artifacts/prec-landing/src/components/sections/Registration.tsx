@@ -5,10 +5,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import * as z from "zod";
 import {
   useCreateRegistration,
-  useGetRegistrationStats,
-  getGetRegistrationStatsQueryKey,
 } from "@workspace/api-client-react";
-import { useQueryClient } from "@tanstack/react-query";
 import { useToast } from "@/hooks/use-toast";
 
 import {
@@ -90,10 +87,8 @@ type FormValues = z.infer<typeof formSchema>;
 
 export function Registration() {
   const { toast } = useToast();
-  const queryClient = useQueryClient();
   const [isSuccess, setIsSuccess] = useState(false);
 
-  const { data: stats } = useGetRegistrationStats();
   const createRegistration = useCreateRegistration();
 
   const form = useForm<FormValues>({
@@ -127,9 +122,6 @@ export function Registration() {
       {
         onSuccess: () => {
           setIsSuccess(true);
-          queryClient.invalidateQueries({
-            queryKey: getGetRegistrationStatsQueryKey(),
-          });
         },
         onError: (error: any) => {
           toast({
@@ -484,7 +476,7 @@ export function Registration() {
                         </FormLabel>
                         <FormControl>
                           <Textarea
-                            className="bg-white text-foreground min-h-[100px]"
+                            className="bg-white text-foreground min-h-[85px]"
                             {...field}
                           />
                         </FormControl>
@@ -505,7 +497,7 @@ export function Registration() {
                         </FormLabel>
                         <FormControl>
                           <Textarea
-                            className="bg-white text-foreground min-h-[100px]"
+                            className="bg-white text-foreground min-h-[85px]"
                             {...field}
                           />
                         </FormControl>
