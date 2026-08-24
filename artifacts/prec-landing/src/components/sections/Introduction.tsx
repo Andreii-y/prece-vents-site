@@ -1,5 +1,4 @@
 import { motion } from "framer-motion";
-
 export function Introduction() {
   return (
     <section
@@ -12,10 +11,10 @@ export function Introduction() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-100px" }}
           transition={{ duration: 0.6 }}
-          className="grid grid-cols-1 lg:grid-cols-3 gap-10 lg:gap-16"
+          className="flex flex-col lg:flex-row gap-10 lg:gap-16"
         >
           {/* Title - Left */}
-          <div className="lg:col-span-1">
+          <div className="lg:w-1/3">
             <h2 className="lg:sticky lg:top-24 text-left text-2xl md:text-3xl font-display font-bold text-[#3D7A8C] leading-tight">
               Em
               <span className="text-[#4CAF50]">POWER</span>
@@ -24,10 +23,10 @@ export function Introduction() {
           </div>
 
           {/* Divider */}
-          <div className="hidden lg:block absolute left-[35%] top-15 bottom-15 w-[3px] bg-gradient-to-b from-[#3D7A8C] to-[#1B5E20]" />
+          <div className="hidden lg:block w-[3px] flex-shrink-0 self-stretch bg-gradient-to-b from-[#3D7A8C] to-[#1B5E20]" />
 
           {/* Body - Right */}
-          <div className="lg:col-span-2 space-y-5 text-base text-justify leading-7 text-muted-foreground">
+          <div className="lg:flex-1 space-y-5 text-base text-justify leading-7 text-muted-foreground">
             <p>
               The Philippines is experiencing record-high demand for energy,
               driven by rapid urbanization, industrial growth, and expanding
