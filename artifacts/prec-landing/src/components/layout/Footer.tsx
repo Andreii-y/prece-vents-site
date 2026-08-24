@@ -132,34 +132,31 @@ export function Footer() {
               Contact Us
             </h4>
 
-            <div className="flex items-start gap-3">
-              <User className="w-5 h-5 text-gold shrink-0 mt-0.5" />
-              <div>
-                <p className="text-white/90 font-medium">Pau Buenaventura</p>
-                <p className="text-white/50 text-sm">Marketing Manager</p>
+            <div className="space-y-4 text-white/60">
+              <div className="flex items-start gap-3">
+                <User className="w-5 h-5 text-gold shrink-0 mt-0.5" />
+                <div>
+                  <p className="text-white/90 font-medium">Pau Buenaventura</p>
+                  <p className="text-white/50 text-sm">Marketing Manager</p>
+                </div>
               </div>
-            </div>
 
-            <div className="flex items-start gap-3">
-              <User className="w-5 h-5 text-gold shrink-0 mt-0.5" />
-              <div>
-                <p className="text-white/90 font-medium">Jenny Dela Cruz</p>
+              <div className="flex items-start gap-3">
+                <User className="w-5 h-5 text-gold shrink-0 mt-0.5" />
+                <div>
+                  <p className="text-white/90 font-medium">Jenny Dela Cruz</p>
+                </div>
               </div>
-            </div>
 
-            <div className="flex items-start gap-3">
-              <Phone className="w-5 h-5 text-gold shrink-0 mt-0.5" />
-              <a href="tel:+639681380318" className="hover:text-white transition-colors">
-                0968 138 0318
-              </a>
-            </div>
-
-            <div className="flex items-start gap-3">
-              <Phone className="w-5 h-5 text-gold shrink-0 mt-0.5" />
-              <a href="tel:+639686047774" className="hover:text-white transition-colors">
-                0912 345 6789
-              </a>
-            </div>
+              <div className="flex items-start gap-3">
+                <Phone className="w-5 h-5 text-gold shrink-0 mt-0.5" />
+                <a
+                  href="tel:+639681380318"
+                  className="hover:text-white transition-colors"
+                >
+                  0968 138 0318
+                </a>
+              </div>
 
               <div className="flex items-start gap-3">
                 <Mail className="w-5 h-5 text-gold shrink-0 mt-0.5" />
@@ -197,6 +194,7 @@ export function Footer() {
               </div>
             </div>
           </div>
+        </div>
 
         <div className="pt-8 border-t border-white/10 flex flex-col md:flex-row justify-between items-center gap-4 text-sm text-white/40">
           <p>
