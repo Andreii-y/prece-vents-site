@@ -9,7 +9,7 @@ import { Registration } from "@/components/sections/Registration";
 import { Speakers } from "@/components/sections/Speakers";
 import { Sponsors } from "@/components/sections/Sponsors";
 import { PastEvents } from "@/components/sections/PastEvents";
-import { EventsGallery } from "@/components/sections/PastEventsGallery";
+import { PastEventsGallery } from "@/components/sections/EventsGallery";
 
 export default function Home() {
   return (
