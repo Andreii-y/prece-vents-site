@@ -1,4 +1,13 @@
 import { motion } from "framer-motion";
+import gall1 from "@assets/generated_images/gallery/gall1.jpg";
+import gall2 from "@assets/generated_images/gallery/gall2.jpg";
+import gall3 from "@assets/generated_images/gallery/gall3.jpg";
+import gall4 from "@assets/generated_images/gallery/gall4.jpg";
+import gall5 from "@assets/generated_images/gallery/gall5.jpg";
+import gall6 from "@assets/generated_images/gallery/gall6.jpg";
+import gall7 from "@assets/generated_images/gallery/gall7.jpg";
+import gall8 from "@assets/generated_images/gallery/gall8.jpg";
+import gall9 from "@assets/generated_images/gallery/gall9.jpg";
 
 interface GalleryImage {
   url: string;
@@ -6,24 +15,15 @@ interface GalleryImage {
 }
 
 const galleryImages: GalleryImage[] = [
-  {
-    url: "https://e-vents.ph/wp-content/uploads/2025/05/Vapecon-Awards-Night-2023-02.jpg",
-  },
-  {
-    url: "https://e-vents.ph/wp-content/uploads/2025/05/Vapecon-Awards-Night-2023-11-1200x800.jpg",
-  },
-  {
-    url: "https://e-vents.ph/wp-content/uploads/2025/05/Vapecon-Awards-Night-2023-05.jpg",
-  },
-  {
-    url: "https://e-vents.ph/wp-content/uploads/2025/05/Mivex-2023-03-1200x800.jpg",
-  },
-  {
-    url: "https://e-vents.ph/wp-content/uploads/2025/05/Mivex-2023-09.jpg",
-  },
-  {
-    url: "https://e-vents.ph/wp-content/uploads/2025/05/Mivex-2023-08.jpg",
-  },
+  { url: gall1 },
+  { url: gall2 },
+  { url: gall3 },
+  { url: gall4 },
+  { url: gall5 },
+  { url: gall6 },
+  { url: gall7 },
+  { url: gall8 },
+  { url: gall9 },
 ];
 
 export function EventsGallery() {
@@ -38,10 +38,9 @@ export function EventsGallery() {
             viewport={{ once: true }}
             className="text-3xl md:text-5xl font-display font-bold text-foreground mb-4"
           >
-            Events Gallery
+            Event Gallery
           </motion.h2>
         </div>
-
         {/* Flat photo grid */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 max-w-6xl mx-auto">
           {galleryImages.map((img, idx) => (

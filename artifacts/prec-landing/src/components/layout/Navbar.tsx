@@ -2,7 +2,7 @@ import { useState } from "react";
 import { motion, useScroll, useMotionValueEvent } from "framer-motion";
 import { Button } from "@/components/ui/button";
 
-import Logo from "../../../../../attached_assets/generated_images/e-vents logo (no bg).png";
+import Logo from "@assets/generated_images/e-vents logo (no bg).png";
 
 export function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -25,7 +25,7 @@ export function Navbar() {
     { label: "Event Details", id: "introduction" },
     { label: "Speakers", id: "speakers" },
     { label: "Sponsors", id: "sponsors" },
-    { label: "Events Gallery", id: "events-gallery" },
+    { label: "Event Gallery", id: "events-gallery" },
     { label: "Past Events", id: "past-events" },
     { label: "Contact Us", id: "contact" },
   ];

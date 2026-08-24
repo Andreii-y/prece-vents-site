@@ -1,4 +1,8 @@
 import { motion } from "framer-motion";
+import firstGenLogo from "@assets/generated_images/FGen-white.png";
+import smgp from "@assets/generated_images/sponsors/SMGP.png";
+import berde from "@assets/generated_images/sponsors/BERDE.png";
+import tlg from "@assets/generated_images/sponsors/TLG.jpg";
 
 interface Sponsor {
   name: string;
@@ -7,9 +11,14 @@ interface Sponsor {
 
 const energySponsor: Sponsor = {
   name: "First Gen",
-  logoUrl:
-    "https://e-vents.ph/wp-content/uploads/2025/05/First-Gen-Energy-Partners.png",
+  logoUrl: firstGenLogo,
 };
+
+const confirmedSponsors: Sponsor[] = [
+  { name: "San Miguel Global Power", logoUrl: smgp },
+  { name: "Berde Renewables", logoUrl: berde },
+  { name: "The Lantau Group", logoUrl: tlg },
+];
 
 const allSponsors: Sponsor[] = [
   {
@@ -464,16 +473,21 @@ const allSponsors: Sponsor[] = [
   },
 ];
 
+
 function LogoCard({
   name,
   logoUrl,
   size = "default",
-}: Sponsor & { size?: "default" | "large" }) {
+  tone = "default",
+}: Sponsor & {
+  size?: "default" | "large";
+  tone?: "default" | "dark";
+}) {
   return (
     <div
       className={
         size === "large"
-          ? "bg-white border border-border/60 shadow-sm rounded-xl flex items-center justify-center p-4 sm:p-6 md:p-8 h-28 sm:h-40 md:h-48 w-40 sm:w-64 md:w-80 transition-all duration-300 hover:shadow-md hover:border-primary/40 hover:-translate-y-1"
+          ? `${tone === "dark" ? "bg-[#002b49]" : "bg-white"} border border-border/60 shadow-sm rounded-xl flex items-center justify-center p-4 sm:p-6 md:p-8 h-28 sm:h-40 md:h-48 w-40 sm:w-64 md:w-80 transition-all duration-300 hover:shadow-md hover:border-primary/40 hover:-translate-y-1`
           : "bg-white border border-border/60 shadow-sm rounded-xl flex items-center justify-center p-2 sm:p-3 md:p-4 h-16 sm:h-24 md:h-28 w-24 sm:w-36 md:w-44 transition-all duration-300 hover:shadow-md hover:border-primary/40 hover:-translate-y-1"
       }
       title={name}
@@ -529,6 +543,7 @@ export function Sponsors() {
               name={energySponsor.name}
               logoUrl={energySponsor.logoUrl}
               size="large"
+              tone="dark"
             />
           </div>
         </motion.div>
@@ -546,6 +561,45 @@ export function Sponsors() {
               logoUrl={sponsor.logoUrl}
             />
           ))}
+        </motion.div>
+        {/* Confirmed Sponsors */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ delay: 0.2 }}
+          className="mt-24"
+        >
+          {/* Decorative Divider */}
+          <div className="flex items-center justify-center gap-4 mb-6">
+            <div className="h-1 w-[150px] bg-[#002b49]"></div>
+          </div>
+
+          <motion.h2
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ delay: 0.1 }}
+            className="text-3xl md:text-5xl font-display font-bold text-foreground mb-6 text-center"
+          >
+            Confirmed Sponsors
+          </motion.h2>
+
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ delay: 0.2 }}
+            className="flex flex-wrap justify-center gap-3 sm:gap-4 md:gap-6 max-w-5xl mx-auto"
+          >
+            {confirmedSponsors.map((sponsor) => (
+              <LogoCard
+                key={sponsor.logoUrl}
+                name={sponsor.name}
+                logoUrl={sponsor.logoUrl}
+              />
+            ))}
+          </motion.div>
         </motion.div>
       </div>
     </section>

@@ -128,21 +128,22 @@ export function Speakers() {
             Previous Event Speakers
           </motion.h2>
         </div>
-        <div className="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 md:gap-8 xl:gap-12">
+        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-6 md:gap-8">
           {speakers.map((speaker, index) => (
             <motion.div
-              key={index}
+              key={speaker.image}
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-50px" }}
               transition={{ delay: index * 0.1, duration: 0.5 }}
               className="group"
             >
-              <div className="relative overflow-hidden rounded-2xl bg-slate-100 flex items-center justify-center border border-slate-200">
+              <div className="relative aspect-[4/5] overflow-hidden rounded-2xl bg-slate-100 flex items-center justify-center border border-slate-200">
                 {speaker.image ? (
                   <img
                     src={speaker.image}
-                    className="w-full h-auto transition-transform duration-700 group-hover:scale-105"
+                    alt={`Previous event speaker ${index + 1}`}
+                    className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                     loading="lazy"
                   />
                 ) : (

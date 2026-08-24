@@ -1,6 +1,6 @@
 import { motion } from "framer-motion";
-import presLetter from "../../../../../attached_assets/generated_images/pres_message.png";
-import pbbmPhoto from "../../../../../attached_assets/generated_images/PBBM-Official-Photo-1.jpg";
+import presLetter from "@assets/generated_images/pres_message.png";
+import pbbmPhoto from "@assets/generated_images/PBBM-Official-Photo-1.jpg";
 
 export function MessagePresident() {
   return (
@@ -26,9 +26,6 @@ export function MessagePresident() {
         >
           {/* Left: Letter image, clearly marked as a draft placeholder */}
           <div className="relative rounded-sm overflow-hidden shadow-2xl bg-white">
-            <div className="absolute top-0 left-0 right-0 z-10 bg-gold text-[#1A1A1A] text-center text-[8px] sm:text-xs font-bold uppercase tracking-widest py-1 sm:py-2 px-1">
-              Placeholder — pending official 2026 message
-            </div>
             <img
               src={presLetter}
               alt="Draft placeholder — official letter pending for the 4th Philippine Renewable Energy Conference & Exhibition 2026"
@@ -45,12 +42,6 @@ export function MessagePresident() {
             />
           </div>
         </motion.div>
-
-        <p className="text-center text-white/60 text-xs mt-6 max-w-2xl mx-auto">
-          This section is a placeholder for the official message from the Office
-          of the President for the 2026 conference. It will be updated once the
-          letter is received.
-        </p>
       </div>
     </section>
   );

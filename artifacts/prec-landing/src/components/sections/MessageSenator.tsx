@@ -1,6 +1,6 @@
 import { motion } from "framer-motion";
-import senatorPhoto from "../../../../../attached_assets/generated_images/Win-Gatchalian.png";
-import winLogo from "../../../../../attached_assets/generated_images/winlogo.png";
+import senatorPhoto from "@assets/generated_images/Win-Gatchalian.png";
+import winLogo from "@assets/generated_images/winlogo.png";
 
 export function MessageSenator() {
   return (
@@ -16,32 +16,19 @@ export function MessageSenator() {
             Win Gatchalian
           </h2>
         </div>
-
-        {/* Photo + Placeholder Card */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.5 }}
-          className="grid grid-cols-2 gap-3 sm:gap-6 items-stretch max-w-5xl mx-auto"
+          className="flex justify-center max-w-5xl mx-auto"
         >
-          <div className="rounded-sm overflow-hidden shadow-2xl">
+          <div className="rounded-sm overflow-hidden shadow-2xl w-full sm:w-2/3 md:w-1/2">
             <img
               src={senatorPhoto}
               alt="Senator Win Gatchalian"
               className="w-full h-full object-cover"
             />
-          </div>
-
-          <div className="bg-white text-slate-800 rounded-sm shadow-2xl flex flex-col items-center justify-center text-center p-3 sm:p-8">
-            <p className="text-[9px] sm:text-xs uppercase tracking-widest text-gold font-bold mb-1 sm:mb-3">
-              Placeholder
-            </p>
-            <p className="text-[10px] sm:text-sm text-slate-600 leading-relaxed">
-              Official message pending, to be added once received from the
-              Office of Sen. Win Gatchalian for the 4th Philippine Renewable
-              Energy Conference & Exhibition 2026.
-            </p>
           </div>
         </motion.div>
       </div>

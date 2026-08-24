@@ -1,5 +1,5 @@
 import { Mail, Phone, MapPin, Linkedin, Facebook, User } from "lucide-react";
-import Logo from "../../../../../attached_assets/generated_images/e-vents logo (no bg).png";
+import Logo from "@assets/generated_images/e-vents logo (no bg).png";
 
 export function Footer() {
   const scrollTo = (id: string, e: React.MouseEvent) => {

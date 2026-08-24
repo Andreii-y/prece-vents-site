@@ -3,7 +3,7 @@ import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { Calendar, MapPin, ArrowRight } from "lucide-react";
 import heroBg from "@assets/generated_images/hero-bg-2.png";
-import firstGenLogo from "@assets/generated_images/FirstGen-Hero.png";
+import firstGenLogo from "@assets/generated_images/FGen-white.png";
 
 export function Hero() {
   const [timeLeft, setTimeLeft] = useState({
@@ -81,6 +81,21 @@ export function Hero() {
             Conference & Exhibition 2026
           </motion.h1>
 
+          {/* Powered by: First Gen */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.2 }}
+            className="flex flex-col items-center justify-center gap-2 mb-8"
+          >
+            <span className="text-xl font-medium text-gold">Powered by:</span>
+            <img
+              src={firstGenLogo}
+              alt="First Gen"
+              className="h-32 sm:h-40 w-auto object-contain"
+            />
+          </motion.div>
+
           {/* Countdown Timer replacing the tagline block directly under the heading */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -90,10 +105,10 @@ export function Hero() {
           >
             {timeBlocks.map((block) => (
               <div key={block.label} className="flex flex-col items-center">
-                <div className="w-20 h-24 sm:w-24 sm:h-28 bg-white/90 backdrop-blur-sm rounded-xl shadow-md border border-border flex items-center justify-center relative overflow-hidden">
+                <div className="w-16 h-20 sm:w-20 sm:h-24 bg-white/90 backdrop-blur-sm rounded-xl shadow-md border border-border flex items-center justify-center relative overflow-hidden">
                   <div className="absolute inset-0 bg-gradient-to-b from-transparent to-black/5 pointer-events-none" />
                   <div className="absolute top-1/2 left-0 right-0 h-px bg-border/50 pointer-events-none" />
-                  <span className="text-3xl sm:text-4xl font-display font-bold text-dark-teal tabular-nums">
+                  <span className="text-2xl sm:text-3xl font-display font-bold text-dark-teal tabular-nums">
                     {block.value.toString().padStart(2, "0")}
                   </span>
                 </div>
