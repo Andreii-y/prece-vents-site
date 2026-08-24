@@ -26,9 +26,9 @@ const galleryImages: GalleryImage[] = [
   },
 ];
 
-export function PastEventsGallery() {
+export function EventsGallery() {
   return (
-    <section id="past-events-gallery" className="py-24 bg-muted/30 relative">
+    <section id="events-gallery" className="py-24 bg-muted/30 relative">
       <div className="container mx-auto px-4 md:px-6">
         {/* Heading */}
         <div className="text-center max-w-2xl mx-auto mb-14">
@@ -38,7 +38,7 @@ export function PastEventsGallery() {
             viewport={{ once: true }}
             className="text-3xl md:text-5xl font-display font-bold text-foreground mb-4"
           >
-            Past Events Gallery
+            Events Gallery
           </motion.h2>
         </div>
 
