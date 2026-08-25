@@ -76,7 +76,7 @@ export function EventsGallery() {
           </motion.h2>
         </div>
         {/* Flat photo grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 max-w-7xl mx-auto">
+        <div className="flex flex-wrap justify-center gap-6 max-w-7xl mx-auto">
           {galleryImages.map((img, idx) => (
             <motion.figure
               key={img.url}
@@ -84,7 +84,7 @@ export function EventsGallery() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-50px" }}
               transition={{ delay: idx * 0.08 }}
-              className="rounded-2xl overflow-hidden border border-border bg-white shadow-sm"
+              className="rounded-2xl overflow-hidden border border-border bg-white shadow-sm w-full sm:w-[calc(50%-12px)] lg:w-[calc(25%-18px)]"
             >
               <div className="aspect-[4/3] w-full overflow-hidden">
                 <img

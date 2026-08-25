@@ -3,9 +3,7 @@ import { motion } from "framer-motion";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import * as z from "zod";
-import {
-  useCreateRegistration,
-} from "@workspace/api-client-react";
+import { useCreateRegistration } from "@workspace/api-client-react";
 import { useToast } from "@/hooks/use-toast";
 
 import {
@@ -39,9 +37,7 @@ import { CheckCircle2, FileText, RefreshCw } from "lucide-react";
 const formSchema = z.object({
   // Company Information
   company_name: z.string().min(1, "Company Name is required"),
-  company_office_number: z
-    .string()
-    .min(1, "Company Office Number is required"),
+  company_office_number: z.string().min(1, "Company Office Number is required"),
   company_address: z.string().min(1, "Company Address is required"),
   company_email: z.string().email("Invalid company email address"),
   industry: z.string().min(1, "Industry is required"),
@@ -51,12 +47,9 @@ const formSchema = z.object({
   job_title: z.string().min(1, "Designation / Job Title is required"),
   mobile_number: z.string().min(7, "Mobile Number is required"),
   email: z.string().email("Invalid email address"),
-  registration_type: z.enum(
-    ["sponsor", "exhibitor", "speaker", "delegate"],
-    {
-      required_error: "Please select a registration type",
-    },
-  ),
+  registration_type: z.enum(["sponsor", "exhibitor", "speaker", "delegate"], {
+    required_error: "Please select a registration type",
+  }),
 
   // Survey Questions
   re_usage: z.string().min(1, "Please select an answer"),
@@ -567,14 +560,18 @@ export function Registration() {
                         <div className="flex items-center space-x-3">
                           <FormControl>
                             <Checkbox
+                              id="recaptcha-confirm"
                               checked={field.value}
                               onCheckedChange={field.onChange}
                               className="w-6 h-6 border-2"
                             />
                           </FormControl>
-                          <span className="text-sm font-medium">
+                          <label
+                            htmlFor="recaptcha-confirm"
+                            className="text-sm font-medium cursor-pointer"
+                          >
                             I'm not a robot
-                          </span>
+                          </label>
                         </div>
                         <div className="flex flex-col items-center justify-center pl-4 border-l border-border">
                           <RefreshCw className="w-6 h-6 text-blue-500 animate-spin-slow" />

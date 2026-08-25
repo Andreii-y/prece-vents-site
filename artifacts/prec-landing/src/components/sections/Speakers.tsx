@@ -28,85 +28,91 @@ import andrewKoger from "@assets/Speakers_Images/25.-Mr.-Andrew-Koger-Green-Tige
 import andyChiu from "@assets/Speakers_Images/26.-Mr.-Andy-Chiu-AndSolar-Technology-Co.-Ltd.png";
 
 const speakers = [
-  {
-    image: winGatchalian,
-  },
+  { image: winGatchalian, name: "Sen. Win Gatchalian" },
   {
     image: myleneCapongcol,
+    name: "Usec. Mylene Celestino Capongcol — Department of Energy",
   },
   {
     image: akmadBrahim,
+    name: "Minister Akmad A. Brahim — Ministry of Environment, Natural Resources and Energy (MENRE-BARMM)",
   },
   {
     image: rubyDeGuzman,
+    name: "Dir. Ruby B. De Guzman — Department of Energy (REMB)",
   },
   {
     image: ruthYuOwen,
+    name: "Ms. Ruth Yu-Owen — ECCP (European Chamber of Commerce of the Philippines)",
   },
   {
     image: lizaPangilinan,
+    name: "Ms. Liza V. Pangilinan — Department of Energy (REMB)",
   },
   {
     image: romeoMontenegro,
+    name: "Asec. Romeo Montenegro — Mindanao Development Authority",
   },
   {
     image: ellenJoyceSuficiencia,
+    name: "Dir. Ellen Joyce L. Suficiencia — Bangko Sentral ng Pilipinas",
   },
   {
     image: roseMarieMendoza,
+    name: "Dr. Rose Marie Mendoza — Philippine Board of Investments",
   },
   {
     image: joseLayug,
+    name: "Atty. Jose M. Layug Jr. — DREAM (Developers of Renewable Energy for Advancement)",
   },
   {
     image: richieAvigaleRamosPilares,
+    name: "Atty. Richie Avigale Ramos Pilares — DREAM",
   },
   {
     image: dennisJordan,
+    name: "Dennis B. Jordan — Meralco PowerGen Corporation",
   },
-  {
-    image: gilesPuno,
-  },
+  { image: gilesPuno, name: "Mr. Giles B. Puno — First Gen" },
   {
     image: arjonValencia,
+    name: "Engr. Arjon B. Valencia — Independent Electricity Market Operator of the Philippines, Inc. (IEMOP)",
   },
   {
     image: eufemioBuluran,
+    name: "Mr. Eufemio C. Buluran Jr. — National Grid Corporation of the Philippines",
   },
   {
     image: ryanBragais,
+    name: "Mr. Ryan Jayson E. Bragais — National Grid Corporation of the Philippines",
   },
   {
     image: kristinaPobre,
+    name: "Ar. Kristina Samantha Pobre — Arthaland Corporation",
   },
   {
     image: sheilaTrance,
+    name: "Ms. Sheila Trance — Austrade (Australian Embassy)",
   },
-  {
-    image: joseUyIII,
-  },
+  { image: joseUyIII, name: "Mr. Jose Uy III — Nestlé Philippines" },
   {
     image: marioSuelto,
+    name: "Mr. Mario Lawrence C. Suelto — Philippine Green Building Council",
   },
   {
     image: giancarloEnriquez,
+    name: "Mr. Giancarlo Pocholo Enriquez — The Climate Reality Project Philippines",
   },
   {
     image: jobJacobGonzales,
+    name: 'Engr. Job Jacob "JJ" Gonzales — Center for Renewable Energy and Sustainable Technology (CREST)',
   },
-  {
-    image: smithLim,
-  },
-  {
-    image: kinYuLam,
-  },
-  {
-    image: andrewKoger,
-  },
-  {
-    image: andyChiu,
-  },
+  { image: smithLim, name: "Mr. Smith C. Lim — SGV & Co." },
+  { image: kinYuLam, name: "Mr. Kin Yu Lam — Cargill Bioindustrial" },
+  { image: andrewKoger, name: "Mr. Andrew Koger — Green Tiger Markets" },
+  { image: andyChiu, name: "Mr. Andy Chiu — AndSolar Technology Co., Ltd." },
 ];
+
 export function Speakers() {
   return (
     <section id="speakers" className="py-24 bg-white relative">
@@ -127,7 +133,7 @@ export function Speakers() {
             Previous Event Speakers
           </motion.h2>
         </div>
-        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-6 md:gap-8">
+        <div className="flex flex-wrap justify-center gap-4 sm:gap-6 md:gap-8">
           {speakers.map((speaker, index) => (
             <motion.div
               key={speaker.image}
@@ -135,13 +141,13 @@ export function Speakers() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-50px" }}
               transition={{ delay: index * 0.1, duration: 0.5 }}
-              className="group"
+              className="group flex-none basis-[calc(50%-8px)] sm:basis-[calc(50%-12px)] md:basis-[calc(33.333%-21.33px)] lg:basis-[calc(25%-24px)]"
             >
               <div className="relative aspect-square overflow-hidden rounded-lg bg-slate-100 flex items-center justify-center border border-slate-200">
                 {speaker.image ? (
                   <img
                     src={speaker.image}
-                    alt={`Previous event speaker ${index + 1}`}
+                    alt={speaker.name}
                     className="w-full h-full object-contain transition-transform duration-700 group-hover:scale-105"
                     loading="lazy"
                   />

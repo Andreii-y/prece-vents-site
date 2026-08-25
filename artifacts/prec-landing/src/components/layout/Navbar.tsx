@@ -1,13 +1,11 @@
 import { useState } from "react";
 import { motion, useScroll, useMotionValueEvent } from "framer-motion";
 import { Button } from "@/components/ui/button";
-
 import Logo from "@assets/generated_images/e-vents logo (no bg).png";
 
 export function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);
   const { scrollY } = useScroll();
-
   useMotionValueEvent(scrollY, "change", (latest) => {
     setIsScrolled(latest > 50);
   });
@@ -43,20 +41,21 @@ export function Navbar() {
     >
       <div className="container mx-auto px-4 md:px-6 flex items-center justify-between">
         {/* Logo */}
-        <div
-          className="flex items-center gap-3 cursor-pointer"
+        <button
+          type="button"
           onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+          aria-label="Back to top"
+          className="flex items-center gap-3 cursor-pointer bg-transparent border-none p-0"
         >
           <img
             src={Logo}
             alt="e-vents logo"
             className="w-8 h-8 object-contain brightness-0 invert"
           />
-
           <span className="font-display font-bold text-xl tracking-tight text-white">
             e-vents
           </span>
-        </div>
+        </button>
 
         {/* Desktop Navigation */}
         <nav className="hidden md:flex items-center gap-8">
