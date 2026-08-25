@@ -88,7 +88,7 @@ export function Hero() {
             transition={{ duration: 0.6, delay: 0.2 }}
             className="flex flex-col items-center justify-center gap-2 mb-8"
           >
-            <span className="text-xl font-medium text-gold">Powered by:</span>
+            <span className="text-xl font-medium text-white font-bold">Powered by:</span>
             <img
               src={firstGenLogo}
               alt="First Gen"
