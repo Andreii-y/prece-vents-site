@@ -15,8 +15,6 @@ import gall15 from "@assets/generated_images/gallery/gall15.jpg" ;
 import gall16 from "@assets/generated_images/gallery/gall16.jpg" ;
 import gall18 from "@assets/generated_images/gallery/gall18.png" ;
 import gall19 from "@assets/generated_images/gallery/gall19.png" ;
-import gall20 from "@assets/generated_images/gallery/gall20.png" ;
-import gall21 from "@assets/generated_images/gallery/gall21.png" ;
 import gall22 from "@assets/generated_images/gallery/gall22.png" ;
 import gall23 from "@assets/generated_images/gallery/gall23.png" ;
 import gall24 from "@assets/generated_images/gallery/gall24.png" ;
@@ -50,8 +48,6 @@ const galleryImages: GalleryImage[] = [
   { url: gall16 },
   { url: gall18 }, // start crop
   { url: gall19 },
-  { url: gall20 },
-  { url: gall21 },
   { url: gall22 },
   { url: gall23 },  // end
   { url: gall24 }, 
