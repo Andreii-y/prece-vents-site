@@ -16,19 +16,44 @@ const energySponsors: Sponsor[] = [
 ];
 
 const platinumSponsors: Sponsor[] = [
-  { name: "Berde Renewables", logoUrl: berde, url: "https://berderenewables.com" },
-  { name: "San Miguel Global Power", logoUrl: smgp, url: "https://www.smcglobalpower.com.ph/?p=1" },
+  {
+    name: "Berde Renewables",
+    logoUrl: berde,
+    url: "https://berderenewables.com",
+  },
+  {
+    name: "San Miguel Global Power",
+    logoUrl: smgp,
+    url: "https://www.smcglobalpower.com.ph/?p=1",
+  },
 ];
 
 const otherSponsors: Sponsor[] = [
-  { name: "The Lantau Group", logoUrl: tlg, url: "https://www.lantaugroup.com" },
-  { name: "Buskowitz Energy", logoUrl: busko, url: "https://www.buskowitz.com" },
+  {
+    name: "The Lantau Group",
+    logoUrl: tlg,
+    url: "https://www.lantaugroup.com",
+  },
+  {
+    name: "Buskowitz Energy",
+    logoUrl: busko,
+    url: "https://www.buskowitz.com",
+  },
 ];
 
-function LogoCard({ name, logoUrl, url }: Sponsor) {
+function LogoCard({
+  name,
+  logoUrl,
+  url,
+  size = "default",
+}: Sponsor & { size?: "default" | "large" }) {
   const cardContent = (
     <div
-      className="bg-white border border-border/60 shadow-sm rounded-xl flex items-center justify-center p-2 sm:p-3 md:p-4 h-16 sm:h-24 md:h-28 w-24 sm:w-36 md:w-44 transition-all duration-300 hover:shadow-md hover:border-primary/40 hover:-translate-y-1"
+      className={
+        size === "large"
+          ? "bg-white border border-border/60 shadow-sm rounded-xl flex items-center justify-center p-4 sm:p-6 md:p-8 h-28 sm:h-40 md:h-48 w-40 sm:w-64 md:w-80 transition-all duration-300 hover:shadow-md hover:border-primary/40 hover:-translate-y-1"
+          : "bg-white border border-border/60 shadow-sm rounded-xl flex items-center justify-center p-2 sm:p-3 md:p-4 h-16 sm:h-24 md:h-28 w-24 sm:w-36 md:w-44 transition-all duration-300 hover:shadow-md hover:border-primary/40 hover:-translate-y-1"
+      }
       title={name}
     >
       <img
@@ -39,13 +64,16 @@ function LogoCard({ name, logoUrl, url }: Sponsor) {
       />
     </div>
   );
-
   if (!url) {
     return cardContent;
   }
-
   return (
-    <a href={url} target="_blank" rel="noopener noreferrer" aria-label={"Visit " + name + " website"}>
+    <a
+      href={url}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label={"Visit " + name + " website"}
+    >
       {cardContent}
     </a>
   );
@@ -55,10 +83,12 @@ function SponsorTier({
   label,
   sponsors,
   delay,
+  size = "default",
 }: {
   label: string;
   sponsors: Sponsor[];
   delay: number;
+  size?: "default" | "large";
 }) {
   return (
     <motion.div
@@ -78,6 +108,7 @@ function SponsorTier({
             name={sponsor.name}
             logoUrl={sponsor.logoUrl}
             url={sponsor.url}
+            size={size}
           />
         ))}
       </div>
@@ -108,9 +139,17 @@ export function ConfirmedSponsors() {
             Confirmed Sponsors
           </motion.h2>
         </div>
-
-        <SponsorTier label="Energy Sponsor" sponsors={energySponsors} delay={0.15} />
-        <SponsorTier label="Platinum Sponsor" sponsors={platinumSponsors} delay={0.2} />
+        <SponsorTier
+          label="Energy Sponsor"
+          sponsors={energySponsors}
+          delay={0.15}
+          size="large"
+        />
+        <SponsorTier
+          label="Platinum Sponsor"
+          sponsors={platinumSponsors}
+          delay={0.2}
+        />
         <SponsorTier label="Sponsors" sponsors={otherSponsors} delay={0.25} />
       </div>
     </section>
