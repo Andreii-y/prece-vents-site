@@ -533,7 +533,7 @@ export function Sponsors() {
               name={energySponsor.name}
               logoUrl={energySponsor.logoUrl}
               size="large"
-              tone=""
+              tone="dark"
             />
           </div>
         </motion.div>

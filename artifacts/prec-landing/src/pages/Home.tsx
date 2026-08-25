@@ -5,6 +5,7 @@ import { Introduction } from "@/components/sections/Introduction";
 import { MessagePresident } from "@/components/sections/MessagePresident";
 import { MessageSenator } from "@/components/sections/MessageSenator";
 import { EventHighlights } from "@/components/sections/EventHighlights";
+import { ConfirmedSpeaker } from "@/components/sections/ConfirmedSpeaker";
 import { ConfirmedSponsors } from "@/components/sections/ConfirmedSponsors";
 import { ConfirmedEventSupporters } from "@/components/sections/ConfirmedEventSupporters";
 import { Registration } from "@/components/sections/Registration";
@@ -21,6 +22,7 @@ export default function Home() {
       <main className="flex-1">
         <Hero />
         <Introduction />
+        <ConfirmedSpeaker />
         <ConfirmedSponsors />
         <ConfirmedEventSupporters />
 
