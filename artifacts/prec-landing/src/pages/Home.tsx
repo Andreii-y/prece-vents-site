@@ -20,14 +20,14 @@ export default function Home() {
       <main className="flex-1">
         <Hero />
         <Introduction />
-        <EventHighlights />
+        <Sponsors />
+        <Supporters />
 
+        <EventHighlights />
         <Registration />
         <MessagePresident />
         <MessageSenator />
         <Speakers />
-        <Sponsors />
-        <Supporters />
         <EventsGallery />
         <PastEvents />
       </main>

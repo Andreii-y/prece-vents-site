@@ -53,7 +53,7 @@ export function Hero() {
   };
 
   return (
-    <section className="relative min-h-[100dvh] flex items-center justify-center pt-5 overflow-hidden bg-dark-teal">
+    <section className="relative min-h-[100dvh] flex items-center justify-center pt-5 overflow-hidden bg-dark-teal/10">
       {/* Background Image with Overlay */}
       <div className="absolute inset-0 z-0">
         <img
