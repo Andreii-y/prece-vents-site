@@ -4,6 +4,8 @@ import smgp from "@assets/generated_images/sponsors/SMGP.png";
 import berde from "@assets/generated_images/sponsors/BERDE.png";
 import tlg from "@assets/generated_images/sponsors/TLG.jpg";
 import busko from "@assets/generated_images/sponsors/BUSKO.png";
+import znshine from "@assets/generated_images/sponsors/ZNSHINE.jpeg";
+import jinko from "@assets/generated_images/sponsors/JINKO.jpeg";
 
 interface Sponsor {
   name: string;
@@ -38,6 +40,16 @@ const otherSponsors: Sponsor[] = [
     name: "Buskowitz Energy",
     logoUrl: busko,
     url: "https://www.buskowitz.com",
+  },
+  {
+    name: "ZNShine Solar",
+    logoUrl: znshine,
+    url: "https://www.znshinesolar.com",
+  },
+  {
+    name: "Jinko Solar",
+    logoUrl: jinko,
+    url: "https://www.facebook.com/Angelsolarnewenergy",
   },
 ];
 
