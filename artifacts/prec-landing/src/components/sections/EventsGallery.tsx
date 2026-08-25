@@ -8,6 +8,27 @@ import gall6 from "@assets/generated_images/gallery/gall6.jpg";
 import gall7 from "@assets/generated_images/gallery/gall7.jpg";
 import gall8 from "@assets/generated_images/gallery/gall8.jpg";
 import gall9 from "@assets/generated_images/gallery/gall9.jpg";
+import gall10 from "@assets/generated_images/gallery/gall10.jpg";
+import gall11 from "@assets/generated_images/gallery/gall11.jpg";
+import gall12 from "@assets/generated_images/gallery/gall12.jpg";
+import gall13 from "@assets/generated_images/gallery/gall13.jpg" ;
+import gall14 from "@assets/generated_images/gallery/gall14.jpg" ;
+import gall15 from "@assets/generated_images/gallery/gall15.jpg" ;
+import gall16 from "@assets/generated_images/gallery/gall16.jpg" ;
+import gall18 from "@assets/generated_images/gallery/gall18.png" ;
+import gall19 from "@assets/generated_images/gallery/gall19.png" ;
+import gall20 from "@assets/generated_images/gallery/gall20.png" ;
+import gall21 from "@assets/generated_images/gallery/gall21.png" ;
+import gall22 from "@assets/generated_images/gallery/gall22.png" ;
+import gall23 from "@assets/generated_images/gallery/gall23.png" ;
+import gall24 from "@assets/generated_images/gallery/gall24.png" ;
+import gall25 from "@assets/generated_images/gallery/gall25.png" ;
+import gall26 from "@assets/generated_images/gallery/gall26.png" ;
+import gall27 from "@assets/generated_images/gallery/gall27.png" ;
+import gall29 from "@assets/generated_images/gallery/gall29.jpg" ;
+import gall30 from "@assets/generated_images/gallery/gall30.jpg" ;
+import gall31 from "@assets/generated_images/gallery/gall31.jpg" ;
+import gall32 from "@assets/generated_images/gallery/gall32.jpg" ; 
 
 interface GalleryImage {
   url: string;
@@ -24,6 +45,27 @@ const galleryImages: GalleryImage[] = [
   { url: gall7 },
   { url: gall8 },
   { url: gall9 },
+  { url: gall10 },
+  { url: gall11 },
+  { url: gall12 },
+  { url: gall13 },
+  { url: gall14 },
+  { url: gall15 },
+  { url: gall16 },
+  { url: gall18 }, // start crop
+  { url: gall19 },
+  { url: gall20 },
+  { url: gall21 },
+  { url: gall22 },
+  { url: gall23 },  // end
+  { url: gall24 }, 
+  { url: gall25 },
+  { url: gall26 },
+  { url: gall27 },
+  { url: gall29 },
+  { url: gall30 },
+  { url: gall31 },
+  { url: gall32 },
 ];
 
 export function EventsGallery() {
@@ -42,7 +84,7 @@ export function EventsGallery() {
           </motion.h2>
         </div>
         {/* Flat photo grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 max-w-6xl mx-auto">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 max-w-7xl mx-auto">
           {galleryImages.map((img, idx) => (
             <motion.figure
               key={img.url}

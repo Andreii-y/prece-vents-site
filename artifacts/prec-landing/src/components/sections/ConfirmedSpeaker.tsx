@@ -41,13 +41,15 @@ export function ConfirmedSpeaker() {
           </div>
 
           <div className="text-center md:text-left">
-            <p className="text-2xl md:text-3xl font-semibold uppercase tracking-widest text-sm mb-3">
+            <p className="text-2xl md:text-3xl text-primary text-center font-bold uppercase tracking-widest text-sm mb-3">
               Philip Roxas
             </p>
-            <h3 className="text-primary font-display font-bold text-foreground mb-5">
-              Commercial Director, Berde Renewables
+            <h3 className="text-2xl font-display font-bold text-center text-foreground mb-5">
+              Commercial Director,{" "}  
+              <span className="text-[#4CAF50]">Berde</span>
+              {" "} Renewables
             </h3>
-            <div className="space-y-4 text-muted-foreground leading-relaxed">
+            <div className="space-y-4 text-muted-foreground text-justify leading-relaxed">
               <p>
                 Philip Roxas is the Commercial Director at Berde Renewables,
                 one of the fastest-growing renewable energy leaders in the

@@ -9,14 +9,14 @@ export interface HealthStatus {
   status: string;
 }
 
-export type RegistrationInputRegistrationType = typeof RegistrationInputRegistrationType[keyof typeof RegistrationInputRegistrationType];
-
+export type RegistrationInputRegistrationType =
+  (typeof RegistrationInputRegistrationType)[keyof typeof RegistrationInputRegistrationType];
 
 export const RegistrationInputRegistrationType = {
-  sponsor: 'sponsor',
-  exhibitor: 'exhibitor',
-  speaker: 'speaker',
-  others: 'others',
+  sponsor: "sponsor",
+  exhibitor: "exhibitor",
+  speaker: "speaker",
+  delegate: "delegate",
 } as const;
 
 export interface RegistrationInput {
@@ -39,9 +39,9 @@ export interface RegistrationInput {
   registration_type: RegistrationInputRegistrationType;
   registration_type_other?: string;
   /**
-     * Are you currently using Renewable Energy Technology in your buildings/facilities?
-     * @minLength 1
-     */
+   * Are you currently using Renewable Energy Technology in your buildings/facilities?
+   * @minLength 1
+   */
   re_usage: string;
   /** @minLength 1 */
   re_solutions: string;
@@ -49,14 +49,14 @@ export interface RegistrationInput {
   re_recommendations: string;
 }
 
-export type RegistrationRegistrationType = typeof RegistrationRegistrationType[keyof typeof RegistrationRegistrationType];
-
+export type RegistrationRegistrationType =
+  (typeof RegistrationRegistrationType)[keyof typeof RegistrationRegistrationType];
 
 export const RegistrationRegistrationType = {
-  sponsor: 'sponsor',
-  exhibitor: 'exhibitor',
-  speaker: 'speaker',
-  others: 'others',
+  sponsor: "sponsor",
+  exhibitor: "exhibitor",
+  speaker: "speaker",
+  delegate: 'delegate',
 } as const;
 
 export interface Registration {
@@ -79,9 +79,9 @@ export interface Registration {
   created_at: string;
 }
 
-export type RegistrationStatsByRegistrationType = {[key: string]: number};
+export type RegistrationStatsByRegistrationType = { [key: string]: number };
 
-export type RegistrationStatsByReUsage = {[key: string]: number};
+export type RegistrationStatsByReUsage = { [key: string]: number };
 
 export interface RegistrationStats {
   total: number;
@@ -92,4 +92,3 @@ export interface RegistrationStats {
 export interface ErrorResponse {
   error: string;
 }
-

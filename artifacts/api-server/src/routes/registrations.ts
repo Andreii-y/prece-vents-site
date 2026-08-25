@@ -121,6 +121,7 @@ router.post("/register", async (req, res): Promise<void> => {
 
   const validated = CreateRegistrationResponse.parse({
     ...inserted,
+    registration_type_other: inserted.registration_type_other ?? undefined,
     created_at: inserted.created_at.toISOString(),
   });
   res.status(201).json(validated);
@@ -136,6 +137,7 @@ router.get("/registrations", async (req, res): Promise<void> => {
   const validated = ListRegistrationsResponse.parse(
     rows.map((r) => ({
       ...r,
+      registration_type_other: r.registration_type_other ?? undefined,
       created_at: r.created_at.toISOString(),
     })),
   );

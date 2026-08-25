@@ -525,15 +525,12 @@ export function Sponsors() {
           viewport={{ once: true }}
           className="mb-14"
         >
-          <h3 className="text-center font-display font-bold text-[#002b49] text-sm uppercase tracking-widest mb-6">
-            Previous Energy Sponsor
-          </h3>
+        
           <div className="flex justify-center">
             <LogoCard
               name={energySponsor.name}
               logoUrl={energySponsor.logoUrl}
               size="large"
-              tone="dark"
             />
           </div>
         </motion.div>

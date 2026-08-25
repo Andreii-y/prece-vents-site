@@ -5,112 +5,99 @@
  * API specification for PREC 2026 event landing site
  * OpenAPI spec version: 0.1.0
  */
-import * as zod from 'zod';
-
+import * as zod from "zod";
 
 /**
  * Returns server health status
  * @summary Health check
  */
 export const HealthCheckResponse = zod.object({
-  "status": zod.string()
-})
-
+  status: zod.string(),
+});
 
 /**
  * Validates and stores a registration submission for PREC 2026
  * @summary Submit event registration
  */
 
-
-
-
 export const createRegistrationBodyFullNameMin = 2;
-
 
 export const createRegistrationBodyMobileNumberMin = 7;
 
-
-
-
-
-
 export const CreateRegistrationBody = zod.object({
-  "company_name": zod.string().min(1),
-  "company_office_number": zod.string().min(1),
-  "company_address": zod.string().min(1),
-  "company_email": zod.string(),
-  "industry": zod.string().min(1),
-  "full_name": zod.string().min(createRegistrationBodyFullNameMin),
-  "job_title": zod.string().min(1),
-  "mobile_number": zod.string().min(createRegistrationBodyMobileNumberMin),
-  "email": zod.string(),
-  "registration_type": zod.enum(['sponsor', 'exhibitor', 'speaker', 'others']),
-  "registration_type_other": zod.string().optional(),
-  "re_usage": zod.string().min(1).describe('Are you currently using Renewable Energy Technology in your buildings\/facilities?'),
-  "re_solutions": zod.string().min(1),
-  "re_recommendations": zod.string().min(1)
-})
-
-
-
+  company_name: zod.string().min(1),
+  company_office_number: zod.string().min(1),
+  company_address: zod.string().min(1),
+  company_email: zod.string(),
+  industry: zod.string().min(1),
+  full_name: zod.string().min(createRegistrationBodyFullNameMin),
+  job_title: zod.string().min(1),
+  mobile_number: zod.string().min(createRegistrationBodyMobileNumberMin),
+  email: zod.string(),
+  registration_type: zod.enum(["sponsor", "exhibitor", "speaker", "delegate"]),
+  registration_type_other: zod.string().optional(),
+  re_usage: zod
+    .string()
+    .min(1)
+    .describe(
+      "Are you currently using Renewable Energy Technology in your buildings\/facilities?",
+    ),
+  re_solutions: zod.string().min(1),
+  re_recommendations: zod.string().min(1),
+});
 
 export const CreateRegistrationResponse = zod.object({
-  "id": zod.number(),
-  "company_name": zod.string(),
-  "company_office_number": zod.string(),
-  "company_address": zod.string(),
-  "company_email": zod.string(),
-  "industry": zod.string().min(1),
-  "full_name": zod.string(),
-  "job_title": zod.string(),
-  "mobile_number": zod.string(),
-  "email": zod.string(),
-  "registration_type": zod.enum(['sponsor', 'exhibitor', 'speaker', 'others']),
-  "registration_type_other": zod.string().optional(),
-  "re_usage": zod.string(),
-  "re_solutions": zod.string(),
-  "re_recommendations": zod.string(),
-  "created_at": zod.coerce.date()
-})
-
+  id: zod.number(),
+  company_name: zod.string(),
+  company_office_number: zod.string(),
+  company_address: zod.string(),
+  company_email: zod.string(),
+  industry: zod.string().min(1),
+  full_name: zod.string(),
+  job_title: zod.string(),
+  mobile_number: zod.string(),
+  email: zod.string(),
+  registration_type: zod.enum(["sponsor", "exhibitor", "speaker", "delegate"]),
+  registration_type_other: zod.string().optional(),
+  re_usage: zod.string(),
+  re_solutions: zod.string(),
+  re_recommendations: zod.string(),
+  created_at: zod.coerce.date(),
+});
 
 /**
  * Returns all registration submissions for internal review. NOTE — add authentication before exposing publicly.
  * @summary List all registrations
  */
 
-
-
 export const ListRegistrationsResponseItem = zod.object({
-  "id": zod.number(),
-  "company_name": zod.string(),
-  "company_office_number": zod.string(),
-  "company_address": zod.string(),
-  "company_email": zod.string(),
-  "industry": zod.string().min(1),
-  "full_name": zod.string(),
-  "job_title": zod.string(),
-  "mobile_number": zod.string(),
-  "email": zod.string(),
-  "registration_type": zod.enum(['sponsor', 'exhibitor', 'speaker', 'others']),
-  "registration_type_other": zod.string().optional(),
-  "re_usage": zod.string(),
-  "re_solutions": zod.string(),
-  "re_recommendations": zod.string(),
-  "created_at": zod.coerce.date()
-})
-export const ListRegistrationsResponse = zod.array(ListRegistrationsResponseItem)
-
+  id: zod.number(),
+  company_name: zod.string(),
+  company_office_number: zod.string(),
+  company_address: zod.string(),
+  company_email: zod.string(),
+  industry: zod.string().min(1),
+  full_name: zod.string(),
+  job_title: zod.string(),
+  mobile_number: zod.string(),
+  email: zod.string(),
+  registration_type: zod.enum(["sponsor", "exhibitor", "speaker", "delegate"]),
+  registration_type_other: zod.string().optional(),
+  re_usage: zod.string(),
+  re_solutions: zod.string(),
+  re_recommendations: zod.string(),
+  created_at: zod.coerce.date(),
+});
+export const ListRegistrationsResponse = zod.array(
+  ListRegistrationsResponseItem,
+);
 
 /**
  * Returns aggregate counts by inquiry type and total registrations
  * @summary Get registration statistics
  */
 export const GetRegistrationStatsResponse = zod.object({
-  "total": zod.number(),
-  "by_registration_type": zod.record(zod.string(), zod.number()),
-  "by_re_usage": zod.record(zod.string(), zod.number())
-})
-
-
+  total: zod.number(),
+  by_registration_type: zod.record(zod.string(), zod.number()),
+  by_re_usage: zod.record(zod.string(), zod.number()),
+});

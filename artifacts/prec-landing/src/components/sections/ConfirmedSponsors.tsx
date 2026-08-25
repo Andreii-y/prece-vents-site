@@ -1,21 +1,32 @@
 import { motion } from "framer-motion";
+import firstgen from "@assets/generated_images/sponsors/FGencopy.png";
 import smgp from "@assets/generated_images/sponsors/SMGP.png";
 import berde from "@assets/generated_images/sponsors/BERDE.png";
 import tlg from "@assets/generated_images/sponsors/TLG.jpg";
+import busko from "@assets/generated_images/sponsors/BUSKO.png";
 
 interface Sponsor {
   name: string;
   logoUrl: string;
+  url?: string;
 }
 
-const confirmedSponsors: Sponsor[] = [
-  { name: "San Miguel Global Power", logoUrl: smgp },
-  { name: "Berde Renewables", logoUrl: berde },
-  { name: "The Lantau Group", logoUrl: tlg },
+const energySponsors: Sponsor[] = [
+  { name: "First Gen", logoUrl: firstgen, url: "https://www.firstgen.com.ph" },
 ];
 
-function LogoCard({ name, logoUrl }: Sponsor) {
-  return (
+const platinumSponsors: Sponsor[] = [
+  { name: "Berde Renewables", logoUrl: berde, url: "https://berderenewables.com" },
+  { name: "San Miguel Global Power", logoUrl: smgp, url: "https://www.smcglobalpower.com.ph/?p=1" },
+];
+
+const otherSponsors: Sponsor[] = [
+  { name: "The Lantau Group", logoUrl: tlg, url: "https://www.lantaugroup.com" },
+  { name: "Buskowitz Energy", logoUrl: busko, url: "https://www.buskowitz.com" },
+];
+
+function LogoCard({ name, logoUrl, url }: Sponsor) {
+  const cardContent = (
     <div
       className="bg-white border border-border/60 shadow-sm rounded-xl flex items-center justify-center p-2 sm:p-3 md:p-4 h-16 sm:h-24 md:h-28 w-24 sm:w-36 md:w-44 transition-all duration-300 hover:shadow-md hover:border-primary/40 hover:-translate-y-1"
       title={name}
@@ -27,6 +38,50 @@ function LogoCard({ name, logoUrl }: Sponsor) {
         className="max-h-full max-w-full object-contain"
       />
     </div>
+  );
+
+  if (!url) {
+    return cardContent;
+  }
+
+  return (
+    <a href={url} target="_blank" rel="noopener noreferrer" aria-label={"Visit " + name + " website"}>
+      {cardContent}
+    </a>
+  );
+}
+
+function SponsorTier({
+  label,
+  sponsors,
+  delay,
+}: {
+  label: string;
+  sponsors: Sponsor[];
+  delay: number;
+}) {
+  return (
+    <motion.div
+      initial={{ opacity: 0, y: 20 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true }}
+      transition={{ delay }}
+      className="mb-12"
+    >
+      <p className="text-center text-sm md:text-base font-semibold tracking-wide uppercase text-muted-foreground mb-6">
+        {label}
+      </p>
+      <div className="flex flex-wrap justify-center gap-3 sm:gap-4 md:gap-6 max-w-5xl mx-auto">
+        {sponsors.map((sponsor) => (
+          <LogoCard
+            key={sponsor.logoUrl}
+            name={sponsor.name}
+            logoUrl={sponsor.logoUrl}
+            url={sponsor.url}
+          />
+        ))}
+      </div>
+    </motion.div>
   );
 }
 
@@ -54,21 +109,9 @@ export function ConfirmedSponsors() {
           </motion.h2>
         </div>
 
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ delay: 0.2 }}
-          className="flex flex-wrap justify-center gap-3 sm:gap-4 md:gap-6 max-w-5xl mx-auto"
-        >
-          {confirmedSponsors.map((sponsor) => (
-            <LogoCard
-              key={sponsor.logoUrl}
-              name={sponsor.name}
-              logoUrl={sponsor.logoUrl}
-            />
-          ))}
-        </motion.div>
+        <SponsorTier label="Energy Sponsor" sponsors={energySponsors} delay={0.15} />
+        <SponsorTier label="Platinum Sponsor" sponsors={platinumSponsors} delay={0.2} />
+        <SponsorTier label="Sponsors" sponsors={otherSponsors} delay={0.25} />
       </div>
     </section>
   );

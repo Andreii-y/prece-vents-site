@@ -196,14 +196,11 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="pt-8 border-t border-white/10 flex flex-col md:flex-row justify-between items-center gap-4 text-sm text-white/40">
-          <p>
-            &copy; {new Date().getFullYear()} 4th Philippine Renewable Energy
-            Conference. All rights reserved.
-          </p>
+        <div className="pt-8 border-t border-white/10 flex flex-col md:flex-row justify-between items-center gap-4 text-s text-white/40">
+          <p>&copy; Philippine Renewable Energy Conference.</p>
 
           <p>
-            Powered by{" "}
+            By{" "}
             <a
               href="https://e-vents.ph"
               target="_blank"

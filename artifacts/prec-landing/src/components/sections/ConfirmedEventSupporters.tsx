@@ -14,33 +14,42 @@ import rockwell from "@assets/generated_images/supporters/Rockwell.png";
 import trees from "@assets/generated_images/supporters/TREES.png";
 import urc from "@assets/generated_images/supporters/URC.png";
 import waltermart from "@assets/generated_images/supporters/WALTERMART.png";
+import marcopolo from "@assets/generated_images/supporters/MarcoPolo.png";
+import nikkoshi from "@assets/generated_images/supporters/Nikkoshi .png";
+import packageworld from "@assets/generated_images/supporters/PackageWorld.png";
+import smypc from "@assets/generated_images/supporters/SMYPC.jpg";
 
 interface Supporter {
   name: string;
   logoUrl: string;
   scale?: number;
+  url?: string;
 }
 
 const supporters: Supporter[] = [
-  { name: "Aflow", logoUrl: aflow },
-  { name: "Asia Brewery", logoUrl: asiab },
-  { name: "Beeinfotech", logoUrl: beeif, scale: 1.6 },
-  { name: "DataOne", logoUrl: dataone },
-  { name: "Fluence", logoUrl: fluence },
-  { name: "GAC", logoUrl: gac },
-  { name: "JM ProFreeze", logoUrl: jmprof },
-  { name: "LAC", logoUrl: lac },
-  { name: "Megaworld", logoUrl: megaworld },
-  { name: "Pacific", logoUrl: pacific },
-  { name: "RFM", logoUrl: rfm },
-  { name: "Rockwell", logoUrl: rockwell },
-  { name: "Trees", logoUrl: trees },
-  { name: "URC", logoUrl: urc },
-  { name: "WalterMart", logoUrl: waltermart },
+  { name: "Aflow", logoUrl: aflow, url: "https://www.flowdigital.com/en/locations/philippines/ml1" },
+  { name: "Asia Brewery", logoUrl: asiab, url: "https://asiabrewery.com" },
+  { name: "Beeinfotech", logoUrl: beeif, scale: 1.6, url: "https://www.beeinfotech.ph" },
+  { name: "DataOne", logoUrl: dataone, url:"https://www.data1asia.com" },
+  { name: "Fluence", logoUrl: fluence, url:"https://fluenceenergy.com" },
+  { name: "GAC", logoUrl: gac, url: "https://www.gac.com/philippines" },
+  { name: "JM ProFreeze", logoUrl: jmprof, url: "https://www.jmprofreeze.com.ph" },
+  { name: "LAC", logoUrl: lac, url: "https://www.leonieagricorp.com" },
+  { name: "Megaworld", logoUrl: megaworld, url: "https://www.megaworldcorp.com" },
+  { name: "Pacific", logoUrl: pacific, url: "https://pacificsynergyfb.com" },
+  { name: "RFM", logoUrl: rfm, url: "https://www.rfmfoods.com/Home.aspx" },
+  { name: "Rockwell", logoUrl: rockwell, url: "https://e-rockwell.com" },
+  { name: "Trees", logoUrl: trees, url: "https://trees-kaltimex.com.ph" },
+  { name: "URC", logoUrl: urc, url: "https://www.urc.com.ph" },
+  { name: "WalterMart", logoUrl: waltermart, url: "https://www.waltermartdelivery.com.ph" },
+  { name: "Marco Polo", logoUrl: marcopolo, url: "https://www.marcopolohotels.com/en/marco-polo-ortigas-manila" },
+  { name: "Nikkoshi", logoUrl: nikkoshi, url: "https://nikkoshi.com.ph" },
+  { name: "Package World", logoUrl: packageworld, url: "https://www.packageworldinc.com" },
+  { name: "SMYPC", logoUrl: smypc, url: "https://smypc.com" }
 ];
 
-function LogoCard({ name, logoUrl, scale }: Supporter) {
-  return (
+function LogoCard({ name, logoUrl, scale, url }: Supporter) {
+  const cardContent = (
     <div
       className="bg-white border border-border/60 shadow-sm rounded-xl flex items-center justify-center p-2 sm:p-3 md:p-4 h-16 sm:h-24 md:h-28 w-24 sm:w-36 md:w-44 transition-all duration-300 hover:shadow-md hover:border-primary/40 hover:-translate-y-1 overflow-hidden"
       title={name}
@@ -54,7 +63,19 @@ function LogoCard({ name, logoUrl, scale }: Supporter) {
       />
     </div>
   );
+
+  if (!url) {
+    return cardContent;
+  }
+
+  return (
+    <a href={url} target="_blank" rel="noopener noreferrer" aria-label={"Visit " + name + " website"}>
+      {cardContent}
+    </a>
+  );
 }
+
+
 
 export function ConfirmedEventSupporters() {
   return (
@@ -76,7 +97,7 @@ export function ConfirmedEventSupporters() {
             transition={{ delay: 0.1 }}
             className="text-3xl md:text-5xl font-display font-bold text-foreground mb-6"
           >
-            Confirmed Event Supporters
+            Official Event Partners & Supporters
           </motion.h2>
         </div>
 
@@ -92,6 +113,7 @@ export function ConfirmedEventSupporters() {
               name={supporter.name}
               logoUrl={supporter.logoUrl}
               scale={supporter.scale}
+              url={supporter.url}
             />
           ))}
         </motion.div>

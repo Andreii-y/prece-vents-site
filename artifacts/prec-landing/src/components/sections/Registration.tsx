@@ -36,52 +36,38 @@ import {
 import { Checkbox } from "@/components/ui/checkbox";
 import { CheckCircle2, FileText, RefreshCw } from "lucide-react";
 
-const formSchema = z
-  .object({
-    // Company Information
-    company_name: z.string().min(1, "Company Name is required"),
-    company_office_number: z
-      .string()
-      .min(1, "Company Office Number is required"),
-    company_address: z.string().min(1, "Company Address is required"),
-    company_email: z.string().email("Invalid company email address"),
-    industry: z.string().min(1, "Industry is required"),
+const formSchema = z.object({
+  // Company Information
+  company_name: z.string().min(1, "Company Name is required"),
+  company_office_number: z
+    .string()
+    .min(1, "Company Office Number is required"),
+  company_address: z.string().min(1, "Company Address is required"),
+  company_email: z.string().email("Invalid company email address"),
+  industry: z.string().min(1, "Industry is required"),
 
-    // Your Information
-    full_name: z.string().min(2, "Full Name is required"),
-    job_title: z.string().min(1, "Designation / Job Title is required"),
-    mobile_number: z.string().min(7, "Mobile Number is required"),
-    email: z.string().email("Invalid email address"),
-    registration_type: z.enum(["sponsor", "exhibitor", "speaker", "others"], {
-      required_error: "Please select a registration type",
-    }),
-    registration_type_other: z.string().optional(),
-
-    // Survey Questions
-    re_usage: z.string().min(1, "Please select an answer"),
-    re_solutions: z.string().min(1, "This field is required"),
-    re_recommendations: z.string().min(1, "This field is required"),
-
-    // Captcha & Verification
-    recaptcha: z.boolean().refine((val) => val === true, {
-      message: "Please complete the reCAPTCHA verification",
-    }),
-  })
-  .refine(
-    (data) => {
-      if (
-        data.registration_type === "others" &&
-        !data.registration_type_other?.trim()
-      ) {
-        return false;
-      }
-      return true;
-    },
+  // Your Information
+  full_name: z.string().min(2, "Full Name is required"),
+  job_title: z.string().min(1, "Designation / Job Title is required"),
+  mobile_number: z.string().min(7, "Mobile Number is required"),
+  email: z.string().email("Invalid email address"),
+  registration_type: z.enum(
+    ["sponsor", "exhibitor", "speaker", "delegate"],
     {
-      message: "Please specify your registration type",
-      path: ["registration_type_other"],
+      required_error: "Please select a registration type",
     },
-  );
+  ),
+
+  // Survey Questions
+  re_usage: z.string().min(1, "Please select an answer"),
+  re_solutions: z.string().min(1, "This field is required"),
+  re_recommendations: z.string().min(1, "This field is required"),
+
+  // Captcha & Verification
+  recaptcha: z.boolean().refine((val) => val === true, {
+    message: "Please complete the reCAPTCHA verification",
+  }),
+});
 
 type FormValues = z.infer<typeof formSchema>;
 
@@ -104,15 +90,12 @@ export function Registration() {
       mobile_number: "",
       email: "",
       registration_type: undefined,
-      registration_type_other: "",
       re_usage: "",
       re_solutions: "",
       re_recommendations: "",
       recaptcha: false,
     },
   });
-
-  const selectedRegType = form.watch("registration_type");
 
   const onSubmit = (data: FormValues) => {
     const { recaptcha, ...submitData } = data;
@@ -397,35 +380,13 @@ export function Registration() {
                             <SelectItem value="sponsor">Sponsor</SelectItem>
                             <SelectItem value="exhibitor">Exhibitor</SelectItem>
                             <SelectItem value="speaker">Speaker</SelectItem>
-                            <SelectItem value="others">Others</SelectItem>
+                            <SelectItem value="delegate">Delegate</SelectItem>
                           </SelectContent>
                         </Select>
                         <FormMessage />
                       </FormItem>
                     )}
                   />
-
-                  {selectedRegType === "others" && (
-                    <FormField
-                      control={form.control}
-                      name="registration_type_other"
-                      render={({ field }) => (
-                        <FormItem>
-                          <FormLabel className="text-white">
-                            Specify Other Registration Type *
-                          </FormLabel>
-                          <FormControl>
-                            <Input
-                              placeholder="Please specify..."
-                              className="bg-white text-foreground h-11"
-                              {...field}
-                            />
-                          </FormControl>
-                          <FormMessage />
-                        </FormItem>
-                      )}
-                    />
-                  )}
                 </div>
 
                 {/* SURVEY SECTION */}

@@ -11,11 +11,11 @@ export function Introduction() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-100px" }}
           transition={{ duration: 0.6 }}
-          className="flex flex-col lg:flex-row gap-10 lg:gap-16"
+          className="flex flex-col lg:flex-row gap-10 lg:gap-16 items-start"
         >
           {/* Title - Left */}
           <div className="lg:w-1/3">
-            <h2 className="lg:sticky lg:top-24 text-left text-2xl md:text-3xl font-display font-bold text-[#3D7A8C] leading-tight">
+            <h2 className="text-left text-2xl md:text-3xl font-display font-bold text-[#3D7A8C] leading-tight">
               Em
               <span className="text-[#4CAF50]">POWER</span>
               ing the Philippines Through Sustainable &amp; Reliable Power
