@@ -3,10 +3,8 @@ import gall1 from "@assets/generated_images/gallery/gall1.jpg";
 import gall2 from "@assets/generated_images/gallery/gall2.jpg";
 import gall3 from "@assets/generated_images/gallery/gall3.jpg";
 import gall4 from "@assets/generated_images/gallery/gall4.jpg";
-import gall5 from "@assets/generated_images/gallery/gall5.jpg";
 import gall6 from "@assets/generated_images/gallery/gall6.jpg";
 import gall7 from "@assets/generated_images/gallery/gall7.jpg";
-import gall8 from "@assets/generated_images/gallery/gall8.jpg";
 import gall9 from "@assets/generated_images/gallery/gall9.jpg";
 import gall10 from "@assets/generated_images/gallery/gall10.jpg";
 import gall11 from "@assets/generated_images/gallery/gall11.jpg";
@@ -40,10 +38,8 @@ const galleryImages: GalleryImage[] = [
   { url: gall2 },
   { url: gall3 },
   { url: gall4 },
-  { url: gall5 },
   { url: gall6 },
   { url: gall7 },
-  { url: gall8 },
   { url: gall9 },
   { url: gall10 },
   { url: gall11 },
