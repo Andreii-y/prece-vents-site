@@ -1,6 +1,7 @@
 import { motion } from "framer-motion";
-import HeroVideo from "@assets/generated_images/hero-vid.mp4";
-import HeroVideoWebM from "@assets/generated_images/hero-vid.webm";
+
+const EVENT_HIGHLIGHTS_YOUTUBE_URL =
+  "https://www.youtube.com/embed/iQfUMr5zVJY?rel=0";
 
 export function EventHighlights() {
   return (
@@ -38,16 +39,14 @@ export function EventHighlights() {
           {/* Recap Video */}
           <div className="mb-12">
             <div className="aspect-video w-full rounded-2xl border border-border bg-black shadow-lg overflow-hidden">
-              <video
-                controls
-                playsInline
-                preload="metadata"
-                className="w-full h-full object-cover"
-              >
-                <source src={HeroVideoWebM} type="video/webm" />
-                <source src={HeroVideo} type="video/mp4" />
-                Your browser does not support the video tag.
-              </video>
+              <iframe
+                src={EVENT_HIGHLIGHTS_YOUTUBE_URL}
+                title="PHREC Event Highlights video"
+                loading="lazy"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                allowFullScreen
+                className="w-full h-full"
+              />
             </div>
           </div>
         </motion.div>

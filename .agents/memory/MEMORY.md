@@ -1,1 +1,1 @@
-- [Event video compatibility](event-video-compatibility.md) — Prefer a WebM source before the supplied MP4 for Event Highlights so it works in the project’s browser preview.
+- [Event video compatibility](event-video-compatibility.md) — Event Highlights now uses a responsive YouTube embed for the hosted recap video.
