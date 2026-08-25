@@ -77,7 +77,7 @@ router.post("/register", async (req, res): Promise<void> => {
         const resend = new Resend(resendApiKey);
 
         await resend.emails.send({
-          from: "PhREC 2026 Registrations <onboarding@resend.dev>",
+          from: "Philippine Renewable Event Registration <notifications@prece-vents.ph>",
           to: recipients,
           subject: `New PhREC 2026 Registration: ${inserted.full_name} (${inserted.registration_type})`,
           html: `
