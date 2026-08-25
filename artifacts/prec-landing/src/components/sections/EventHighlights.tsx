@@ -1,5 +1,6 @@
 import { motion } from "framer-motion";
 import HeroVideo from "@assets/generated_images/hero-vid.mp4";
+import HeroVideoWebM from "@assets/generated_images/hero-vid.webm";
 
 export function EventHighlights() {
   return (
@@ -38,12 +39,13 @@ export function EventHighlights() {
           <div className="mb-12">
             <div className="aspect-video w-full rounded-2xl border border-border bg-black shadow-lg overflow-hidden">
               <video
-                src={HeroVideo}
                 controls
                 playsInline
                 preload="metadata"
                 className="w-full h-full object-cover"
               >
+                <source src={HeroVideoWebM} type="video/webm" />
+                <source src={HeroVideo} type="video/mp4" />
                 Your browser does not support the video tag.
               </video>
             </div>
