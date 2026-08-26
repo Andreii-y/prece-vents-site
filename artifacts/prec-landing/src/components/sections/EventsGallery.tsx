@@ -25,6 +25,17 @@ import gall29 from "@assets/generated_images/gallery/gall29.jpg" ;
 import gall30 from "@assets/generated_images/gallery/gall30.jpg" ;
 import gall31 from "@assets/generated_images/gallery/gall31.jpg" ;
 import gall32 from "@assets/generated_images/gallery/gall32.jpg" ; 
+import gall33 from "@assets/generated_images/gallery/gall33.jpg" ;
+import gall34 from "@assets/generated_images/gallery/gall34.jpg" ;
+import gall35 from "@assets/generated_images/gallery/gall35.jpg" ;
+import gall36 from "@assets/generated_images/gallery/gall36.jpg" ;
+import gall37 from "@assets/generated_images/gallery/gall37.jpg" ;
+import gall38 from "@assets/generated_images/gallery/gall38.jpg" ;
+import gall39 from "@assets/generated_images/gallery/gall39.jpg" ;
+import gall40 from "@assets/generated_images/gallery/gall40.jpg" ;
+import gall41 from "@assets/generated_images/gallery/gall41.jpg" ;
+import gall42 from "@assets/generated_images/gallery/gall42.jpg" ;
+
 
 interface GalleryImage {
   url: string;
@@ -58,6 +69,16 @@ const galleryImages: GalleryImage[] = [
   { url: gall30 },
   { url: gall31 },
   { url: gall32 },
+  { url: gall33 },
+  { url: gall34 },
+  { url: gall35 },
+  { url: gall36 },
+  { url: gall37 },
+  { url: gall38 },
+  { url: gall39 },
+  { url: gall40 },
+  { url: gall41 },
+  { url: gall42 },
 ];
 
 export function EventsGallery() {
