@@ -38,6 +38,42 @@ export function RegistrationTeaser() {
   );
 }
 
+export function PreRegistrationTeaser() {
+  return (
+    <section className="py-20 bg-[#3D7A8C] text-white">
+      <div className="container mx-auto px-4 md:px-6">
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          className="max-w-3xl mx-auto text-center"
+        >
+          <p className="text-sm font-semibold uppercase tracking-[0.2em] text-gold">
+            Looking ahead
+          </p>
+          <h2 className="mt-3 text-3xl md:text-4xl font-display font-bold">
+            Be Part of the 5th Conference in 2027
+          </h2>
+          <p className="mt-4 text-white/80 leading-7">
+            Planning is underway. Register your interest now to be among the
+            first to hear when 2027 registration officially opens.
+          </p>
+          <Button
+            asChild
+            variant="outline"
+            className="mt-8 border-white text-white hover:bg-white hover:text-[#3D7A8C]"
+          >
+            <Link href="/pre-register-2027">
+              Pre-Register for 2027
+              <ArrowRight className="h-4 w-4" />
+            </Link>
+          </Button>
+        </motion.div>
+      </div>
+    </section>
+  );
+}
+
 export function PreviousSponsorsTeaser() {
   return (
     <section className="py-20 bg-background">

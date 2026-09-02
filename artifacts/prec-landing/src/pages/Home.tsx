@@ -11,6 +11,7 @@ import { ConfirmedSponsors } from "@/components/sections/ConfirmedSponsors";
 import { ConfirmedEventSupporters } from "@/components/sections/ConfirmedEventSupporters";
 import {
   EventsGalleryTeaser,
+  PreRegistrationTeaser,
   PreviousSponsorsTeaser,
   RegistrationTeaser,
 } from "@/components/sections/HomeTeasers";
@@ -48,6 +49,7 @@ export default function Home() {
 
         <EventHighlights />
         <RegistrationTeaser />
+        <PreRegistrationTeaser />
         <MessagePresident />
         <MessageSenator />
         <Speakers />
