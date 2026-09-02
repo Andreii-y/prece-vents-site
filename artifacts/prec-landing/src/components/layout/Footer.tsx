@@ -1,9 +1,17 @@
 import { Mail, Phone, MapPin, Linkedin, Facebook, User } from "lucide-react";
+import { Link, useLocation } from "wouter";
 import Logo from "@assets/generated_images/e-vents logo (no bg).png";
 
 export function Footer() {
-  const scrollTo = (id: string, e: React.MouseEvent) => {
+  const [location, navigate] = useLocation();
+  const scrollTo = (id: string, e: React.MouseEvent<HTMLAnchorElement>) => {
     e.preventDefault();
+
+    if (location.split("?")[0] !== "/") {
+      navigate(`/?scroll=${id}`);
+      return;
+    }
+
     const element = document.getElementById(id);
     if (element) {
       element.scrollIntoView({ behavior: "smooth" });
@@ -76,7 +84,7 @@ export function Footer() {
             <ul className="space-y-4 text-white/60">
               <li>
                 <a
-                  href="#introduction"
+                  href={location.split("?")[0] === "/" ? "#introduction" : "/?scroll=introduction"}
                   onClick={(e) => scrollTo("introduction", e)}
                   className="hover:text-gold transition-colors"
                 >
@@ -86,7 +94,7 @@ export function Footer() {
 
               <li>
                 <a
-                  href="#speakers"
+                  href={location.split("?")[0] === "/" ? "#speakers" : "/?scroll=speakers"}
                   onClick={(e) => scrollTo("speakers", e)}
                   className="hover:text-gold transition-colors"
                 >
@@ -95,18 +103,17 @@ export function Footer() {
               </li>
 
               <li>
-                <a
-                  href="#sponsors"
-                  onClick={(e) => scrollTo("sponsors", e)}
+                <Link
+                  href="/previous-sponsors"
                   className="hover:text-gold transition-colors"
                 >
                   Sponsors &amp; Partners
-                </a>
+                </Link>
               </li>
 
               <li>
                 <a
-                  href="#past-events"
+                  href={location.split("?")[0] === "/" ? "#past-events" : "/?scroll=past-events"}
                   onClick={(e) => scrollTo("past-events", e)}
                   className="hover:text-gold transition-colors"
                 >
@@ -115,13 +122,12 @@ export function Footer() {
               </li>
 
               <li>
-                <a
-                  href="#register"
-                  onClick={(e) => scrollTo("register", e)}
+                <Link
+                  href="/register"
                   className="hover:text-gold transition-colors text-gold"
                 >
                   Register Now
-                </a>
+                </Link>
               </li>
             </ul>
           </div>

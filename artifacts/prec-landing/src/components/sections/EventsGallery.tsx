@@ -42,7 +42,7 @@ interface GalleryImage {
   credit?: string;
 }
 
-const galleryImages: GalleryImage[] = [
+export const galleryImages: GalleryImage[] = [
   { url: gall1 },
   { url: gall2 },
   { url: gall3 },

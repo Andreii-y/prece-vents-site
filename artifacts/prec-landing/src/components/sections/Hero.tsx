@@ -1,11 +1,14 @@
 import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
+import { useLocation } from "wouter";
 import { Calendar, MapPin, ArrowRight } from "lucide-react";
 import heroBg from "@assets/generated_images/hero-bg-2.png";
 import firstGenLogo from "@assets/generated_images/FGen.png";
 
 export function Hero() {
+  const [, navigate] = useLocation();
+
   const [timeLeft, setTimeLeft] = useState({
     days: 0,
     hours: 0,
@@ -157,7 +160,7 @@ export function Hero() {
           >
             <Button
               size="lg"
-              onClick={() => scrollTo("register")}
+              onClick={() => navigate("/register")}
               className="w-full sm:w-auto bg-gold hover:bg-gold/90 hover:text-black text-black font-bold h-14 px-8 text-lg"
             >
               Register Now

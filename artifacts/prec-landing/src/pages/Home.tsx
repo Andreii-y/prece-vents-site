@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { Hero } from "@/components/sections/Hero";
@@ -8,13 +9,32 @@ import { EventHighlights } from "@/components/sections/EventHighlights";
 import { ConfirmedSpeaker } from "@/components/sections/ConfirmedSpeaker";
 import { ConfirmedSponsors } from "@/components/sections/ConfirmedSponsors";
 import { ConfirmedEventSupporters } from "@/components/sections/ConfirmedEventSupporters";
-import { Registration } from "@/components/sections/Registration";
+import {
+  EventsGalleryTeaser,
+  PreviousSponsorsTeaser,
+  RegistrationTeaser,
+} from "@/components/sections/HomeTeasers";
 import { Speakers } from "@/components/sections/Speakers";
-import { Sponsors } from "@/components/sections/Sponsors";
 import { PastEvents } from "@/components/sections/PastEvents";
-import { EventsGallery } from "@/components/sections/EventsGallery";
 
 export default function Home() {
+  useEffect(() => {
+    const scrollTarget = new URLSearchParams(window.location.search).get(
+      "scroll",
+    );
+
+    if (!scrollTarget) {
+      return;
+    }
+
+    window.requestAnimationFrame(() => {
+      document.getElementById(scrollTarget)?.scrollIntoView({
+        behavior: "smooth",
+      });
+      window.history.replaceState(null, "", "/");
+    });
+  }, []);
+
   return (
     <div className="min-h-screen bg-background text-foreground flex flex-col">
       <Navbar />
@@ -27,12 +47,12 @@ export default function Home() {
         <ConfirmedEventSupporters />
 
         <EventHighlights />
-        <Registration />
+        <RegistrationTeaser />
         <MessagePresident />
         <MessageSenator />
         <Speakers />
-        <Sponsors />
-        <EventsGallery />
+        <PreviousSponsorsTeaser />
+        <EventsGalleryTeaser />
         <PastEvents />
       </main>
 

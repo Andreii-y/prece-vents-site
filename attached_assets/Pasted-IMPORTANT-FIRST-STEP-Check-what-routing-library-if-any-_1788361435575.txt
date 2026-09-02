@@ -1,0 +1,230 @@
+IMPORTANT FIRST STEP: Check what routing library (if any) is already a
+dependency in artifacts/prec-landing/package.json before adding one. Many
+Replit React scaffolds ship with "wouter" already installed as a lightweight
+router. If wouter is already present, use it. If nothing is present, add
+react-router-dom. Do not install a second, conflicting routing library if one
+already exists.
+
+═══════════════════════════════════════════════════════════
+PART 1 — ADD ROUTING, SPLIT 4 SECTIONS INTO THEIR OWN PAGES
+═══════════════════════════════════════════════════════════
+
+Currently this is a single-page app: everything lives in one Home page with
+anchor-jump navigation (#speakers, #sponsors, etc.), rendered by
+artifacts/prec-landing/src/pages/Home.tsx. Add routing so these four sections
+become real, separately-loadable pages with their own URLs, while everything
+else stays exactly as it is today:
+
+  1. Previous Sponsors  → route: /previous-sponsors
+  2. Events Gallery      → route: /events-gallery
+  3. 5th Conference (2027) Pre-Registration → route: /pre-register-2027
+     (this page doesn't exist yet — build it per Part 4 below, directly as
+     its own page rather than a homepage section)
+  4. Registration (4th Conference, 2026)    → route: /register
+
+Steps:
+
+1. Set up the router at the top level (App.tsx or wherever the app root
+   currently renders Home.tsx) so it can render either the existing Home
+   page or one of the four new pages depending on the URL, without breaking
+   any existing behavior when visiting "/".
+
+2. Create four new page files under artifacts/prec-landing/src/pages/:
+   - PreviousSponsorsPage.tsx
+   - EventsGalleryPage.tsx
+   - PreRegister2027Page.tsx (new content, see Part 4)
+   - RegisterPage.tsx
+
+3. MOVE (don't duplicate) the actual content into these new pages:
+   - PreviousSponsorsPage.tsx gets the full content currently in
+     Sponsors.tsx's "Previous Sponsors" section (all tiers, all logos).
+   - EventsGalleryPage.tsx gets the full content currently in
+     EventsGallery.tsx.
+   - RegisterPage.tsx gets the full content currently in Registration.tsx
+     (the entire form, unchanged — same fields, same validation, same
+     submit logic, same success screen).
+   Each of these new pages should still include the Navbar and Footer for
+   consistency with the rest of the site, and a page title via document
+   title / meta tag matching the section (e.g. "Previous Sponsors —
+   PhREC 2026").
+
+4. On the homepage (Home.tsx), REPLACE the full Sponsors, EventsGallery,
+   and Registration sections with short teaser blocks instead of deleting
+   them outright:
+   - A condensed "Previous Sponsors" teaser: 1-2 sentences plus maybe 6-8
+     sample logos, ending with a "View All Previous Sponsors →" link/button
+     that navigates to /previous-sponsors.
+   - A condensed "Events Gallery" teaser: a short line plus maybe 3-4
+     sample photos, ending with "View Full Gallery →" linking to
+     /events-gallery.
+   - Registration: replace the full inline form entirely with a prominent
+     "Register Now" button/card that navigates to /register. The Hero
+     section's existing "Register Now" button, and any other "Register
+     Now" buttons/links across the site (Navbar, Footer Quick Links), should
+     now navigate to /register instead of scrolling to a homepage anchor.
+
+5. CRITICAL — do not break existing anchor navigation. Event Details
+   (Introduction), Speakers, Past Events, and Contact sections REMAIN on
+   the homepage as scroll-to anchors, unchanged. Only the four sections
+   listed above move to their own pages. Update the Navbar so:
+   - "Speakers", "Event Details", "Past Events", "Contact Us" still work
+     as scroll-to-anchor links, but only correctly when already on the
+     homepage. If the user is on one of the four new pages and clicks one
+     of these, it should navigate back to "/" AND then scroll to that
+     anchor (this is the trickiest part — test it specifically, since a
+     naive implementation will navigate home but land at the top instead
+     of the intended section).
+   - "Sponsors" nav item now links to /previous-sponsors directly.
+   - "Event Gallery" nav item now links to /events-gallery directly.
+   - "Register Now" button now links to /register directly.
+
+6. CRITICAL — make sure directly visiting a URL works, not just clicking
+   internal links. Test by typing the full URL directly into the browser
+   (e.g. yoursite.com/register) and also by refreshing the page while on
+   one of these routes. If this 404s or shows a blank page, the server
+   needs a proper SPA fallback (serving index.html for any unmatched
+   non-API route) — check both the Vite dev config and whatever serves the
+   production build, and fix whichever is missing it. Do not skip this
+   check; it's the most common way this kind of change breaks silently in
+   production while looking fine in local testing.
+
+7. After this part is done, verify: every existing homepage anchor still
+   scrolls correctly, all four new pages load correctly both via
+   in-app navigation and via direct URL, the registration form on
+   /register still submits successfully end-to-end (test a real
+   submission), and nothing on the homepage that isn't explicitly listed
+   above changed.
+
+═══════════════════════════════════════════════════════════
+PART 2 — SHRINK THE SPONSORS GRID
+═══════════════════════════════════════════════════════════
+File: PreviousSponsorsPage.tsx (after Part 1 moves this content here)
+
+The sponsor logo cards are currently too large, making the page scroll much
+longer than necessary. Reduce the card size so more logos fit per row and
+the section reads as more compact:
+- Reduce the default card size (currently roughly h-16 sm:h-24 md:h-28
+  w-24 sm:w-36 md:w-44) down by about 30-35%, so more cards comfortably
+  fit per row at each breakpoint — aim for something like h-12 sm:h-16
+  md:h-20 w-16 sm:w-24 md:w-32, adjusting so images still render clearly
+  without looking cramped.
+- Reduce the gap between cards proportionally too (if currently gap-3
+  sm:gap-4 md:gap-6, tighten slightly, e.g. gap-2 sm:gap-3 md:gap-4).
+- Keep the "Energy Sponsor" (First Gen) card at its current larger/featured
+  size — only resize the regular tier cards, not that one.
+- Keep all logos, all tier labels, and all existing functionality
+  (hover effects, click-through links) exactly as they are — this is a
+  sizing change only, not a content or structure change.
+
+═══════════════════════════════════════════════════════════
+PART 3 — ADD AN "INVITATION" BLOCK TO THE INTRODUCTION SECTION
+═══════════════════════════════════════════════════════════
+File: Introduction.tsx (on the homepage, unchanged by Part 1)
+
+Directly below the existing "EmPOWERing the Philippines Through Sustainable
+& Reliable Power" heading and its body paragraphs, add a new block that
+sells the actual experience of attending — similar in spirit to how
+industry event sites (e.g. Solar & Storage Live UK) frame "what you'll
+get" rather than just describing the industry context. Use this copy,
+styled consistently with the rest of the Introduction section (same fonts,
+similar spacing, can use a subtly distinct background tint or card style
+to set it apart as a distinct block):
+
+  Heading: "Your Invitation to the Region's Premier Energy Gathering"
+
+  Body: "This isn't just a conference — it's where the industry's most
+  exclusive conversations happen. Over two days, you'll get front-row
+  access to live product demonstrations from leading technology providers,
+  high-level panel discussions with policymakers and industry pioneers,
+  and dedicated networking sessions designed to turn introductions into
+  real partnerships. Whether you're sourcing solutions, shaping policy, or
+  scaling your own renewable energy initiatives — this is where it
+  happens."
+
+Keep this as a homepage addition only — it doesn't need its own page or
+route.
+
+═══════════════════════════════════════════════════════════
+PART 4 — BUILD THE 2027 PRE-REGISTRATION PAGE
+═══════════════════════════════════════════════════════════
+New file: PreRegister2027Page.tsx (route: /pre-register-2027, per Part 1)
+
+This is a lead-capture page for the 5th conference (2027), styled as a
+clean "Coming Soon / Reserve Your Interest" page — NOT an "under
+maintenance" notice. Content:
+
+  Heading: "The 5th Philippine Renewable Energy Conference & Exhibition —
+  Coming 2027"
+
+  Subheading/body: A short paragraph noting that planning for the 2027
+  edition is underway, and that visitors can register their interest now
+  to be notified first when registration officially opens.
+
+  Form: three fields — Full Name, Email Address, and a required "I'm
+  interested as a:" select/dropdown field with exactly four options:
+  Speaker, Sponsor, Exhibitor, Delegate. All three fields required, with
+  simple validation (non-empty name, valid email format, one of the four
+  options selected for the dropdown — no default/blank option allowed to
+  be submitted). A single "Notify Me" or "Reserve My Interest" submit
+  button. Style the select field consistently with the rest of the site's
+  form inputs.
+
+  On successful submission, show a simple confirmation state (similar
+  pattern to the existing Registration page's "Registration Submitted!"
+  success screen) — something like "Thanks! We'll be in touch as soon as
+  registration opens for the 5th conference."
+
+BACKEND — build this as a fully separate, self-contained feature. Do NOT
+add this to the existing openapi.yaml / lib/api-zod / lib/api-client-react
+generated pipeline, and do NOT run the orval codegen tool for this — it is
+currently broken in this environment (Node 24 / js-yaml incompatibility)
+and this feature doesn't need it:
+
+  1. New Drizzle table in lib/db/src/schema/ (e.g. preRegistrations2027.ts):
+     columns: id (serial primary key), full_name (text, not null), email
+     (text, not null, unique), registrant_type (text, not null — stores
+     one of: speaker, sponsor, exhibitor, delegate), created_at (timestamp,
+     not null, default now). Run the normal `pnpm run push` from lib/db to
+     apply this — that part of the toolchain works fine, it's only the
+     zod/client codegen that's broken.
+
+  2. New Express route file in artifacts/api-server/src/routes/ (e.g.
+     preregister2027.ts): a single POST /api/preregister-2027 endpoint.
+     Write its request validation directly with a plain zod schema inline
+     in this file (import zod directly, don't rely on generated types) —
+     validate full_name (min length 2), email (valid email format), and
+     registrant_type (zod enum of exactly "speaker" | "sponsor" |
+     "exhibitor" | "delegate"). Check for duplicate email the same way the
+     main registrations route does (case-insensitive lookup, return 409 if
+     already registered). Insert into the new table, then send a
+     notification email via the existing Resend setup (reuse
+     RESEND_API_KEY and NOTIFY_EMAILS env vars — same recipients as the
+     main registration notifications) with a clear subject line like "New
+     2027 Pre-Registration: {full_name} ({registrant_type})" so the
+     recipient can see at a glance what type of registrant this is. Wrap
+     the email send in the same try/catch pattern already used in
+     registrations.ts, so an email failure never blocks the actual save.
+     Register this new route in the main Express app alongside the
+     existing registrations route.
+
+  3. FRONTEND — on PreRegister2027Page.tsx, do NOT use the generated
+     useCreateRegistration-style hook. Instead use a plain fetch() call
+     directly to POST /api/preregister-2027 with { full_name, email,
+     registrant_type } as the JSON body, handling loading/success/error
+     state manually with local React state (same pattern conceptually as
+     the existing registration form, just without the generated client).
+     Use react-hook-form + a local zod schema (written directly in this
+     file, including a z.enum(["speaker", "sponsor", "exhibitor",
+     "delegate"]) for registrant_type) for the form itself, exactly like
+     every other form on this site already does.
+
+═══════════════════════════════════════════════════════════
+GENERAL
+═══════════════════════════════════════════════════════════
+- Do not modify the registration backend logic, the sponsors data, the
+  message sections, or anything else not explicitly described above.
+- After finishing all four parts, do a full click-through of the entire
+  site: every nav item, every homepage anchor, every new page via direct
+  URL, and a real test submission on both /register and
+  /pre-register-2027 (test the pre-register form with each of the four
+  registrant_type options at least once).

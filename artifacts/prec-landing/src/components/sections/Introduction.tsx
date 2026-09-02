@@ -65,6 +65,27 @@ export function Introduction() {
             </p>
           </div>
         </motion.div>
+
+        <motion.div
+          initial={{ opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-80px" }}
+          className="mt-14 rounded-2xl border border-[#3D7A8C]/20 bg-[#3D7A8C]/5 p-6 md:p-10"
+        >
+          <h3 className="text-2xl md:text-3xl font-display font-bold text-[#3D7A8C]">
+            Your Invitation to the Region&apos;s Premier Energy Gathering
+          </h3>
+          <p className="mt-5 text-base leading-8 text-muted-foreground">
+            This isn&apos;t just a conference — it&apos;s where the
+            industry&apos;s most exclusive conversations happen. Over two days,
+            you&apos;ll get front-row access to live product demonstrations
+            from leading technology providers, high-level panel discussions
+            with policymakers and industry pioneers, and dedicated networking
+            sessions designed to turn introductions into real partnerships.
+            Whether you&apos;re sourcing solutions, shaping policy, or scaling
+            your own renewable energy initiatives — this is where it happens.
+          </p>
+        </motion.div>
       </div>
     </section>
   );

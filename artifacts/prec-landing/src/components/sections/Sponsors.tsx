@@ -1,7 +1,7 @@
 import { motion } from "framer-motion";
 import firstGenLogo from "@assets/generated_images/FGen.png";
 
-interface Sponsor {
+export interface Sponsor {
   name: string;
   logoUrl: string;
 }
@@ -11,7 +11,7 @@ const energySponsor: Sponsor = {
   logoUrl: firstGenLogo,
 };
 
-const allSponsors: Sponsor[] = [
+export const allSponsors: Sponsor[] = [
   {
     name: "San Miguel Global Power",
     logoUrl:
@@ -464,7 +464,7 @@ const allSponsors: Sponsor[] = [
   },
 ];
 
-function LogoCard({
+export function LogoCard({
   name,
   logoUrl,
   size = "default",
@@ -478,7 +478,7 @@ function LogoCard({
       className={
         size === "large"
           ? `${tone === "dark" ? "bg-[#002b49]" : "bg-white"} border border-border/60 shadow-sm rounded-xl flex items-center justify-center p-4 sm:p-6 md:p-8 h-28 sm:h-40 md:h-48 w-40 sm:w-64 md:w-80 transition-all duration-300 hover:shadow-md hover:border-primary/40 hover:-translate-y-1`
-          : "bg-white border border-border/60 shadow-sm rounded-xl flex items-center justify-center p-2 sm:p-3 md:p-4 h-16 sm:h-24 md:h-28 w-24 sm:w-36 md:w-44 transition-all duration-300 hover:shadow-md hover:border-primary/40 hover:-translate-y-1"
+          : "bg-white border border-border/60 shadow-sm rounded-xl flex items-center justify-center p-2 sm:p-2.5 md:p-3 h-12 sm:h-16 md:h-20 w-16 sm:w-24 md:w-32 transition-all duration-300 hover:shadow-md hover:border-primary/40 hover:-translate-y-1"
       }
       title={name}
     >
@@ -539,7 +539,7 @@ export function Sponsors() {
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="flex flex-wrap justify-center gap-3 sm:gap-4 md:gap-6 max-w-5xl mx-auto"
+          className="flex flex-wrap justify-center gap-2 sm:gap-3 md:gap-4 max-w-5xl mx-auto"
         >
           {allSponsors.map((sponsor) => (
             <LogoCard

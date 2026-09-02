@@ -1,16 +1,25 @@
 import { useState } from "react";
 import { motion, useScroll, useMotionValueEvent } from "framer-motion";
+import { Link, useLocation } from "wouter";
 import { Button } from "@/components/ui/button";
 import Logo from "@assets/generated_images/e-vents logo (no bg).png";
 
 export function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);
+  const [location, navigate] = useLocation();
   const { scrollY } = useScroll();
   useMotionValueEvent(scrollY, "change", (latest) => {
     setIsScrolled(latest > 50);
   });
 
   const scrollTo = (id: string) => {
+    const isHome = location.split("?")[0] === "/";
+
+    if (!isHome) {
+      navigate(`/?scroll=${id}`);
+      return;
+    }
+
     const element = document.getElementById(id);
     if (element) {
       element.scrollIntoView({
@@ -19,11 +28,9 @@ export function Navbar() {
     }
   };
 
-  const navItems = [
+  const anchorNavItems = [
     { label: "Event Details", id: "introduction" },
     { label: "Speakers", id: "speakers" },
-    { label: "Sponsors", id: "sponsors" },
-    { label: "Event Gallery", id: "events-gallery" },
     { label: "Past Events", id: "past-events" },
     { label: "Contact Us", id: "contact" },
   ];
@@ -43,7 +50,13 @@ export function Navbar() {
         {/* Logo */}
         <button
           type="button"
-          onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+          onClick={() => {
+            if (location.split("?")[0] === "/") {
+              window.scrollTo({ top: 0, behavior: "smooth" });
+            } else {
+              navigate("/");
+            }
+          }}
           aria-label="Back to top"
           className="flex items-center gap-3 cursor-pointer bg-transparent border-none p-0"
         >
@@ -59,7 +72,7 @@ export function Navbar() {
 
         {/* Desktop Navigation */}
         <nav className="hidden md:flex items-center gap-8">
-          {navItems.map((item) => (
+          {anchorNavItems.map((item) => (
             <button
               key={item.id}
               onClick={() => scrollTo(item.id)}
@@ -68,11 +81,23 @@ export function Navbar() {
               {item.label}
             </button>
           ))}
+          <Link
+            href="/previous-sponsors"
+            className="text-sm font-medium text-white/90 hover:text-white transition-colors tracking-wide"
+          >
+            Sponsors
+          </Link>
+          <Link
+            href="/events-gallery"
+            className="text-sm font-medium text-white/90 hover:text-white transition-colors tracking-wide"
+          >
+            Event Gallery
+          </Link>
         </nav>
 
         {/* Register Button */}
         <Button
-          onClick={() => scrollTo("register")}
+          onClick={() => navigate("/register")}
           className="bg-gold hover:bg-gold/90 hover:text-black text-black font-bold border-none shadow-[0_0_15px_rgba(245,185,66,0.3)] hover:shadow-[0_0_20px_rgba(245,185,66,0.5)]"
         >
           Register Now
