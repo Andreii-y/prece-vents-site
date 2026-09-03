@@ -11,7 +11,6 @@ export function Navbar() {
   useMotionValueEvent(scrollY, "change", (latest) => {
     setIsScrolled(latest > 50);
   });
-
   const isHomePage = location.split("?")[0] === "/";
   const isSolid = isScrolled || !isHomePage;
 
@@ -47,7 +46,7 @@ export function Navbar() {
       animate={{ y: 0 }}
       transition={{ duration: 0.5 }}
     >
-      <div className="container mx-auto px-4 md:px-6 flex items-center justify-between">
+      <div className="container mx-auto px-4 md:px-6 grid grid-cols-3 items-center">
         {/* Logo */}
         <button
           type="button"
@@ -59,7 +58,7 @@ export function Navbar() {
             }
           }}
           aria-label="Back to top"
-          className="flex items-center gap-3 cursor-pointer bg-transparent border-none p-0"
+          className="flex items-center gap-3 cursor-pointer bg-transparent border-none p-0 justify-self-start"
         >
           <img
             src={Logo}
@@ -72,44 +71,46 @@ export function Navbar() {
         </button>
 
         {/* Desktop Navigation */}
-        <nav className="hidden md:flex items-center gap-8">
+        <nav className="hidden md:flex items-center gap-5 justify-self-center whitespace-nowrap">
           {anchorNavItems.map((item) => (
             <button
               key={item.id}
               onClick={() => scrollTo(item.id)}
-              className="text-sm font-medium text-white/90 hover:text-white transition-colors tracking-wide"
+              className="whitespace-nowrap text-sm font-medium text-white/90 hover:text-white transition-colors tracking-wide"
             >
               {item.label}
             </button>
           ))}
           <Link
             href="/previous-sponsors"
-            className="text-sm font-medium text-white/90 hover:text-white transition-colors tracking-wide"
+            className="whitespace-nowrap text-sm font-medium text-white/90 hover:text-white transition-colors tracking-wide"
           >
             Sponsors
           </Link>
           <Link
             href="/events-gallery"
-            className="text-sm font-medium text-white/90 hover:text-white transition-colors tracking-wide"
+            className="whitespace-nowrap text-sm font-medium text-white/90 hover:text-white transition-colors tracking-wide"
           >
             Event Gallery
           </Link>
         </nav>
 
-        <Link
-          href="/pre-register-2027"
-          className="hidden lg:inline-flex items-center rounded-full border border-gold/60 bg-gold/10 px-3 py-1.5 text-xs font-semibold tracking-wide text-gold transition-colors hover:bg-gold hover:text-black"
-        >
-          5th Conf &apos;27 →
-        </Link>
+        <div className="flex items-center gap-4 justify-self-end">
+          {/* Register Button */}
+          <Button
+            onClick={() => navigate("/register")}
+            className="bg-gold hover:bg-gold/90 hover:text-black text-black font-bold border-none shadow-[0_0_15px_rgba(245,185,66,0.3)] hover:shadow-[0_0_20px_rgba(245,185,66,0.5)]"
+          >
+            JOIN NOW!
+          </Button>
 
-        {/* Register Button */}
-        <Button
-          onClick={() => navigate("/register")}
-          className="bg-gold hover:bg-gold/90 hover:text-black text-black font-bold border-none shadow-[0_0_15px_rgba(245,185,66,0.3)] hover:shadow-[0_0_20px_rgba(245,185,66,0.5)]"
-        >
-          JOIN NOW!
-        </Button>
+          <Link
+            href="/pre-register-2027"
+            className="hidden lg:inline-flex items-center rounded-full border-2 border-gold bg-gold px-4 py-2 text-sm font-bold tracking-wide text-black transition-colors hover:bg-gold/90"
+          >
+            5th Conf &apos;27 →
+          </Link>
+        </div>
       </div>
     </motion.header>
   );

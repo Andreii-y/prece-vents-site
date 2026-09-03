@@ -1,0 +1,83 @@
+# PhREC 2026 — Navbar Fixes + Section Reorder
+
+Small, contained changes. Do not touch anything not explicitly described
+below.
+
+```
+═══════════════════════════════════════════════════════════
+1. SWAP THE ORDER OF "5TH CONF '27" AND "JOIN NOW!"
+═══════════════════════════════════════════════════════════
+File: artifacts/prec-landing/src/components/layout/Navbar.tsx
+
+Currently, in the right-hand group of the navbar, the "5th Conf '27 →"
+badge appears BEFORE the "JOIN NOW!" button. Swap their order so
+"JOIN NOW!" appears first (closer to the center nav links) and the
+"5th Conf '27 →" badge appears last (the rightmost element in the
+header). This is purely a visual reordering — do not change either
+element's link destination, label text, styling, or size. JOIN NOW!
+still goes to /register, the badge still goes to /pre-register-2027.
+
+The goal is to make it clearer that "JOIN NOW!" is the primary action for
+the current (4th, 2026) conference, and "5th Conf '27" is clearly a
+separate, secondary link for a different, future event — reducing the
+chance a visitor clicks the wrong one thinking they're the same
+registration.
+
+═══════════════════════════════════════════════════════════
+2. KEEP CENTER NAV LINKS ON ONE LINE, STILL CENTERED
+═══════════════════════════════════════════════════════════
+File: artifacts/prec-landing/src/components/layout/Navbar.tsx
+
+The center nav link group ("Event Details | Speakers | Past Events |
+Contact Us | Sponsors | Event Gallery") is currently wrapping onto more
+than one line at some viewport widths. Fix this so all six items always
+stay on a single line without wrapping, while remaining horizontally
+centered in the navbar (the existing 3-column grid layout with
+justify-self-center on the nav should be preserved — do not revert to a
+simple flex/justify-between layout).
+
+Approaches to try, in order of preference (use whichever actually solves
+it without breaking anything else):
+  - Add whitespace-nowrap to the nav container and/or each nav item.
+  - Reduce the gap between nav items slightly (e.g. from gap-8 down to
+    gap-5 or gap-6) so all six items fit comfortably.
+  - If still tight at smaller desktop widths, reduce the nav items' font
+    size slightly (e.g. from text-sm to a smaller size specifically for
+    this nav group) rather than letting them wrap.
+  - Do NOT hide any of the six nav items to make this fit — all six must
+    remain visible and on one line.
+
+This only needs to work at desktop/tablet widths where the nav is already
+visible (the "hidden md:flex" breakpoint) — the mobile menu behavior (if
+one exists separately) is out of scope for this fix.
+
+═══════════════════════════════════════════════════════════
+3. MOVE REGISTRATION (4TH CONFERENCE) BEFORE "CONFIRMED SPONSORS"
+═══════════════════════════════════════════════════════════
+File: artifacts/prec-landing/src/pages/Home.tsx (or wherever homepage
+section order is composed)
+
+First, check the current homepage section order. If the "Confirmed
+Sponsors" section currently appears BEFORE the Registration teaser
+section (the "Registration for 4th" / "JOIN NOW!" card linking to
+/register), move the Registration teaser section so it appears directly
+BEFORE "Confirmed Sponsors" instead.
+
+This is purely a reordering of these two sections relative to each other.
+Do not move, merge, or modify any other section, and do not change either
+section's own content or styling. If Registration is already positioned
+before Confirmed Sponsors, no change is needed for this item — just
+confirm and leave it as-is.
+
+═══════════════════════════════════════════════════════════
+VERIFICATION
+═══════════════════════════════════════════════════════════
+- Confirm the navbar still renders correctly with the badge/button swap
+  applied, and both links still navigate to the correct destination.
+- Confirm the six center nav links stay on one line at normal desktop
+  width, and are still visually centered in the header.
+- Confirm the homepage section order now has Registration directly
+  before Confirmed Sponsors, with every other section's position
+  unchanged.
+- Do not run the orval codegen tool for any part of this task.
+```

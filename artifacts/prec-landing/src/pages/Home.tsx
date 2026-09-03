@@ -44,10 +44,10 @@ export default function Home() {
         <Hero />
         <Introduction />
 
+        <RegistrationTeaser />
         <ConfirmedSponsors />
         <ConfirmedEventSupporters />
 
-        <RegistrationTeaser />
         <EventHighlights />
         <PreRegistrationTeaser />
         <MessagePresident />
