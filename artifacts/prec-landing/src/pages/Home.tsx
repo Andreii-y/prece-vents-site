@@ -47,8 +47,8 @@ export default function Home() {
         <ConfirmedSponsors />
         <ConfirmedEventSupporters />
 
-        <EventHighlights />
         <RegistrationTeaser />
+        <EventHighlights />
         <PreRegistrationTeaser />
         <MessagePresident />
         <MessageSenator />

@@ -28,7 +28,7 @@ export function RegistrationTeaser() {
             className="mt-8 bg-gold hover:bg-gold/90 hover:text-black text-black font-bold"
           >
             <Link href="/register">
-              Register Now
+              JOIN NOW!
               <ArrowRight className="h-4 w-4" />
             </Link>
           </Button>

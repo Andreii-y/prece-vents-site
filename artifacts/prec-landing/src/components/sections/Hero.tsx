@@ -163,7 +163,7 @@ export function Hero() {
               onClick={() => navigate("/register")}
               className="w-full sm:w-auto bg-gold hover:bg-gold/90 hover:text-black text-black font-bold h-14 px-8 text-lg"
             >
-              Register Now
+              JOIN NOW!
             </Button>
             <Button
               size="lg"

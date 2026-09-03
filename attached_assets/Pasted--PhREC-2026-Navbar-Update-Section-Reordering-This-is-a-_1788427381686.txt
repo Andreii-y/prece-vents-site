@@ -1,0 +1,87 @@
+# PhREC 2026 — Navbar Update + Section Reordering
+
+This is a small, contained change. Do not touch anything not explicitly
+described below — no routing changes, no content changes, no re-merging or
+splitting of sections beyond what's specified here.
+
+```
+═══════════════════════════════════════════════════════════
+1. NAVBAR — ADD "5TH CONF '27" LINK, RENAME REGISTER BUTTON
+═══════════════════════════════════════════════════════════
+File: artifacts/prec-landing/src/components/layout/Navbar.tsx
+
+- Add a new nav item, visually distinct from the regular text nav links —
+  styled as a subtle badge or pill rather than plain text (e.g. a small
+  rounded-full border/background treatment), positioned between the
+  regular nav links and the primary action button. Label: "5th Conf '27 →"
+  (include the arrow character). It should link to /pre-register-2027
+  (the page already built earlier tonight).
+- Rename the primary action button's label from "Register Now" to
+  "JOIN NOW!" — keep its existing styling (gold/yellow background) and its
+  existing behavior (navigates to /register). This is a text-only change,
+  do not alter the button's function.
+- Also update any OTHER places on the site that currently say "Register
+  Now" as a button label to say "JOIN NOW!" instead, for consistency —
+  check the Hero section's CTA button and the Footer's Quick Links list at
+  minimum. Do NOT rename anything that isn't actually a button/link label
+  (e.g. don't touch internal variable names, route paths, or comments).
+- The existing nav link order (Event Details, Speakers, Past Events,
+  Contact Us, Sponsors, Event Gallery) is already correct — do not reorder
+  these.
+
+═══════════════════════════════════════════════════════════
+2. INTRODUCTION SECTION — SWAP INTERNAL ORDER
+═══════════════════════════════════════════════════════════
+File: artifacts/prec-landing/src/components/sections/Introduction.tsx
+
+This section currently contains two pieces of content merged together:
+first the "EmPOWERing the Philippines Through Sustainable & Reliable
+Power" heading + its body paragraphs, THEN the "Your Invitation to the
+Region's Premier Energy Gathering" invitation block below it.
+
+Swap the order so the Invitation block ("Your Invitation to the Region's
+Premier Energy Gathering" heading + its body copy about exclusive access,
+product demos, panel discussions, and networking) appears FIRST, and the
+"EmPOWERing..." heading + its body paragraphs appear SECOND, below it.
+
+This is a reorder only — do not change any of the actual copy in either
+block, do not change styling, do not split them into two separate
+<section> elements (they stay as one merged section, just internally
+reordered), and do not touch the sponsor-green "POWER" text-color styling
+or the vertical divider between columns if one exists — carry those over
+exactly as they currently are, just with the content blocks swapped.
+
+═══════════════════════════════════════════════════════════
+3. MOVE EVENT HIGHLIGHTS — REPOSITION ONLY
+═══════════════════════════════════════════════════════════
+File: artifacts/prec-landing/src/pages/Home.tsx (or wherever the homepage
+section order is composed)
+
+The Event Highlights section (EventHighlights.tsx — the video + "The
+Philippine Renewable Energy Conference..." body copy) currently sits
+somewhere earlier in the homepage's section order. Move it so it renders
+directly after the Registration teaser section (the short "Register Now"
+/ "JOIN NOW!" card that links to /register) and before whatever section
+currently follows Registration.
+
+This is purely a reordering of where <EventHighlights /> is rendered in
+the page's JSX — do not modify EventHighlights.tsx's own content or
+styling, do not move or merge any other sections (Speakers, Past Events,
+Sponsors teaser, Gallery teaser, Messages, Contact/Footer all stay exactly
+where they currently are, in their current order, untouched).
+
+═══════════════════════════════════════════════════════════
+VERIFICATION
+═══════════════════════════════════════════════════════════
+After making these three changes:
+- Confirm the homepage still loads without errors and every existing
+  anchor-scroll nav link still works correctly.
+- Confirm /pre-register-2027 still loads correctly when reached via the
+  new navbar badge.
+- Confirm /register still loads correctly when reached via the renamed
+  "JOIN NOW!" button, from both the Navbar and the Hero.
+- Confirm no other homepage section changed position other than Event
+  Highlights moving to directly after the Registration teaser.
+- Do not run the orval codegen tool for any part of this task — it isn't
+  needed for this change and is known to be broken in this environment.
+```

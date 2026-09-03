@@ -126,7 +126,7 @@ export function Footer() {
                   href="/register"
                   className="hover:text-gold transition-colors text-gold"
                 >
-                  Register Now
+                  JOIN NOW!
                 </Link>
               </li>
             </ul>

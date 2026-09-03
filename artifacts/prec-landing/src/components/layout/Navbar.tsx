@@ -12,14 +12,15 @@ export function Navbar() {
     setIsScrolled(latest > 50);
   });
 
+  const isHomePage = location.split("?")[0] === "/";
+  const isSolid = isScrolled || !isHomePage;
+
   const scrollTo = (id: string) => {
     const isHome = location.split("?")[0] === "/";
-
     if (!isHome) {
       navigate(`/?scroll=${id}`);
       return;
     }
-
     const element = document.getElementById(id);
     if (element) {
       element.scrollIntoView({
@@ -38,7 +39,7 @@ export function Navbar() {
   return (
     <motion.header
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        isScrolled
+        isSolid
           ? "bg-dark-teal/90 backdrop-blur-md border-b border-white/10 py-3 shadow-lg"
           : "bg-transparent py-5"
       }`}
@@ -95,12 +96,19 @@ export function Navbar() {
           </Link>
         </nav>
 
+        <Link
+          href="/pre-register-2027"
+          className="hidden lg:inline-flex items-center rounded-full border border-gold/60 bg-gold/10 px-3 py-1.5 text-xs font-semibold tracking-wide text-gold transition-colors hover:bg-gold hover:text-black"
+        >
+          5th Conf &apos;27 →
+        </Link>
+
         {/* Register Button */}
         <Button
           onClick={() => navigate("/register")}
           className="bg-gold hover:bg-gold/90 hover:text-black text-black font-bold border-none shadow-[0_0_15px_rgba(245,185,66,0.3)] hover:shadow-[0_0_20px_rgba(245,185,66,0.5)]"
         >
-          Register Now
+          JOIN NOW!
         </Button>
       </div>
     </motion.header>
