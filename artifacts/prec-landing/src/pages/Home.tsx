@@ -13,7 +13,6 @@ import {
   EventsGalleryTeaser,
   PreRegistrationTeaser,
   PreviousSponsorsTeaser,
-  RegistrationTeaser,
 } from "@/components/sections/HomeTeasers";
 import { Speakers } from "@/components/sections/Speakers";
 import { PastEvents } from "@/components/sections/PastEvents";
@@ -52,7 +51,6 @@ export default function Home() {
         <ExhibitionShowcase />
         <StrongCta />
 
-        <RegistrationTeaser />
         <ConfirmedSponsors />
         <ConfirmedEventSupporters />
 

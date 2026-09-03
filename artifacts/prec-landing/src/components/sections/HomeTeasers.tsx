@@ -5,39 +5,6 @@ import { Button } from "@/components/ui/button";
 import { allSponsors } from "@/components/sections/Sponsors";
 import { galleryImages } from "@/components/sections/EventsGallery";
 
-export function RegistrationTeaser() {
-  return (
-    <section id="register" className="py-20 bg-[#002b49] text-white">
-      <div className="container mx-auto px-4 md:px-6">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          className="max-w-3xl mx-auto rounded-2xl border border-white/15 bg-white/5 px-6 py-10 text-center shadow-xl md:px-12"
-        >
-          <h2 className="text-3xl md:text-4xl font-display font-bold">
-            Join the 4th Philippine Renewable Energy Conference
-          </h2>
-          <p className="mt-4 text-white/75 leading-7">
-            Reserve your place for two days of high-level discussions,
-            technology showcases, and conversations that move the energy
-            transition forward.
-          </p>
-          <Button
-            asChild
-            className="mt-8 bg-gold hover:bg-gold/90 hover:text-black text-black font-bold"
-          >
-            <Link href="/register">
-              JOIN NOW!
-              <ArrowRight className="h-4 w-4" />
-            </Link>
-          </Button>
-        </motion.div>
-      </div>
-    </section>
-  );
-}
-
 export function PreRegistrationTeaser() {
   return (
     <section className="py-20 bg-[#3D7A8C] text-white">
