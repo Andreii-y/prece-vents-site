@@ -57,6 +57,18 @@ export function Hero() {
 
   return (
     <section className="relative min-h-[100dvh] flex items-center justify-center pt-5 overflow-hidden bg-dark-teal/05">
+      {/* 5th Edition 2027 corner badge */}
+      <motion.button
+        type="button"
+        onClick={() => navigate("/pre-register-2027")}
+        initial={{ opacity: 0, y: -10 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.6, delay: 0.6 }}
+        className="absolute top-24 right-4 md:top-28 md:right-8 z-20 inline-flex items-center gap-2 rounded-full border-2 border-gold bg-gold px-4 py-2.5 text-sm sm:text-base font-bold text-black shadow-lg transition-colors hover:bg-gold/90"
+      >
+        📅 5th Edition coming 2027 →
+      </motion.button>
+
       {/* Background Image with Overlay */}
       <div className="absolute inset-0 z-0">
         <img
@@ -91,7 +103,9 @@ export function Hero() {
             transition={{ duration: 0.6, delay: 0.2 }}
             className="flex flex-col items-center justify-center gap-2 mb-8"
           >
-            <span className="text-xl font-medium text-gold font-bold">Powered by:</span>
+            <span className="text-xl font-medium text-gold font-bold">
+              Powered by:
+            </span>
             <img
               src={firstGenLogo}
               alt="First Gen"
@@ -142,9 +156,7 @@ export function Hero() {
             <div className="flex items-center gap-2">
               <MapPin className="w-5 h-5 text-gold" />
               <div className="flex flex-col">
-                <span className="font-medium text-white">
-                  City of Dreams
-                </span>
+                <span className="font-medium text-white">City of Dreams</span>
                 <span className="text-sm text-white/70">
                   Manila, Philippines
                 </span>

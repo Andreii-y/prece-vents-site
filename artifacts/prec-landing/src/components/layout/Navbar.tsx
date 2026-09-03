@@ -8,9 +8,11 @@ export function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [location, navigate] = useLocation();
   const { scrollY } = useScroll();
+
   useMotionValueEvent(scrollY, "change", (latest) => {
     setIsScrolled(latest > 50);
   });
+
   const isHomePage = location.split("?")[0] === "/";
   const isSolid = isScrolled || !isHomePage;
 
@@ -103,13 +105,6 @@ export function Navbar() {
           >
             JOIN NOW!
           </Button>
-
-          <Link
-            href="/pre-register-2027"
-            className="hidden lg:inline-flex items-center rounded-full border-2 border-gold bg-gold px-4 py-2 text-sm font-bold tracking-wide text-black transition-colors hover:bg-gold/90"
-          >
-            The 5th Edition 2027
-          </Link>
         </div>
       </div>
     </motion.header>
