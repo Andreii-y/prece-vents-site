@@ -108,7 +108,7 @@ export function Navbar() {
             href="/pre-register-2027"
             className="hidden lg:inline-flex items-center rounded-full border-2 border-gold bg-gold px-4 py-2 text-sm font-bold tracking-wide text-black transition-colors hover:bg-gold/90"
           >
-            5th Conf &apos;27 →
+            The 5th Edition 2027
           </Link>
         </div>
       </div>

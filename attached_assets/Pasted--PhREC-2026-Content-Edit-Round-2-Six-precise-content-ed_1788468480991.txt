@@ -1,0 +1,105 @@
+# PhREC 2026 — Content Edit Round 2
+
+Six precise content edits, based on client-annotated screenshots of the
+live site. Do not touch anything not explicitly described below — this is
+copy/removal only, no layout or structural changes beyond the two
+removals specified.
+
+```
+═══════════════════════════════════════════════════════════
+1. NAVBAR BADGE TEXT
+═══════════════════════════════════════════════════════════
+File: artifacts/prec-landing/src/components/layout/Navbar.tsx
+
+Change the badge label from "5th Conf '27 →" to "The 5th Edition 2027".
+Do not change its link destination (still /pre-register-2027), styling,
+size, or position — text only.
+
+═══════════════════════════════════════════════════════════
+2. INVITATION SECTION HEADING
+═══════════════════════════════════════════════════════════
+File: artifacts/prec-landing/src/components/sections/Introduction.tsx
+(or wherever the Invitation block currently lives)
+
+Change the Invitation section's heading from:
+  "Your Invitation to the Region's Premier Energy Gathering"
+to:
+  "Be Part of the Region's Leading Energy Event"
+
+Heading only — do not change the body paragraph below it in this step
+(that's handled separately in item 3).
+
+═══════════════════════════════════════════════════════════
+3. BOLD SPECIFIC PHRASES IN THE "WHY ATTEND?" PARAGRAPH
+═══════════════════════════════════════════════════════════
+Same file as item 2.
+
+Within the existing "Why attend?" paragraph, add bold (<strong> or
+font-semibold/font-bold styling, matching however bold is already applied
+elsewhere in this file) to these two specific phrases, leaving the rest of
+the paragraph's existing text and the "Why attend?" lead-in exactly as-is:
+
+  Bold phrase 1: "solar, wind, battery storage, energy efficiency,
+  financing and investment opportunities, government policies, and PPAs"
+
+  Bold phrase 2: "discover the latest energy solutions from leading
+  companies"
+
+Do not reword, reorder, or otherwise change any of the surrounding text —
+this is a formatting-only change to two specific phrases within the
+existing sentence(s).
+
+═══════════════════════════════════════════════════════════
+4. REMOVE "DIRECT INSIGHTS INTO KEY ENERGY TOPICS" SECTION
+═══════════════════════════════════════════════════════════
+Find the section with the heading "Direct Insights into Key Energy
+Topics" (body text starts with "Get straight to what matters..."). Remove
+this section entirely, including its component if it's a dedicated
+standalone component file used nowhere else. Remove its import and usage
+from wherever it's rendered (likely Home.tsx). Do not alter the spacing/
+layout of the sections immediately before and after it beyond what's
+needed to close the gap naturally.
+
+═══════════════════════════════════════════════════════════
+5. REMOVE "EXHIBITION & TECHNOLOGY SHOWCASE" SECTION
+═══════════════════════════════════════════════════════════
+Find the section with the heading "Exhibition & Technology Showcase"
+(body text starts with "Walk the floor and see the technology
+firsthand..."). Remove this section entirely, same approach as item 4 —
+remove the component/usage cleanly, don't leave dead imports, don't
+disrupt surrounding section spacing beyond closing the gap naturally.
+
+═══════════════════════════════════════════════════════════
+6. UPDATE "THE 5TH EDITION" PREREGISTRATION SECTION
+═══════════════════════════════════════════════════════════
+Find the dark teal section currently reading "LOOKING AHEAD" (small
+eyebrow label) / "THE 5TH EDITION — PREREGISTRATION" (main heading) /
+"Planning is underway..." (body) / "Pre-Register for 2027 →" (button).
+
+Make these three changes:
+  a. Main heading: change from "THE 5TH EDITION — PREREGISTRATION" to
+     "The 5th Edition 2027". Leave the small "LOOKING AHEAD" eyebrow
+     label above it unchanged.
+  b. Button label: change from "Pre-Register for 2027 →" to
+     "Pre-Registration for the 5th Edition 2027". Keep the arrow icon if
+     one currently renders separately from the text; keep the button's
+     existing link destination and styling unchanged.
+  c. Body paragraph: replace the current text with:
+     "Planning is underway. Register your interest now to be among the
+     first to hear when 2027 registration officially opens. **Stay tuned
+     for Early Bird updates as we gear up for the 5th Edition 2027!**"
+     — where the bolded sentence at the end ("Stay tuned for Early Bird
+     updates as we gear up for the 5th Edition 2027!") should render in
+     bold, the preceding sentence stays regular weight, matching whatever
+     bold styling convention is already used elsewhere on this page.
+
+═══════════════════════════════════════════════════════════
+VERIFICATION
+═══════════════════════════════════════════════════════════
+- Confirm both removed sections (items 4 and 5) are fully gone from the
+  page with no leftover empty gaps, broken imports, or console errors.
+- Confirm every other section's position, content, and styling is
+  completely unchanged.
+- Confirm the /pre-register-2027 page itself (the actual form page, not
+  just this homepage teaser section) is unaffected by any of these edits.
+```

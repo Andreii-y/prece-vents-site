@@ -13,7 +13,7 @@ export function Introduction() {
           className="mb-14 rounded-2xl border border-[#3D7A8C]/20 bg-[#3D7A8C]/5 p-6 md:p-10"
         >
           <h3 className="text-2xl md:text-3xl font-display font-bold text-[#3D7A8C]">
-            Your Invitation to the Region&apos;s Premier Energy Gathering
+            Be Part of the Region’s Leading Energy Event
           </h3>
           <p className="mt-5 text-base leading-8 text-muted-foreground">
             Be part of the 4th Philippine Renewable Energy Conference &amp;
@@ -23,10 +23,16 @@ export function Introduction() {
           </p>
           <p className="mt-5 text-base leading-8 text-muted-foreground">
             <span className="font-semibold text-foreground">Why attend?</span>{" "}
-            Gain practical insights on solar, wind, battery storage, energy
-            efficiency, financing and investment opportunities, government
-            policies, and PPAs. Learn from real-world success stories and
-            discover the latest energy solutions from leading companies.
+            Gain practical insights on{" "}
+            <strong className="font-semibold text-foreground">
+              solar, wind, battery storage, energy efficiency, financing and
+              investment opportunities, government policies, and PPAs
+            </strong>
+            . Learn from real-world success stories and{" "}
+            <strong className="font-semibold text-foreground">
+              discover the latest energy solutions from leading companies
+            </strong>
+            .
           </p>
           <p className="mt-5 text-base font-semibold leading-8 text-[#3D7A8C]">
             Connect. Learn. Discover. Lead the energy transition.

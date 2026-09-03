@@ -16,9 +16,7 @@ import {
 } from "@/components/sections/HomeTeasers";
 import { Speakers } from "@/components/sections/Speakers";
 import { PastEvents } from "@/components/sections/PastEvents";
-import { DirectInsights } from "@/components/sections/DirectInsights";
 import { ExperienceMore } from "@/components/sections/ExperienceMore";
-import { ExhibitionShowcase } from "@/components/sections/ExhibitionShowcase";
 import { StrongCta } from "@/components/sections/StrongCta";
 
 export default function Home() {
@@ -46,9 +44,7 @@ export default function Home() {
       <main className="flex-1">
         <Hero />
         <Introduction />
-        <DirectInsights />
         <ExperienceMore />
-        <ExhibitionShowcase />
         <StrongCta />
 
         <ConfirmedSponsors />
