@@ -1,0 +1,217 @@
+# PhREC 2026 — Content Revision Round 2 (per client PDF)
+
+Context: a previous prompt already handled items 1, 3, and partially 6 from the
+client's revision PDF. This prompt finishes the remaining work: one content
+swap, two brand-new sections with real client-provided copy, two brand-new
+placeholder sections (draft copy, pending client approval — mark clearly),
+one heading fix, and a homepage section reorder to match the client's
+requested flow. Work in order; verify each part before moving to the next.
+
+```
+═══════════════════════════════════════════════════════════
+PART 1 — FIX THE INVITATION SECTION COPY (content swap only)
+═══════════════════════════════════════════════════════════
+File: wherever the Invitation section currently lives on the homepage
+(built in the previous round, positioned before Introduction).
+
+This section already exists in the right position — this is a copy
+replacement only, no structural change. Replace all current copy in this
+section with the following, exactly as written:
+
+  Heading: "Join the Conversation. Shape the Future of Energy."
+
+  Body paragraph 1: "Be part of the 4th Philippine Renewable Energy
+  Conference & Exhibition 2026—the country's leading renewable energy
+  event, bringing together industry leaders, businesses, policymakers,
+  investors, and technology providers."
+
+  Body paragraph 2 (bold "Why attend?" lead-in): "Why attend? Gain
+  practical insights on solar, wind, battery storage, energy efficiency,
+  financing and investment opportunities, government policies, and PPAs.
+  Learn from real-world success stories and discover the latest energy
+  solutions from leading companies."
+
+  Closing line (can be styled as a short tagline, slightly distinct from
+  body text): "Connect. Learn. Discover. Lead the energy transition."
+
+Keep the existing section's styling, background, and position — only the
+text content changes.
+
+═══════════════════════════════════════════════════════════
+PART 2 — BUILD "EXPERIENCE MORE THAN A CONFERENCE" (new section, real copy)
+═══════════════════════════════════════════════════════════
+New homepage section, positioned directly after the Introduction/About
+section (per Part 3 below for exact placement in the full flow).
+
+  Section heading: "Experience More Than a Conference"
+
+  Section intro line: "The conference offers opportunities to learn,
+  connect, discover new technologies, and build valuable business
+  relationships."
+
+  Below that, a row of 5 icon cards (responsive grid — 5 across on
+  desktop, wrapping sensibly on tablet/mobile), each with a circular dark
+  teal icon background, a short bold label, and a one-sentence description.
+  Use simple, relevant line icons (e.g. from the icon library already used
+  elsewhere in the project) for each:
+
+  1. Exclusivity
+     "Be one of the chosen few to filter quality information from
+     like-minded people."
+
+  2. Presentation and Product Demonstration
+     "Introduce and demonstrate your products and services to high level
+     industry leaders and decision-makers."
+
+  3. Panel Discussions
+     "Be informed and inspired as you listen to industry experts, leaders,
+     and company decision-makers talk about relevant material."
+
+  4. Booths
+     "Showcase your products, solutions, and services to high-level
+     industry leaders and decision-makers."
+
+  5. Networking and Business Meetings
+     "Form business relationships; recognize, create, or act upon business
+     opportunities, share information and seek potential partners for
+     ventures."
+
+Style reference: dark teal filled circles with white icon glyphs, label
+directly below each circle, description text below the label — matching
+the example layout in the client's PDF (5 cards in a row, consistent
+sizing, subtle diagonal accent shape in the corner is optional/nice-to-have
+if it fits the existing design language, not required).
+
+═══════════════════════════════════════════════════════════
+PART 3 — BUILD TWO NEW SECTIONS WITH DRAFT/PLACEHOLDER COPY
+═══════════════════════════════════════════════════════════
+The client's PDF lists "Direct Insights into Key Energy Topics" and
+"Exhibition & Technology Showcase" as their own distinct steps in the
+"Recommended Website Flow," separate from the existing Introduction and
+Event Highlights sections — but the PDF does not provide final copy for
+either. Build both as real, new homepage sections using the draft copy
+below, and visually mark both sections as pending approval so nobody
+mistakes this for final content:
+
+  - Add a small, clearly visible badge/tag on each section, e.g. a pill
+    label reading "DRAFT COPY — PENDING CLIENT APPROVAL" (subtle styling,
+    doesn't need to be ugly, just clearly present — e.g. top-right corner
+    of the section, small uppercase text, muted background).
+
+Section A — "Direct Insights into Key Energy Topics"
+  Heading: "Direct Insights into Key Energy Topics"
+  Body (draft): "Get straight to what matters. Hear focused updates on the
+  renewable energy topics shaping the Philippines today — from solar,
+  wind, and battery storage adoption, to financing structures, government
+  policy shifts, and power purchase agreements. No filler, just the
+  insights decision-makers actually need."
+
+Section B — "Exhibition & Technology Showcase"
+  Heading: "Exhibition & Technology Showcase"
+  Body (draft): "Walk the floor and see the technology firsthand. Leading
+  companies will showcase live product demonstrations, emerging renewable
+  energy solutions, and the tools driving the Philippines' clean energy
+  transition — all in one exhibition space."
+
+Keep both sections visually consistent with the rest of the site (same
+fonts, spacing conventions, similar card/background treatment to
+neighboring sections) so they don't look out of place structurally, even
+though the copy itself is draft.
+
+═══════════════════════════════════════════════════════════
+PART 4 — BUILD THE STRONG CTA BEFORE REGISTRATION (new section, real copy)
+═══════════════════════════════════════════════════════════
+New section, positioned directly above the homepage's Registration teaser
+block (the "Register Now"/"Join Now" card that links to /register).
+
+  Heading: "BE PART OF THE ENERGY TRANSITION"
+
+  Body: "Connect with industry leaders. Discover new technologies. Explore
+  business opportunities. Gain valuable insights for your organization's
+  energy strategy."
+
+  Bold emphasis line: "Join us at the 4th Philippine Renewable Energy
+  Conference & Exhibition 2026 and be part of the future of sustainable
+  energy."
+
+  CTA button: "JOIN NOW" — should scroll/link to the Registration teaser
+  or navigate directly to /register (match whatever the existing "Join
+  Now" buttons elsewhere on the site already do for consistency).
+
+Style this as a high-contrast, attention-grabbing band (e.g. solid or
+gradient background distinct from the sections above/below it) since it's
+meant to be the final push before registration.
+
+═══════════════════════════════════════════════════════════
+PART 5 — FIX THE 5TH EDITION HEADING
+═══════════════════════════════════════════════════════════
+File: PreRegister2027Page.tsx and its homepage teaser block.
+
+The page and teaser currently use the heading "Be Part of the 5th
+Conference in 2027." Replace with the client's exact requested heading:
+
+  "THE 5TH EDITION — PREREGISTRATION"
+
+Apply this both on the standalone /pre-register-2027 page's main heading
+AND on the homepage teaser block that links to it, so the wording is
+consistent everywhere this section is referenced. Do not change anything
+else about this page/section — form fields, backend, routing all stay as
+already built.
+
+═══════════════════════════════════════════════════════════
+PART 6 — REORDER THE HOMEPAGE TO MATCH THE REQUESTED FLOW
+═══════════════════════════════════════════════════════════
+The client's PDF specifies this recommended flow:
+
+  Event Hero / Banner
+  → JOIN NOW
+  → Event Invitation / What to Expect
+  → Direct Insights into Key Energy Topics
+  → Experience More Than a Conference
+  → Exhibition & Technology Showcase
+  → Strong CTA
+  → JOIN NOW / Registration
+  → THE 5TH EDITION – PREREGISTRATION
+
+Reorder the homepage sections built/updated in Parts 1-5 above to follow
+this exact sequence:
+
+  1. Hero (existing, unchanged)
+  2. Invitation section (Part 1 — new copy)
+  3. Introduction/About the Event (existing, unchanged — keep positioned
+     here, immediately after Invitation, since it's the site's existing
+     "what to expect" content and the client did not ask to move or
+     remove it)
+  4. Direct Insights into Key Energy Topics (Part 3, Section A — new,
+     draft copy)
+  5. Experience More Than a Conference (Part 2 — new, real copy)
+  6. Exhibition & Technology Showcase (Part 3, Section B — new, draft
+     copy)
+  7. Strong CTA (Part 4 — new, real copy)
+  8. Registration teaser ("Join Now" card linking to /register — existing,
+     unchanged)
+  9. 5th Edition Pre-Registration teaser (existing, heading fixed per
+     Part 5)
+
+Everything else currently on the homepage that isn't named above (Message
+from the President, Message from the Senator, Speakers, Sponsors teaser,
+Events Gallery teaser, Past Events, Contact) is NOT part of this requested
+flow and should stay exactly where it currently is — do not reposition,
+remove, or duplicate any of those sections. Only reorder/insert the items
+explicitly listed in the 9-step sequence above.
+
+═══════════════════════════════════════════════════════════
+GENERAL
+═══════════════════════════════════════════════════════════
+- Do not modify registration backend logic, sponsors data, speaker data,
+  or any section not explicitly named above.
+- Do not touch the routing/pages work from the previous round
+  (/previous-sponsors, /events-gallery, /register, /pre-register-2027) —
+  Part 5 above is the only change to any of those pages, and it's a
+  heading-text-only change.
+- After finishing, do a full scroll-through of the homepage top to bottom
+  and confirm the 9-step order above is correct, both new placeholder
+  sections clearly show their "pending approval" badge, and every "JOIN
+  NOW" button/link across the whole site (not just ones touched tonight)
+  still points where it should.
+```

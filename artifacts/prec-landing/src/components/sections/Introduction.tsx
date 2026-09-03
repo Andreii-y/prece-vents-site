@@ -16,14 +16,20 @@ export function Introduction() {
             Your Invitation to the Region&apos;s Premier Energy Gathering
           </h3>
           <p className="mt-5 text-base leading-8 text-muted-foreground">
-            This isn&apos;t just a conference — it&apos;s where the
-            industry&apos;s most exclusive conversations happen. Over two days,
-            you&apos;ll get front-row access to live product demonstrations
-            from leading technology providers, high-level panel discussions
-            with policymakers and industry pioneers, and dedicated networking
-            sessions designed to turn introductions into real partnerships.
-            Whether you&apos;re sourcing solutions, shaping policy, or scaling
-            your own renewable energy initiatives — this is where it happens.
+            Be part of the 4th Philippine Renewable Energy Conference &amp;
+            Exhibition 2026—the country&apos;s leading renewable energy event,
+            bringing together industry leaders, businesses, policymakers,
+            investors, and technology providers.
+          </p>
+          <p className="mt-5 text-base leading-8 text-muted-foreground">
+            <span className="font-semibold text-foreground">Why attend?</span>{" "}
+            Gain practical insights on solar, wind, battery storage, energy
+            efficiency, financing and investment opportunities, government
+            policies, and PPAs. Learn from real-world success stories and
+            discover the latest energy solutions from leading companies.
+          </p>
+          <p className="mt-5 text-base font-semibold leading-8 text-[#3D7A8C]">
+            Connect. Learn. Discover. Lead the energy transition.
           </p>
         </motion.div>
 

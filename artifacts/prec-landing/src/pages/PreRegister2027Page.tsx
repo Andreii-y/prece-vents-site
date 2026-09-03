@@ -93,8 +93,7 @@ export default function PreRegister2027Page() {
             <div className="text-center mb-10">
               <div className="h-1 w-[120px] bg-[#002b49] mx-auto mb-6" />
               <h1 className="text-3xl md:text-5xl font-display font-bold text-foreground">
-                The 5th Philippine Renewable Energy Conference &amp; Exhibition
-                — Coming 2027
+                THE 5TH EDITION — PREREGISTRATION
               </h1>
               <p className="mt-5 text-lg text-muted-foreground leading-8">
                 Planning for the 2027 edition is underway. Register your

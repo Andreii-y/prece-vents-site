@@ -18,6 +18,8 @@ import marcopolo from "@assets/generated_images/supporters/MarcoPolo.png";
 import nikkoshi from "@assets/generated_images/supporters/Nikkoshi .png";
 import packageworld from "@assets/generated_images/supporters/PackageWorld.png";
 import smypc from "@assets/generated_images/supporters/SMYPC.jpg";
+import keepital from "@assets/generated_images/supporters/keepital.jpg";
+import power from "@assets/generated_images/supporters/powerPh.png";
 
 interface Supporter {
   name: string;
@@ -26,26 +28,41 @@ interface Supporter {
   url?: string;
 }
 
+interface SupporterCategory {
+  title: string;
+  supporters: Supporter[];
+}
+
 const supporters: Supporter[] = [
   { name: "Aflow", logoUrl: aflow, url: "https://www.flowdigital.com/en/locations/philippines/ml1" },
-  { name: "Asia Brewery", logoUrl: asiab, url: "https://asiabrewery.com" },
-  { name: "Beeinfotech", logoUrl: beeif, scale: 1.6, url: "https://www.beeinfotech.ph" },
+  { name: "Asia Brewery", logoUrl: asiab, url: "https://asiabrewery.com", scale: 1.4 },
+  { name: "Beeinfotech", logoUrl: beeif, url: "https://www.beeinfotech.ph", scale: 1.9 },
   { name: "DataOne", logoUrl: dataone, url:"https://www.data1asia.com" },
   { name: "Fluence", logoUrl: fluence, url:"https://fluenceenergy.com" },
   { name: "GAC", logoUrl: gac, url: "https://www.gac.com/philippines" },
   { name: "JM ProFreeze", logoUrl: jmprof, url: "https://www.jmprofreeze.com.ph" },
-  { name: "LAC", logoUrl: lac, url: "https://www.leonieagricorp.com" },
+  { name: "LAC", logoUrl: lac, url: "https://www.leonieagricorp.com", scale: 1.4 },
   { name: "Megaworld", logoUrl: megaworld, url: "https://www.megaworldcorp.com" },
   { name: "Pacific", logoUrl: pacific, url: "https://pacificsynergyfb.com" },
   { name: "RFM", logoUrl: rfm, url: "https://www.rfmfoods.com/Home.aspx" },
-  { name: "Rockwell", logoUrl: rockwell, url: "https://e-rockwell.com" },
+  { name: "Rockwell", logoUrl: rockwell, url: "https://e-rockwell.com", scale: 1.5 },
   { name: "Trees", logoUrl: trees, url: "https://trees-kaltimex.com.ph" },
-  { name: "URC", logoUrl: urc, url: "https://www.urc.com.ph" },
+  { name: "URC", logoUrl: urc, url: "https://www.urc.com.ph", scale: 1.4 },
   { name: "WalterMart", logoUrl: waltermart, url: "https://www.waltermartdelivery.com.ph" },
   { name: "Marco Polo", logoUrl: marcopolo, url: "https://www.marcopolohotels.com/en/marco-polo-ortigas-manila" },
   { name: "Nikkoshi", logoUrl: nikkoshi, url: "https://nikkoshi.com.ph" },
   { name: "Package World", logoUrl: packageworld, url: "https://www.packageworldinc.com" },
   { name: "SMYPC", logoUrl: smypc, url: "https://smypc.com" }
+];
+
+const mediaPartners: Supporter[] = [
+  { name: "Keepital", logoUrl: keepital, url: "https://keepital.com", scale: 1.2 },
+  { name: "Power Philippines", logoUrl: power, url: "https://www.powerphilippines.com" }
+];
+
+const supporterCategories: SupporterCategory[] = [
+  { title: "Official Event Partners & Supporters", supporters },
+  { title: "Media Partner", supporters: mediaPartners }
 ];
 
 function LogoCard({ name, logoUrl, scale, url }: Supporter) {
@@ -75,8 +92,6 @@ function LogoCard({ name, logoUrl, scale, url }: Supporter) {
   );
 }
 
-
-
 export function ConfirmedEventSupporters() {
   return (
     <section id="supporters" className="py-24 bg-background">
@@ -101,22 +116,36 @@ export function ConfirmedEventSupporters() {
           </motion.h2>
         </div>
 
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          className="flex flex-wrap justify-center gap-3 sm:gap-4 md:gap-6 max-w-5xl mx-auto"
-        >
-          {supporters.map((supporter) => (
-            <LogoCard
-              key={supporter.logoUrl}
-              name={supporter.name}
-              logoUrl={supporter.logoUrl}
-              scale={supporter.scale}
-              url={supporter.url}
-            />
-          ))}
-        </motion.div>
+        {supporterCategories.map((category, index) => (
+          <div key={category.title} className={index > 0 ? "mt-16" : undefined}>
+            {index > 0 && (
+              <motion.h3
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                className="text-xl md:text-2xl font-display font-semibold text-foreground text-center mb-8"
+              >
+                {category.title}
+              </motion.h3>
+            )}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              className="flex flex-wrap justify-center gap-3 sm:gap-4 md:gap-6 max-w-5xl mx-auto"
+            >
+              {category.supporters.map((supporter) => (
+                <LogoCard
+                  key={supporter.logoUrl}
+                  name={supporter.name}
+                  logoUrl={supporter.logoUrl}
+                  scale={supporter.scale}
+                  url={supporter.url}
+                />
+              ))}
+            </motion.div>
+          </div>
+        ))}
       </div>
     </section>
   );

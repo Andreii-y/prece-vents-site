@@ -52,7 +52,7 @@ export function PreRegistrationTeaser() {
             Looking ahead
           </p>
           <h2 className="mt-3 text-3xl md:text-4xl font-display font-bold">
-            Be Part of the 5th Conference in 2027
+            THE 5TH EDITION — PREREGISTRATION
           </h2>
           <p className="mt-4 text-white/80 leading-7">
             Planning is underway. Register your interest now to be among the
