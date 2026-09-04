@@ -66,7 +66,7 @@ export function Hero() {
         transition={{ duration: 0.6, delay: 0.6 }}
         className="absolute top-24 right-4 md:top-28 md:right-8 z-20 inline-flex items-center gap-2 rounded-full border-2 border-gold bg-gold px-4 py-2.5 text-sm sm:text-base font-bold text-black shadow-lg transition-colors hover:bg-gold/90"
       >
-        5th Edition coming 2027 →
+        The 5th Edition 2027 →
       </motion.button>
 
       {/* Background Image with Overlay */}

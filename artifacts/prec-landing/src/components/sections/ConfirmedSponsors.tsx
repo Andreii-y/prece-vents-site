@@ -11,10 +11,11 @@ interface Sponsor {
   name: string;
   logoUrl: string;
   url?: string;
+  scale?: number;
 }
 
 const energySponsors: Sponsor[] = [
-  { name: "First Gen", logoUrl: firstgen, url: "https://www.firstgen.com.ph" },
+  { name: "First Gen", logoUrl: firstgen, url: "https://www.firstgen.com.ph", scale: 1.2 },
 ];
 
 const platinumSponsors: Sponsor[] = [
@@ -22,6 +23,7 @@ const platinumSponsors: Sponsor[] = [
     name: "Berde Renewables",
     logoUrl: berde,
     url: "https://berderenewables.com",
+    scale: 1.2
   },
   {
     name: "San Miguel Global Power",
@@ -35,21 +37,25 @@ const otherSponsors: Sponsor[] = [
     name: "The Lantau Group",
     logoUrl: tlg,
     url: "https://www.lantaugroup.com",
+    scale: 1.1
   },
   {
     name: "Buskowitz Energy",
     logoUrl: busko,
     url: "https://www.buskowitz.com",
+    scale: 1.3
   },
   {
     name: "ZNShine Solar",
     logoUrl: znshine,
     url: "https://www.znshinesolar.com",
+    scale: 1.2
   },
   {
     name: "Jinko Solar",
     logoUrl: jinko,
     url: "https://www.facebook.com/Angelsolarnewenergy",
+    scale: 1.8
   },
 ];
 
@@ -57,6 +63,7 @@ function LogoCard({
   name,
   logoUrl,
   url,
+  scale,
   size = "default",
 }: Sponsor & { size?: "default" | "large" }) {
   const cardContent = (
@@ -73,6 +80,7 @@ function LogoCard({
         alt={name}
         loading="lazy"
         className="max-h-full max-w-full object-contain"
+        style={scale ? { transform: `scale(${scale})` } : undefined}
       />
     </div>
   );
@@ -120,6 +128,7 @@ function SponsorTier({
             name={sponsor.name}
             logoUrl={sponsor.logoUrl}
             url={sponsor.url}
+            scale={sponsor.scale}
             size={size}
           />
         ))}
