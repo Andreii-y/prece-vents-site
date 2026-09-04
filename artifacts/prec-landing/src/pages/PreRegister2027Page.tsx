@@ -57,9 +57,9 @@ export default function PreRegister2027Page() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(data),
       });
-      const payload = (await response.json().catch(() => null)) as
-        | { error?: string }
-        | null;
+      const payload = (await response.json().catch(() => null)) as {
+        error?: string;
+      } | null;
 
       if (!response.ok) {
         throw new Error(
@@ -91,9 +91,9 @@ export default function PreRegister2027Page() {
             className="max-w-2xl mx-auto"
           >
             <div className="text-center mb-10">
-              <div className="h-1 w-[120px] bg-[#002b49] mx-auto mb-6" />
-              <h1 className="text-3xl md:text-5xl font-display font-bold text-foreground">
-                THE 5TH EDITION — PREREGISTRATION
+              <div className="h-1 w-[200px] bg-[#002b49] mx-auto mb-6" />
+              <h1 className="text-center whitespace-nowrap text-[clamp(1.1rem,4.2vw,2.25rem)] font-display font-bold text-foreground">
+                THE 5TH EDITION — PRE-REGISTRATION
               </h1>
               <p className="mt-5 text-lg text-muted-foreground leading-8">
                 Planning for the 2027 edition is underway. Register your
