@@ -20,6 +20,9 @@ import packageworld from "@assets/generated_images/supporters/PackageWorld.png";
 import smypc from "@assets/generated_images/supporters/SMYPC.jpg";
 import keepital from "@assets/generated_images/supporters/keepital.jpg";
 import power from "@assets/generated_images/supporters/powerPh.png";
+import fessia from "@assets/generated_images/supporters/fessia.png";
+import philreca from "@assets/generated_images/supporters/philreca.png";
+
 
 interface Supporter {
   name: string;
@@ -31,6 +34,7 @@ interface Supporter {
 interface SupporterCategory {
   title: string;
   supporters: Supporter[];
+  size?: "default" | "large";
 }
 
 const supporters: Supporter[] = [
@@ -41,7 +45,7 @@ const supporters: Supporter[] = [
   { name: "Fluence", logoUrl: fluence, url:"https://fluenceenergy.com" },
   { name: "GAC", logoUrl: gac, url: "https://www.gac.com/philippines" },
   { name: "JM ProFreeze", logoUrl: jmprof, url: "https://www.jmprofreeze.com.ph" },
-  { name: "LAC", logoUrl: lac, url: "https://www.leonieagricorp.com", scale: 1.4 },
+  { name: "LAC", logoUrl: lac, url: "https://www.leonieagricorp.com", scale: 1.6 },
   { name: "Megaworld", logoUrl: megaworld, url: "https://www.megaworldcorp.com" },
   { name: "Pacific", logoUrl: pacific, url: "https://pacificsynergyfb.com" },
   { name: "RFM", logoUrl: rfm, url: "https://www.rfmfoods.com/Home.aspx" },
@@ -52,23 +56,36 @@ const supporters: Supporter[] = [
   { name: "Marco Polo", logoUrl: marcopolo, url: "https://www.marcopolohotels.com/en/marco-polo-ortigas-manila" },
   { name: "Nikkoshi", logoUrl: nikkoshi, url: "https://nikkoshi.com.ph" },
   { name: "Package World", logoUrl: packageworld, url: "https://www.packageworldinc.com" },
-  { name: "SMYPC", logoUrl: smypc, url: "https://smypc.com" }
+  { name: "SMYPC", logoUrl: smypc, url: "https://smypc.com" },
+  { name: "Keepital", logoUrl: keepital, url: "https://keepital.com", scale: 1.2 },
+  { name: "FESSIA", logoUrl: fessia, url: "https://fessia.org/" },
+  { name: "PHILRECA", logoUrl: philreca, url: "https://web.philreca.org/" },
+
 ];
 
 const mediaPartners: Supporter[] = [
-  { name: "Keepital", logoUrl: keepital, url: "https://keepital.com", scale: 1.2 },
   { name: "Power Philippines", logoUrl: power, url: "https://www.powerphilippines.com" }
 ];
 
 const supporterCategories: SupporterCategory[] = [
   { title: "Official Event Partners & Supporters", supporters },
-  { title: "Media Partner", supporters: mediaPartners }
+  { title: "Media Partner", supporters: mediaPartners, size: "large" }
 ];
 
-function LogoCard({ name, logoUrl, scale, url }: Supporter) {
+function LogoCard({
+  name,
+  logoUrl,
+  scale,
+  url,
+  size = "default",
+}: Supporter & { size?: "default" | "large" }) {
   const cardContent = (
     <div
-      className="bg-white border border-border/60 shadow-sm rounded-xl flex items-center justify-center p-2 sm:p-3 md:p-4 h-16 sm:h-24 md:h-28 w-24 sm:w-36 md:w-44 transition-all duration-300 hover:shadow-md hover:border-primary/40 hover:-translate-y-1 overflow-hidden"
+      className={
+        size === "large"
+          ? "bg-white border border-border/60 shadow-sm rounded-xl flex items-center justify-center p-4 sm:p-6 md:p-8 h-28 sm:h-40 md:h-48 w-40 sm:w-64 md:w-80 transition-all duration-300 hover:shadow-md hover:border-primary/40 hover:-translate-y-1 overflow-hidden"
+          : "bg-white border border-border/60 shadow-sm rounded-xl flex items-center justify-center p-2 sm:p-3 md:p-4 h-16 sm:h-24 md:h-28 w-24 sm:w-36 md:w-44 transition-all duration-300 hover:shadow-md hover:border-primary/40 hover:-translate-y-1 overflow-hidden"
+      }
       title={name}
     >
       <img
@@ -123,7 +140,7 @@ export function ConfirmedEventSupporters() {
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                className="text-xl md:text-2xl font-display font-semibold text-foreground text-center mb-8"
+                className="text-2xl md:text-3xl font-display font-semibold text-foreground text-center mb-8"
               >
                 {category.title}
               </motion.h3>
@@ -141,6 +158,7 @@ export function ConfirmedEventSupporters() {
                   logoUrl={supporter.logoUrl}
                   scale={supporter.scale}
                   url={supporter.url}
+                  size={category.size}
                 />
               ))}
             </motion.div>
