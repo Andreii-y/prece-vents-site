@@ -64,7 +64,7 @@ export function Hero() {
         initial={{ opacity: 0, y: -10 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.6, delay: 0.6 }}
-        className="fixed bottom-6 right-4 md:bottom-8 md:right-8 z-40 inline-flex items-center gap-2 rounded-full border-2 border-gold bg-gold px-4 py-2.5 text-sm sm:text-base font-bold text-black shadow-lg transition-colors hover:bg-gold/90"
+        className="fixed bottom-6 right-4 md:bottom-8 md:right-8 z-40 inline-flex items-center gap-2 rounded-full border-2 border-gold bg-gold px-10 py-4.5 text-base sm:text-lg font-bold text-black shadow-lg transition-colors hover:bg-gold/90"
       >
         The 5th Edition 2027 →
       </motion.button>
