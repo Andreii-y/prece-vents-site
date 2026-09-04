@@ -33,6 +33,7 @@ import {
 } from "@/components/ui/dialog";
 import { Checkbox } from "@/components/ui/checkbox";
 import { CheckCircle2, FileText, RefreshCw } from "lucide-react";
+import { trackEvent } from "@/lib/analytics";
 
 const formSchema = z.object({
   // Company Information
@@ -97,6 +98,10 @@ export function Registration() {
       { data: submitData },
       {
         onSuccess: () => {
+          trackEvent("registration_completed", {
+            edition: 2026,
+            registration_type: data.registration_type,
+          });
           setIsSuccess(true);
         },
         onError: (error: any) => {

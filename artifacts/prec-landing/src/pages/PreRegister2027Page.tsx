@@ -22,6 +22,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { Button } from "@/components/ui/button";
+import { trackEvent } from "@/lib/analytics";
 
 const formSchema = z.object({
   full_name: z.string().trim().min(2, "Please enter your full name"),
@@ -67,6 +68,10 @@ export default function PreRegister2027Page() {
         );
       }
 
+      trackEvent("preregistration_completed", {
+        edition: 2027,
+        registrant_type: data.registrant_type,
+      });
       setIsSuccess(true);
       form.reset();
     } catch (error) {

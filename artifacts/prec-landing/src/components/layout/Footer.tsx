@@ -1,5 +1,6 @@
 import { Mail, Phone, MapPin, Linkedin, Facebook, User } from "lucide-react";
 import { Link, useLocation } from "wouter";
+import { trackEvent } from "@/lib/analytics";
 import Logo from "@assets/generated_images/e-vents logo (no bg).png";
 
 export function Footer() {
@@ -124,6 +125,12 @@ export function Footer() {
               <li>
                 <Link
                   href="/register"
+                  onClick={() =>
+                    trackEvent("registration_cta_clicked", {
+                      edition: 2026,
+                      location: "footer",
+                    })
+                  }
                   className="hover:text-gold transition-colors text-gold"
                 >
                   JOIN NOW!

@@ -2,6 +2,7 @@ import { useState } from "react";
 import { motion, useScroll, useMotionValueEvent } from "framer-motion";
 import { Link, useLocation } from "wouter";
 import { Button } from "@/components/ui/button";
+import { trackEvent } from "@/lib/analytics";
 import Logo from "@assets/generated_images/e-vents logo (no bg).png";
 
 export function Navbar() {
@@ -85,12 +86,24 @@ export function Navbar() {
           ))}
           <Link
             href="/previous-sponsors"
+            onClick={() =>
+              trackEvent("content_link_clicked", {
+                destination: "previous_sponsors",
+                location: "navbar",
+              })
+            }
             className="whitespace-nowrap text-sm font-medium text-white/90 hover:text-white transition-colors tracking-wide"
           >
             Sponsors
           </Link>
           <Link
             href="/events-gallery"
+            onClick={() =>
+              trackEvent("content_link_clicked", {
+                destination: "events_gallery",
+                location: "navbar",
+              })
+            }
             className="whitespace-nowrap text-sm font-medium text-white/90 hover:text-white transition-colors tracking-wide"
           >
             Event Gallery
@@ -100,7 +113,13 @@ export function Navbar() {
         <div className="flex items-center gap-4 justify-self-end">
           {/* Register Button */}
           <Button
-            onClick={() => navigate("/register")}
+            onClick={() => {
+              trackEvent("registration_cta_clicked", {
+                edition: 2026,
+                location: "navbar",
+              });
+              navigate("/register");
+            }}
             className="bg-gold hover:bg-gold/90 hover:text-black text-black font-bold border-none shadow-[0_0_15px_rgba(245,185,66,0.3)] hover:shadow-[0_0_20px_rgba(245,185,66,0.5)]"
           >
             JOIN NOW!

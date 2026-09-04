@@ -3,6 +3,7 @@ import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { useLocation } from "wouter";
 import { Calendar, MapPin, ArrowRight } from "lucide-react";
+import { trackEvent } from "@/lib/analytics";
 import heroBg from "@assets/generated_images/hero-bg-2.png";
 import firstGenLogo from "@assets/generated_images/FGen.png";
 
@@ -60,7 +61,13 @@ export function Hero() {
       {/* 5th Edition 2027 corner badge */}
       <motion.button
         type="button"
-        onClick={() => navigate("/pre-register-2027")}
+        onClick={() => {
+          trackEvent("preregistration_cta_clicked", {
+            edition: 2027,
+            location: "floating_badge",
+          });
+          navigate("/pre-register-2027");
+        }}
         initial={{ opacity: 0, y: -10 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.6, delay: 0.6 }}
@@ -172,7 +179,13 @@ export function Hero() {
           >
             <Button
               size="lg"
-              onClick={() => navigate("/register")}
+              onClick={() => {
+                trackEvent("registration_cta_clicked", {
+                  edition: 2026,
+                  location: "hero",
+                });
+                navigate("/register");
+              }}
               className="w-full sm:w-auto bg-gold hover:bg-gold/90 hover:text-black text-black font-bold h-14 px-8 text-lg"
             >
               JOIN NOW!
@@ -180,7 +193,13 @@ export function Hero() {
             <Button
               size="lg"
               variant="outline"
-              onClick={() => scrollTo("speakers")}
+              onClick={() => {
+                trackEvent("content_link_clicked", {
+                  destination: "speakers",
+                  location: "hero",
+                });
+                scrollTo("speakers");
+              }}
               className="w-full sm:w-auto bg-white/5 border-white/80 text-white hover:bg-teal hover:text-gold h-14 px-8 text-lg group"
             >
               Learn More

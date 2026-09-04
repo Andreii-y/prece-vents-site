@@ -2,6 +2,7 @@ import { ArrowRight } from "lucide-react";
 import { motion } from "framer-motion";
 import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
+import { trackEvent } from "@/lib/analytics";
 import { allSponsors } from "@/components/sections/Sponsors";
 import { galleryImages } from "@/components/sections/EventsGallery";
 
@@ -34,7 +35,15 @@ export function PreRegistrationTeaser() {
             variant="outline"
             className="mt-8 border-white text-white hover:bg-white hover:text-[#3D7A8C]"
           >
-            <Link href="/pre-register-2027">
+            <Link
+              href="/pre-register-2027"
+              onClick={() =>
+                trackEvent("preregistration_cta_clicked", {
+                  edition: 2027,
+                  location: "homepage_teaser",
+                })
+              }
+            >
               Pre-Registration for the 5th Edition 2027
               <ArrowRight className="h-4 w-4" />
             </Link>
@@ -79,7 +88,15 @@ export function PreviousSponsorsTeaser() {
 
         <div className="text-center mt-10">
           <Button asChild variant="outline">
-            <Link href="/previous-sponsors">
+            <Link
+              href="/previous-sponsors"
+              onClick={() =>
+                trackEvent("content_link_clicked", {
+                  destination: "previous_sponsors",
+                  location: "homepage_teaser",
+                })
+              }
+            >
               View All Previous Sponsors
               <ArrowRight className="h-4 w-4" />
             </Link>
@@ -123,7 +140,15 @@ export function EventsGalleryTeaser() {
 
         <div className="text-center mt-10">
           <Button asChild variant="outline">
-            <Link href="/events-gallery">
+            <Link
+              href="/events-gallery"
+              onClick={() =>
+                trackEvent("content_link_clicked", {
+                  destination: "events_gallery",
+                  location: "homepage_teaser",
+                })
+              }
+            >
               View Full Gallery
               <ArrowRight className="h-4 w-4" />
             </Link>

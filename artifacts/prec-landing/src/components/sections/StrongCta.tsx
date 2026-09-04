@@ -2,6 +2,7 @@ import { motion } from "framer-motion";
 import { Link } from "wouter";
 import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { trackEvent } from "@/lib/analytics";
 
 export function StrongCta() {
   return (
@@ -29,7 +30,15 @@ export function StrongCta() {
             asChild
             className="mt-8 bg-gold hover:bg-gold/90 hover:text-black text-black font-bold"
           >
-            <Link href="/register">
+            <Link
+              href="/register"
+              onClick={() =>
+                trackEvent("registration_cta_clicked", {
+                  edition: 2026,
+                  location: "homepage_strong_cta",
+                })
+              }
+            >
               JOIN NOW
               <ArrowRight className="h-4 w-4" />
             </Link>
