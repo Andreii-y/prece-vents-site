@@ -22,7 +22,7 @@ import keepital from "@assets/generated_images/supporters/keepital.jpg";
 import power from "@assets/generated_images/supporters/powerPh.png";
 import fessia from "@assets/generated_images/supporters/fessia.png";
 import philreca from "@assets/generated_images/supporters/philreca.png";
-
+import iemop from "@assets/attached_assets/generated_images/supporters/IEMOP Horizonal Blue Logo 2026.png";
 
 interface Supporter {
   name: string;
@@ -38,38 +38,112 @@ interface SupporterCategory {
 }
 
 const supporters: Supporter[] = [
-  { name: "Aflow", logoUrl: aflow, url: "https://www.flowdigital.com/en/locations/philippines/ml1" },
-  { name: "Asia Brewery", logoUrl: asiab, url: "https://asiabrewery.com", scale: 1.6 },
-  { name: "Beeinfotech", logoUrl: beeif, url: "https://www.beeinfotech.ph", scale: 2.4 },
-  { name: "DataOne", logoUrl: dataone, url:"https://www.data1asia.com" },
-  { name: "Fluence", logoUrl: fluence, url:"https://fluenceenergy.com" },
+  {
+    name: "Aflow",
+    logoUrl: aflow,
+    url: "https://www.flowdigital.com/en/locations/philippines/ml1",
+  },
+  {
+    name: "Asia Brewery",
+    logoUrl: asiab,
+    url: "https://asiabrewery.com",
+    scale: 1.6,
+  },
+  {
+    name: "Beeinfotech",
+    logoUrl: beeif,
+    url: "https://www.beeinfotech.ph",
+    scale: 2.4,
+  },
+  { name: "DataOne", logoUrl: dataone, url: "https://www.data1asia.com" },
+  { name: "Fluence", logoUrl: fluence, url: "https://fluenceenergy.com" },
   { name: "GAC", logoUrl: gac, url: "https://www.gac.com/philippines" },
-  { name: "JM ProFreeze", logoUrl: jmprof, url: "https://www.jmprofreeze.com.ph" },
-  { name: "LAC", logoUrl: lac, url: "https://www.leonieagricorp.com", scale: 1.8 },
-  { name: "Megaworld", logoUrl: megaworld, url: "https://www.megaworldcorp.com" },
-  { name: "Pacific", logoUrl: pacific, url: "https://pacificsynergyfb.com", scale: 1.2},
+  {
+    name: "JM ProFreeze",
+    logoUrl: jmprof,
+    url: "https://www.jmprofreeze.com.ph",
+  },
+  {
+    name: "LAC",
+    logoUrl: lac,
+    url: "https://www.leonieagricorp.com",
+    scale: 1.8,
+  },
+  {
+    name: "Megaworld",
+    logoUrl: megaworld,
+    url: "https://www.megaworldcorp.com",
+  },
+  {
+    name: "Pacific",
+    logoUrl: pacific,
+    url: "https://pacificsynergyfb.com",
+    scale: 1.2,
+  },
   { name: "RFM", logoUrl: rfm, url: "https://www.rfmfoods.com/Home.aspx" },
-  { name: "Rockwell", logoUrl: rockwell, url: "https://e-rockwell.com", scale: 1.5 },
-  { name: "Trees", logoUrl: trees, url: "https://trees-kaltimex.com.ph", scale: 1.2 },
+  {
+    name: "Rockwell",
+    logoUrl: rockwell,
+    url: "https://e-rockwell.com",
+    scale: 1.5,
+  },
+  {
+    name: "Trees",
+    logoUrl: trees,
+    url: "https://trees-kaltimex.com.ph",
+    scale: 1.2,
+  },
   { name: "URC", logoUrl: urc, url: "https://www.urc.com.ph", scale: 1.7 },
-  { name: "WalterMart", logoUrl: waltermart, url: "https://www.waltermartdelivery.com.ph" },
-  { name: "Marco Polo", logoUrl: marcopolo, url: "https://www.marcopolohotels.com/en/marco-polo-ortigas-manila" },
-  { name: "Nikkoshi", logoUrl: nikkoshi, url: "https://nikkoshi.com.ph", scale: 1.2 },
-  { name: "Package World", logoUrl: packageworld, url: "https://www.packageworldinc.com", scale: 1.2 },
+  {
+    name: "WalterMart",
+    logoUrl: waltermart,
+    url: "https://www.waltermartdelivery.com.ph",
+  },
+  {
+    name: "Marco Polo",
+    logoUrl: marcopolo,
+    url: "https://www.marcopolohotels.com/en/marco-polo-ortigas-manila",
+  },
+  {
+    name: "Nikkoshi",
+    logoUrl: nikkoshi,
+    url: "https://nikkoshi.com.ph",
+    scale: 1.2,
+  },
+  {
+    name: "Package World",
+    logoUrl: packageworld,
+    url: "https://www.packageworldinc.com",
+    scale: 1.2,
+  },
   { name: "SMYPC", logoUrl: smypc, url: "https://smypc.com" },
-  { name: "Keepital", logoUrl: keepital, url: "https://keepital.com", scale: 1.4 },
+  {
+    name: "Keepital",
+    logoUrl: keepital,
+    url: "https://keepital.com",
+    scale: 1.4,
+  },
   { name: "FESSIA", logoUrl: fessia, url: "https://fessia.org/" },
-  { name: "PHILRECA", logoUrl: philreca, url: "https://web.philreca.org/", scale: 1.3 },
-
+  {
+    name: "PHILRECA",
+    logoUrl: philreca,
+    url: "https://web.philreca.org/",
+    scale: 1.3,
+  },
+  { name: "IEMOP", logoUrl: iemop, url: "https://www.iemop.ph/", scale: 1.4 },
 ];
 
 const mediaPartners: Supporter[] = [
-  { name: "Power Philippines", logoUrl: power, url: "https://www.powerphilippines.com" }
+  {
+    name: "Power Philippines",
+    logoUrl: power,
+    url: "https://www.powerphilippines.com",
+  },
 ];
 
 const supporterCategories: SupporterCategory[] = [
   { title: "Official Event Partners & Supporters", supporters },
-  { title: "Media Partner", supporters: mediaPartners, size: "large" }
+  { title: "Media Partner", supporters: mediaPartners, size: "large" },
 ];
 
 function LogoCard({
@@ -103,7 +177,12 @@ function LogoCard({
   }
 
   return (
-    <a href={url} target="_blank" rel="noopener noreferrer" aria-label={"Visit " + name + " website"}>
+    <a
+      href={url}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label={"Visit " + name + " website"}
+    >
       {cardContent}
     </a>
   );
