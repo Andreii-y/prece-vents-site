@@ -22,7 +22,7 @@ import keepital from "@assets/generated_images/supporters/keepital.jpg";
 import power from "@assets/generated_images/supporters/powerPh.png";
 import fessia from "@assets/generated_images/supporters/fessia.png";
 import philreca from "@assets/generated_images/supporters/philreca.png";
-import iemop from "@assets/attached_assets/generated_images/supporters/IEMOP Horizonal Blue Logo 2026.png";
+import iemop from "@assets/generated_images/supporters/IEMOP.png";
 
 interface Supporter {
   name: string;
@@ -130,7 +130,7 @@ const supporters: Supporter[] = [
     url: "https://web.philreca.org/",
     scale: 1.3,
   },
-  { name: "IEMOP", logoUrl: iemop, url: "https://www.iemop.ph/", scale: 1.4 },
+  { name: "IEMOP", logoUrl: iemop, url: "https://www.iemop.ph/", scale: 1.1 },
 ];
 
 const mediaPartners: Supporter[] = [
