@@ -38,6 +38,7 @@ export interface RegistrationInput {
   email: string;
   registration_type: RegistrationInputRegistrationType;
   registration_type_other?: string;
+  promo_code?: string;
   /**
    * Are you currently using Renewable Energy Technology in your buildings/facilities?
    * @minLength 1
@@ -73,6 +74,8 @@ export interface Registration {
   email: string;
   registration_type: RegistrationRegistrationType;
   registration_type_other?: string;
+  promo_code?: string;
+  promo_code_valid: boolean;
   re_usage: string;
   re_solutions: string;
   re_recommendations: string;

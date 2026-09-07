@@ -51,6 +51,7 @@ const formSchema = z.object({
   registration_type: z.enum(["sponsor", "exhibitor", "speaker", "delegate"], {
     required_error: "Please select a registration type",
   }),
+  promo_code: z.string().optional(),
 
   // Survey Questions
   re_usage: z.string().min(1, "Please select an answer"),
@@ -84,12 +85,14 @@ export function Registration() {
       mobile_number: "",
       email: "",
       registration_type: undefined,
+      promo_code: "",
       re_usage: "",
       re_solutions: "",
       re_recommendations: "",
       recaptcha: false,
     },
   });
+  const registrationType = form.watch("registration_type");
 
   const onSubmit = (data: FormValues) => {
     const { recaptcha, ...submitData } = data;
@@ -381,6 +384,34 @@ export function Registration() {
                             <SelectItem value="delegate">Delegate</SelectItem>
                           </SelectContent>
                         </Select>
+                        {registrationType === "delegate" && (
+                          <div className="rounded-lg border border-gold/50 bg-gold/10 px-4 py-3 text-sm leading-6 text-white">
+                            Disclaimer: The Delegate Pass is not free of charge. A
+                            separate email will be sent to confirm the registered
+                            attendee and provide further details regarding the
+                            event.
+                          </div>
+                        )}
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+
+                  <FormField
+                    control={form.control}
+                    name="promo_code"
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel className="text-white">
+                          Access Code / Promo Code
+                        </FormLabel>
+                        <FormControl>
+                          <Input
+                            placeholder="Enter code if provided, otherwise put N/A"
+                            className="bg-white text-foreground h-11"
+                            {...field}
+                          />
+                        </FormControl>
                         <FormMessage />
                       </FormItem>
                     )}

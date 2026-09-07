@@ -11,6 +11,23 @@ import {
 
 const router: IRouter = Router();
 
+const APPROVED_PROMO_CODES = ["CO FESSIA", "C/O PHILRECA"];
+
+function normalizePromoCode(code: string): string {
+  return code.trim().replace(/\s+/g, " ").toUpperCase();
+}
+
+function isApprovedPromoCode(code?: string): boolean {
+  if (!code) return false;
+
+  const normalized = normalizePromoCode(code);
+  if (!normalized || normalized === "N/A") return false;
+
+  return APPROVED_PROMO_CODES.some(
+    (approvedCode) => normalizePromoCode(approvedCode) === normalized,
+  );
+}
+
 // POST /api/register — submit event registration
 router.post("/register", async (req, res): Promise<void> => {
   const parsed = CreateRegistrationBody.safeParse(req.body);
@@ -21,6 +38,13 @@ router.post("/register", async (req, res): Promise<void> => {
   }
 
   const data = parsed.data;
+  const submittedPromoCode = data.promo_code?.trim();
+  const promoCode =
+    submittedPromoCode &&
+    normalizePromoCode(submittedPromoCode) !== "N/A"
+      ? data.promo_code
+      : null;
+  const promoCodeValid = isApprovedPromoCode(data.promo_code);
 
   // Check for duplicate email
   const existing = await db
@@ -51,6 +75,8 @@ router.post("/register", async (req, res): Promise<void> => {
       email: data.email,
       registration_type: data.registration_type,
       registration_type_other: data.registration_type_other ?? null,
+      promo_code: promoCode,
+      promo_code_valid: promoCodeValid,
       re_usage: data.re_usage,
       re_solutions: data.re_solutions,
       re_recommendations: data.re_recommendations,
@@ -93,6 +119,8 @@ router.post("/register", async (req, res): Promise<void> => {
               <tr><td><strong>Personal Email</strong></td><td>${inserted.email}</td></tr>
               <tr><td><strong>Mobile</strong></td><td>${inserted.mobile_number}</td></tr>
               <tr><td><strong>Registration Type</strong></td><td style="text-transform:capitalize">${inserted.registration_type}${inserted.registration_type_other ? ` (${inserted.registration_type_other})` : ""}</td></tr>
+              <tr><td><strong>Access/Promo Code</strong></td><td>${inserted.promo_code || "—"}</td></tr>
+              <tr><td><strong>Valid Code?</strong></td><td>${inserted.promo_code_valid ? "Yes" : "No"}</td></tr>
               <tr><td><strong>Uses Renewable Energy?</strong></td><td>${inserted.re_usage}</td></tr>
               <tr><td><strong>RE Solutions Needed/Recommended</strong></td><td>${inserted.re_solutions}</td></tr>
               <tr><td><strong>Referral Recommendation</strong></td><td>${inserted.re_recommendations}</td></tr>
@@ -122,6 +150,7 @@ router.post("/register", async (req, res): Promise<void> => {
   const validated = CreateRegistrationResponse.parse({
     ...inserted,
     registration_type_other: inserted.registration_type_other ?? undefined,
+    promo_code: inserted.promo_code ?? undefined,
     created_at: inserted.created_at.toISOString(),
   });
   res.status(201).json(validated);
@@ -138,6 +167,7 @@ router.get("/registrations", async (req, res): Promise<void> => {
     rows.map((r) => ({
       ...r,
       registration_type_other: r.registration_type_other ?? undefined,
+      promo_code: r.promo_code ?? undefined,
       created_at: r.created_at.toISOString(),
     })),
   );

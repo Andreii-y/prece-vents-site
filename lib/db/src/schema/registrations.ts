@@ -1,4 +1,4 @@
-import { pgTable, serial, text, timestamp } from "drizzle-orm/pg-core";
+import { boolean, pgTable, serial, text, timestamp } from "drizzle-orm/pg-core";
 import { createInsertSchema } from "drizzle-zod";
 import { z } from "zod/v4";
 
@@ -15,6 +15,8 @@ export const registrationsTable = pgTable("registrations", {
   email: text("email").notNull().unique(),
   registration_type: text("registration_type").notNull(), // sponsor | exhibitor | speaker | others
   registration_type_other: text("registration_type_other"),
+  promo_code: text("promo_code"),
+  promo_code_valid: boolean("promo_code_valid").notNull().default(false),
   re_usage: text("re_usage").notNull(), // Yes | No | Planning
   re_solutions: text("re_solutions").notNull(),
   re_recommendations: text("re_recommendations").notNull(),

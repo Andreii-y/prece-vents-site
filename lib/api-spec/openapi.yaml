@@ -146,6 +146,8 @@
                                       enum: [sponsor, exhibitor, speaker, delegate]
                                     registration_type_other:
                                       type: string
+                                    promo_code:
+                                      type: string
                                     re_usage:
                                       type: string
                                       minLength: 1
@@ -171,6 +173,7 @@
                                     - mobile_number
                                     - email
                                     - registration_type
+                                    - promo_code_valid
                                     - re_usage
                                     - re_solutions
                                     - re_recommendations
@@ -202,6 +205,10 @@
                                       enum: [sponsor, exhibitor, speaker, delegate]
                                     registration_type_other:
                                       type: string
+                                    promo_code:
+                                      type: string
+                                    promo_code_valid:
+                                      type: boolean
                                     re_usage:
                                       type: string
                                     re_solutions:

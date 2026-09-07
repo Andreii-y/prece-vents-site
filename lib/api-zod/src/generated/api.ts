@@ -36,6 +36,7 @@ export const CreateRegistrationBody = zod.object({
   email: zod.string(),
   registration_type: zod.enum(["sponsor", "exhibitor", "speaker", "delegate"]),
   registration_type_other: zod.string().optional(),
+  promo_code: zod.string().optional(),
   re_usage: zod
     .string()
     .min(1)
@@ -59,6 +60,8 @@ export const CreateRegistrationResponse = zod.object({
   email: zod.string(),
   registration_type: zod.enum(["sponsor", "exhibitor", "speaker", "delegate"]),
   registration_type_other: zod.string().optional(),
+  promo_code: zod.string().optional(),
+  promo_code_valid: zod.boolean(),
   re_usage: zod.string(),
   re_solutions: zod.string(),
   re_recommendations: zod.string(),
@@ -83,6 +86,8 @@ export const ListRegistrationsResponseItem = zod.object({
   email: zod.string(),
   registration_type: zod.enum(["sponsor", "exhibitor", "speaker", "delegate"]),
   registration_type_other: zod.string().optional(),
+  promo_code: zod.string().optional(),
+  promo_code_valid: zod.boolean(),
   re_usage: zod.string(),
   re_solutions: zod.string(),
   re_recommendations: zod.string(),

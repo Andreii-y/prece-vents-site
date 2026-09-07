@@ -1,0 +1,149 @@
+# PhREC 2026 — Access Code Field + Delegate Disclaimer
+
+This adds one new field to the main registration form (artifacts/prec-landing/src/components/sections/Registration.tsx,
+the /register page — NOT the 2027 pre-registration page, leave that one
+untouched) plus a conditional notice. Read this whole prompt before
+starting; the codegen warning in Part 1 is important.
+
+```
+═══════════════════════════════════════════════════════════
+IMPORTANT — DO NOT RUN THE ORVAL CODEGEN TOOL
+═══════════════════════════════════════════════════════════
+This project's `orval` codegen tool (used to regenerate zod validators and
+API client types from lib/api-spec/openapi.yaml) is currently broken in
+this environment due to a Node 24 / js-yaml incompatibility. Do NOT run
+it. Instead, hand-edit the generated files directly wherever this prompt
+says to — this is a proven, already-used pattern in this codebase (search
+for other fields like "industry" or "registration_type" for the existing
+convention to follow exactly).
+
+═══════════════════════════════════════════════════════════
+1. ADD "promo_code" AS A NEW OPTIONAL FIELD, END TO END
+═══════════════════════════════════════════════════════════
+
+a) lib/api-spec/openapi.yaml — add to the properties of BOTH
+   RegistrationInput and Registration schemas (documentation/source of
+   truth only, does not require running codegen):
+     promo_code:
+       type: string
+   Do NOT add it to either schema's required list — it stays optional.
+   Also add a new field for the validation result:
+     promo_code_valid:
+       type: boolean
+   Add this ONLY to the Registration schema (the response/stored shape),
+   not RegistrationInput (the client never sends this — the server
+   computes it). Add promo_code_valid to Registration's required list
+   (it will always have a value, true or false, once computed).
+
+b) lib/api-zod/src/generated/api.ts — hand-edit directly (do not run
+   codegen):
+   - Add `promo_code: zod.string().optional(),` to CreateRegistrationBody,
+     CreateRegistrationResponse, and ListRegistrationsResponseItem.
+   - Add `promo_code_valid: zod.boolean(),` to CreateRegistrationResponse
+     and ListRegistrationsResponseItem only (not CreateRegistrationBody).
+
+c) lib/api-client-react/src/generated/api.schemas.ts — hand-edit
+   directly:
+   - Add `promo_code?: string;` to both the RegistrationInput and
+     Registration interfaces.
+   - Add `promo_code_valid: boolean;` to the Registration interface only.
+
+d) lib/db/src/schema/registrations.ts — add two new columns:
+     promo_code: text("promo_code"),
+     promo_code_valid: boolean("promo_code_valid").notNull().default(false),
+   (import `boolean` from drizzle-orm/pg-core if not already imported).
+   After adding, run `pnpm run push` from lib/db to apply the schema
+   change to the database — this part of the toolchain works fine, only
+   the zod/client codegen is broken.
+
+e) artifacts/api-server/src/routes/registrations.ts:
+   - Near the top of the file, add a small constant listing the approved
+     static codes, normalized for comparison:
+       const APPROVED_PROMO_CODES = ["CO FESSIA", "C/O PHILRECA"];
+     Write a small helper that checks whether the submitted promo_code
+     (trimmed, case-insensitive) matches any entry in this list (also
+     trimmed/case-insensitive on the approved list side) — treat blank,
+     missing, or "N/A" (in any casing) as simply "no code provided", not
+     an error, and as promo_code_valid = false.
+   - In the POST /register handler, after validating the request body,
+     compute promo_code_valid using that helper, and include both
+     promo_code (as submitted, or null if blank/absent) and
+     promo_code_valid in the .insert().values({...}) call.
+   - In BOTH places where the response is built with
+     SomeSchema.parse({ ...inserted, ... }) (the POST /register success
+     response, and the GET /registrations list endpoint) — this is
+     critical, a past bug in this exact pattern caused hours of
+     debugging — make sure promo_code is passed through as
+     `promo_code: inserted.promo_code ?? undefined,` (or
+     `r.promo_code ?? undefined,` in the list version), NOT left as a raw
+     possibly-null database value, since the zod .optional() type rejects
+     null but accepts undefined. promo_code_valid does not need this
+     treatment since it's never null (has a database default).
+   - Add promo_code and promo_code_valid as new rows in the existing
+     Resend notification email's HTML table, e.g.:
+       <tr><td><strong>Access/Promo Code</strong></td><td>${inserted.promo_code || "—"}</td></tr>
+       <tr><td><strong>Valid Code?</strong></td><td>${inserted.promo_code_valid ? "Yes" : "No"}</td></tr>
+
+═══════════════════════════════════════════════════════════
+2. FRONTEND — REGISTRATION FORM (artifacts/prec-landing/src/components/sections/Registration.tsx)
+═══════════════════════════════════════════════════════════
+
+a) Add promo_code to the zod schema as fully optional:
+     promo_code: z.string().optional(),
+   Add it to defaultValues as "".
+
+b) Add a new, ALWAYS-VISIBLE form field (not conditionally shown/hidden —
+   this must render for every user regardless of registration type)
+   labeled "Access Code / Promo Code" with placeholder text
+   "Enter code if provided, otherwise put N/A". Style it consistently
+   with the other Input fields already in this form (same Input
+   component, same className pattern, same FormField/FormItem/FormLabel/
+   FormControl/FormMessage structure). Place it in the "YOUR INFORMATION"
+   section, positioned near the Registration Type field, after it.
+
+c) Add the Delegate disclaimer: conditionally render this text directly
+   below the Registration Type field, ONLY when the selected
+   registration_type value equals "delegate" (use the existing
+   form.watch("registration_type") pattern already used elsewhere in
+   this file for similar conditional rendering):
+
+     "Disclaimer: The Delegate Pass is not free of charge. A separate
+     email will be sent to confirm the registered attendee and provide
+     further details regarding the event."
+
+   Style this as a small notice box (e.g. a subtle bordered/tinted
+   container) so it reads clearly as an important notice, not just body
+   text — match the visual weight of similar disclaimer/notice styling
+   already present elsewhere on this page if any exists, otherwise use a
+   simple bordered box with the site's existing warning/notice color
+   conventions if any, or a neutral bordered card if none exist.
+
+d) In onSubmit, promo_code should be included in the data actually sent
+   to the backend as-is (do not trim/validate it client-side beyond
+   normal optional-string handling — the server does the actual
+   comparison against approved codes).
+
+═══════════════════════════════════════════════════════════
+VERIFICATION
+═══════════════════════════════════════════════════════════
+- Confirm the Access Code field renders for every registration type
+  (Sponsor, Exhibitor, Speaker, and Delegate), not just Delegate.
+- Confirm the Delegate disclaimer ONLY appears when "Delegate" is
+  selected, and disappears if the user changes their selection to
+  something else.
+- Submit real test registrations covering: (1) a blank/N/A code, (2) an
+  approved code exactly as listed, (3) an approved code with different
+  casing/spacing (e.g. "co fessia"), (4) a random unapproved code. Verify
+  promo_code_valid is stored correctly for each case (true only for
+  cases 2 and 3), and that no case throws a validation error on the
+  response (this is the specific bug class the ?? undefined fix
+  prevents).
+- Confirm the notification email shows the code and its valid/invalid
+  status correctly for a real test submission.
+- Confirm the existing 2026 registration flow (all fields, all
+  registration types) still works exactly as before for fields unrelated
+  to this change.
+- Do not modify PreRegister2027Page.tsx or its backend route
+  (preregister-2027) — this change is scoped to the main /register page
+  and its backend route only.
+```
