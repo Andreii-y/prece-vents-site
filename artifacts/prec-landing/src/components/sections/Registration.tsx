@@ -144,11 +144,14 @@ export function Registration() {
                 <CheckCircle2 className="w-10 h-10" />
               </div>
               <h3 className="text-2xl font-display font-bold mb-4">
-                Registration Submitted!
+                Registration Received
               </h3>
               <p className="text-muted-foreground mb-8">
-                Thank you for registering. We'll be in touch with further
-                details shortly.
+                Your registration has been successfully received and is
+                currently under review. Upon completion of the review process,
+                you will receive a confirmation via email. Please ensure that
+                the email address provided during registration is accurate and
+                accessible.
               </p>
               <Button
                 variant="outline"
