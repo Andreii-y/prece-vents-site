@@ -23,6 +23,7 @@ import power from "@assets/generated_images/supporters/powerPh.png";
 import fessia from "@assets/generated_images/supporters/fessia.png";
 import philreca from "@assets/generated_images/supporters/philreca.png";
 import iemop from "@assets/generated_images/supporters/IEMOP.png";
+import cci from "@assets/generated_images/supporters/cci.jpg";
 
 interface Supporter {
   name: string;
@@ -131,6 +132,12 @@ const supporters: Supporter[] = [
     scale: 1.3,
   },
   { name: "IEMOP", logoUrl: iemop, url: "https://www.iemop.ph/", scale: 1.1 },
+  {
+    name: "CCI France Philippines",
+    logoUrl: cci,
+    url: "https://ccifrance-philippines.org/",
+    scale: 1.3,
+  },
 ];
 
 const mediaPartners: Supporter[] = [
