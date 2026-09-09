@@ -6,6 +6,7 @@ import tlg from "@assets/generated_images/sponsors/TLG.jpg";
 import busko from "@assets/generated_images/sponsors/BUSKO.png";
 import znshine from "@assets/generated_images/sponsors/ZNSHINE.jpeg";
 import jinko from "@assets/generated_images/sponsors/JINKO.jpeg";
+import geo from "@assets/generated_images/sponsors/GeoInnovative.png";
 
 interface Sponsor {
   name: string;
@@ -15,7 +16,12 @@ interface Sponsor {
 }
 
 const energySponsors: Sponsor[] = [
-  { name: "First Gen", logoUrl: firstgen, url: "https://www.firstgen.com.ph", scale: 1.2 },
+  {
+    name: "First Gen",
+    logoUrl: firstgen,
+    url: "https://www.firstgen.com.ph",
+    scale: 1.2,
+  },
 ];
 
 const platinumSponsors: Sponsor[] = [
@@ -23,7 +29,7 @@ const platinumSponsors: Sponsor[] = [
     name: "Berde Renewables",
     logoUrl: berde,
     url: "https://berderenewables.com",
-    scale: 1.2
+    scale: 1.2,
   },
   {
     name: "San Miguel Global Power",
@@ -37,25 +43,31 @@ const otherSponsors: Sponsor[] = [
     name: "The Lantau Group",
     logoUrl: tlg,
     url: "https://www.lantaugroup.com",
-    scale: 1.1
+    scale: 1.1,
   },
   {
     name: "Buskowitz Energy",
     logoUrl: busko,
     url: "https://www.buskowitz.com",
-    scale: 1.3
+    scale: 1.3,
   },
   {
     name: "ZNShine Solar",
     logoUrl: znshine,
     url: "https://www.znshinesolar.com",
-    scale: 1.2
+    scale: 1.1,
   },
   {
     name: "Jinko Solar",
     logoUrl: jinko,
-    url: "https://www.facebook.com/Angelsolarnewenergy",
-    scale: 1.8
+    url: "https://www.jinkessolar.com/",
+    scale: 1.8,
+  },
+  {
+    name: "GEOINNOVATIVE",
+    logoUrl: geo,
+    url: "https://www.geoinnovative.com/",
+    scale: 1.6,
   },
 ];
 
