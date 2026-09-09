@@ -75,7 +75,25 @@ export function Navbar() {
 
         {/* Desktop Navigation */}
         <nav className="hidden md:flex items-center gap-5 justify-self-center whitespace-nowrap">
-          {anchorNavItems.map((item) => (
+          <button
+            onClick={() => scrollTo("introduction")}
+            className="whitespace-nowrap text-sm font-medium text-white/90 hover:text-white transition-colors tracking-wide"
+          >
+            Event Details
+          </button>
+          <button
+            onClick={() => {
+              trackEvent("content_link_clicked", {
+                destination: "confirmed_sponsors",
+                location: "navbar",
+              });
+              scrollTo("confirmed-sponsors");
+            }}
+            className="whitespace-nowrap text-sm font-medium text-white/90 hover:text-white transition-colors tracking-wide"
+          >
+            Sponsors
+          </button>
+          {anchorNavItems.slice(1).map((item) => (
             <button
               key={item.id}
               onClick={() => scrollTo(item.id)}
@@ -84,18 +102,6 @@ export function Navbar() {
               {item.label}
             </button>
           ))}
-          <Link
-            href="/previous-sponsors"
-            onClick={() =>
-              trackEvent("content_link_clicked", {
-                destination: "previous_sponsors",
-                location: "navbar",
-              })
-            }
-            className="whitespace-nowrap text-sm font-medium text-white/90 hover:text-white transition-colors tracking-wide"
-          >
-            Sponsors
-          </Link>
           <Link
             href="/events-gallery"
             onClick={() =>
