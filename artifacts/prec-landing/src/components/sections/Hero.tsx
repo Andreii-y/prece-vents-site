@@ -5,7 +5,7 @@ import { useLocation } from "wouter";
 import { Calendar, MapPin, ArrowRight } from "lucide-react";
 import { trackEvent } from "@/lib/analytics";
 import heroBg from "@assets/generated_images/hero-bg-2.png";
-import firstGenLogo from "@assets/generated_images/FGen-white.png";
+import firstGenLogo from "@assets/generated_images/FGen.png";
 
 export function Hero() {
   const [, navigate] = useLocation();
