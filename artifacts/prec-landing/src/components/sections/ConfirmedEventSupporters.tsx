@@ -24,6 +24,7 @@ import fessia from "@assets/generated_images/supporters/fessia.png";
 import philreca from "@assets/generated_images/supporters/philreca.png";
 import iemop from "@assets/generated_images/supporters/IEMOP.png";
 import cci from "@assets/generated_images/supporters/cci.jpg";
+import proptech from "@assets/generated_images/supporters/proptech.jpg";
 
 interface Supporter {
   name: string;
@@ -92,6 +93,12 @@ const supporters: Supporter[] = [
     name: "Trees",
     logoUrl: trees,
     url: "https://trees-kaltimex.com.ph",
+    scale: 1.2,
+  },
+  {
+    name: "PropTech Consortium of the Philippines",
+    logoUrl: proptech,
+    url: "https://www.proptech.ph/",
     scale: 1.2,
   },
   { name: "URC", logoUrl: urc, url: "https://www.urc.com.ph", scale: 1.7 },
