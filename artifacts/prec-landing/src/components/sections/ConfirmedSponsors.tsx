@@ -7,6 +7,7 @@ import busko from "@assets/generated_images/sponsors/BUSKO.png";
 import znshine from "@assets/generated_images/sponsors/ZNSHINE.jpeg";
 import jinko from "@assets/generated_images/sponsors/JINKO.jpeg";
 import geo from "@assets/generated_images/sponsors/GeoInnovative.png";
+import huawei  from "@assets/generated_images/sponsors/huawei.png";
 
 interface Sponsor {
   name: string;
@@ -35,6 +36,12 @@ const platinumSponsors: Sponsor[] = [
     name: "San Miguel Global Power",
     logoUrl: smgp,
     url: "https://www.smcglobalpower.com.ph/?p=1",
+  },
+  {
+    name: "Huawei",
+    logoUrl: huawei,
+    url: "https://www.huawei.com/en/",
+    scale: 1.2,
   },
 ];
 
