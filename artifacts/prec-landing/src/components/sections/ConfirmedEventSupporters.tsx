@@ -25,6 +25,7 @@ import philreca from "@assets/generated_images/supporters/philreca.png";
 import iemop from "@assets/generated_images/supporters/IEMOP.png";
 import cci from "@assets/generated_images/supporters/cci.jpg";
 import proptech from "@assets/generated_images/supporters/proptech.jpg";
+import jollibeegroup from "@assets/generated_images/supporters/Jollibee Group logo.png";
 
 interface Supporter {
   name: string;
@@ -40,6 +41,11 @@ interface SupporterCategory {
 }
 
 const supporters: Supporter[] = [
+  {
+    name: "Jollibee Group",
+    logoUrl: jollibeegroup,
+    url: "https://www.jollibeegroup.com/",
+  },
   {
     name: "Aflow",
     logoUrl: aflow,
