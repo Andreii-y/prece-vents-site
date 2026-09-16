@@ -7,7 +7,10 @@ import busko from "@assets/generated_images/sponsors/BUSKO.png";
 import znshine from "@assets/generated_images/sponsors/ZNSHINE.jpeg";
 import jinko from "@assets/generated_images/sponsors/JINKO.jpeg";
 import geo from "@assets/generated_images/sponsors/GeoInnovative.png";
-import huawei  from "@assets/generated_images/sponsors/huawei.png";
+import huawei from "@assets/generated_images/sponsors/huawei.png";
+import alson from "@assets/generated_images/sponsors/alson.jpg";
+import fdcre from "@assets/generated_images/sponsors/fdcre.png";
+import fdcge from "@assets/generated_images/sponsors/fdcge.png";
 
 interface Sponsor {
   name: string;
@@ -74,6 +77,23 @@ const otherSponsors: Sponsor[] = [
     name: "GEOINNOVATIVE",
     logoUrl: geo,
     url: "https://www.geoinnovative.com/",
+    scale: 1.6,
+  },
+  {
+    name: "ALSONS POWER GROUP",
+    logoUrl: alson,
+    url: "https://alsonspower.com/",
+    scale: 1.3,
+  },
+  {
+    name: "FDC Retail Electricity Sales Corporation",
+    logoUrl: fdcre,
+    url: "https://fdcutilities.com/core-business/retail-electricity-supply/",
+    scale: 2.3 },
+  {
+    name: "FDC Green Energy Corp.",
+    logoUrl: fdcge,
+    url: "https://fdcutilities.com/",
     scale: 1.6,
   },
 ];

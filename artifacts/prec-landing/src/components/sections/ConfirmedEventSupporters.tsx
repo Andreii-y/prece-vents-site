@@ -26,6 +26,9 @@ import iemop from "@assets/generated_images/supporters/IEMOP.png";
 import cci from "@assets/generated_images/supporters/cci.jpg";
 import proptech from "@assets/generated_images/supporters/proptech.jpg";
 import jollibeegroup from "@assets/generated_images/supporters/Jollibee Group logo.png";
+import picc from "@assets/generated_images/supporters/picc.jpg";
+import smfi from "@assets/generated_images/supporters/smfi.gif";
+import ugep from "@assets/generated_images/supporters/ugep.png";
 
 interface Supporter {
   name: string;
@@ -41,21 +44,16 @@ interface SupporterCategory {
 }
 
 const supporters: Supporter[] = [
-  {
-    name: "Jollibee Group",
-    logoUrl: jollibeegroup,
-    url: "https://www.jollibeegroup.com/",
-  },
+  { name: "PHILRECA", logoUrl: philreca, url: "https://web.philreca.org/", scale: 1.3 },
+  { name: "IEMOP", logoUrl: iemop, url: "https://www.iemop.ph/", scale: 1.1 },
+  { name: "CCI France Philippines", logoUrl: cci, url: "https://ccifrance-philippines.org/", scale: 1.3 },
+  { name: "PropTech Consortium of the Philippines", logoUrl: proptech, url: "https://www.proptech.ph/", scale: 1.2 },
+  { name: "Jollibee Group", logoUrl: jollibeegroup, url: "https://www.jollibeegroup.com/", scale: 1.25 },
+  { name: "Asia Brewery", logoUrl: asiab, url: "https://asiabrewery.com", scale: 1.6 },
   {
     name: "Aflow",
     logoUrl: aflow,
     url: "https://www.flowdigital.com/en/locations/philippines/ml1",
-  },
-  {
-    name: "Asia Brewery",
-    logoUrl: asiab,
-    url: "https://asiabrewery.com",
-    scale: 1.6,
   },
   {
     name: "Beeinfotech",
@@ -63,6 +61,7 @@ const supporters: Supporter[] = [
     url: "https://www.beeinfotech.ph",
     scale: 2.4,
   },
+  { name: "FESSIA", logoUrl: fessia, url: "https://fessia.org/" },
   { name: "DataOne", logoUrl: dataone, url: "https://www.data1asia.com" },
   { name: "Fluence", logoUrl: fluence, url: "https://fluenceenergy.com" },
   { name: "GAC", logoUrl: gac, url: "https://www.gac.com/philippines" },
@@ -101,12 +100,6 @@ const supporters: Supporter[] = [
     url: "https://trees-kaltimex.com.ph",
     scale: 1.2,
   },
-  {
-    name: "PropTech Consortium of the Philippines",
-    logoUrl: proptech,
-    url: "https://www.proptech.ph/",
-    scale: 1.2,
-  },
   { name: "URC", logoUrl: urc, url: "https://www.urc.com.ph", scale: 1.7 },
   {
     name: "WalterMart",
@@ -137,19 +130,23 @@ const supporters: Supporter[] = [
     url: "https://keepital.com",
     scale: 1.4,
   },
-  { name: "FESSIA", logoUrl: fessia, url: "https://fessia.org/" },
   {
-    name: "PHILRECA",
-    logoUrl: philreca,
-    url: "https://web.philreca.org/",
+    name: "Philippine Infrastructure & Construction Club",
+    logoUrl: picc,
+    url: "https://picc.com.ph/",
     scale: 1.3,
   },
-  { name: "IEMOP", logoUrl: iemop, url: "https://www.iemop.ph/", scale: 1.1 },
   {
-    name: "CCI France Philippines",
-    logoUrl: cci,
-    url: "https://ccifrance-philippines.org/",
-    scale: 1.3,
+    name: "San Miguel Foods",
+    logoUrl: smfi,
+    url: "https://www.sanmiguelfoods.com/",
+    scale: 1.2,
+  },
+  {
+    name: "Upgrade Energy Philippines",
+    logoUrl: ugep,
+    url: "https://ugep-energy.com/",
+    scale: 1.1,
   },
 ];
 
