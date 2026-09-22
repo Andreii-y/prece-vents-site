@@ -1,0 +1,169 @@
+import { execFileSync } from "node:child_process";
+import { createServer as createHttpServer } from "node:http";
+import { mkdir, readFile, stat, writeFile } from "node:fs/promises";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+
+import puppeteer from "puppeteer-core";
+import React from "react";
+import { renderToString } from "react-dom/server";
+import { createServer as createViteServer } from "vite";
+
+const artifactDir = path.resolve(
+  path.dirname(fileURLToPath(import.meta.url)),
+  "..",
+);
+const publicDir = path.join(artifactDir, "dist", "public");
+const appShell = await readFile(path.join(publicDir, "index.html"), "utf8");
+const routes = [
+  "/",
+  "/register",
+  "/previous-sponsors",
+  "/events-gallery",
+  "/pre-register-2027",
+];
+
+const vite = await createViteServer({
+  configFile: path.join(artifactDir, "vite.config.ts"),
+  appType: "custom",
+  server: { middlewareMode: true },
+});
+
+try {
+  const { default: App } = await vite.ssrLoadModule("/src/App.tsx");
+
+  for (const route of routes) {
+    const appHtml = renderToString(React.createElement(App, { ssrPath: route }));
+    const html = appShell.replace(
+      '<div id="root"></div>',
+      `<div id="root">${appHtml}</div>`,
+    );
+    const outputPath =
+      route === "/"
+        ? path.join(publicDir, "index.html")
+        : path.join(publicDir, route.slice(1), "index.html");
+
+    await mkdir(path.dirname(outputPath), { recursive: true });
+    await writeFile(outputPath, html);
+    console.log(`Pre-rendered ${route}`);
+  }
+} finally {
+  await vite.close();
+}
+
+const contentTypes = {
+  ".css": "text/css; charset=utf-8",
+  ".gif": "image/gif",
+  ".html": "text/html; charset=utf-8",
+  ".ico": "image/x-icon",
+  ".jpeg": "image/jpeg",
+  ".jpg": "image/jpeg",
+  ".js": "text/javascript; charset=utf-8",
+  ".json": "application/json; charset=utf-8",
+  ".png": "image/png",
+  ".svg": "image/svg+xml",
+  ".webp": "image/webp",
+  ".woff": "font/woff",
+  ".woff2": "font/woff2",
+};
+
+const server = createHttpServer(async (request, response) => {
+  try {
+    const pathname = decodeURIComponent(
+      new URL(request.url ?? "/", "http://localhost").pathname,
+    );
+    const relativePath = pathname.replace(/^\/+/, "");
+    let requestedPath = path.resolve(publicDir, relativePath);
+    const isInsidePublicDir =
+      requestedPath === publicDir ||
+      requestedPath.startsWith(`${publicDir}${path.sep}`);
+
+    if (!isInsidePublicDir) {
+      response.writeHead(403).end("Forbidden");
+      return;
+    }
+
+    const fileInfo = await stat(requestedPath).catch(() => null);
+    if (!fileInfo?.isFile()) {
+      requestedPath =
+        pathname === "/"
+          ? path.join(publicDir, "index.html")
+          : path.join(publicDir, relativePath, "index.html");
+    }
+
+    const body = await readFile(requestedPath);
+
+    response.writeHead(200, {
+      "Content-Type":
+        contentTypes[path.extname(requestedPath).toLowerCase()] ??
+        "application/octet-stream",
+    });
+    response.end(body);
+  } catch {
+    if (!response.headersSent) {
+      response.writeHead(404);
+    }
+    response.end("Not found");
+  }
+});
+
+await new Promise((resolve, reject) => {
+  server.once("error", reject);
+  server.listen(0, "127.0.0.1", resolve);
+});
+
+const address = server.address();
+if (!address || typeof address === "string") {
+  server.close();
+  throw new Error("Could not determine pre-render server port");
+}
+
+let browser;
+
+try {
+  const executablePath =
+    process.env.CHROME_PATH ??
+    execFileSync("sh", ["-c", "command -v chromium"], {
+      encoding: "utf8",
+    }).trim();
+
+  browser = await puppeteer.launch({
+    executablePath,
+    headless: true,
+    args: ["--no-sandbox", "--disable-setuid-sandbox"],
+  });
+
+  for (const route of routes) {
+    const page = await browser.newPage();
+    const hydrationErrors = [];
+
+    page.on("console", (message) => {
+      if (/hydration|did not match/i.test(message.text())) {
+        hydrationErrors.push(message.text());
+      }
+    });
+    page.on("pageerror", (error) => {
+      hydrationErrors.push(error.message);
+    });
+
+    try {
+      await page.goto(`http://127.0.0.1:${address.port}${route}`, {
+        waitUntil: "domcontentloaded",
+      });
+      await page.waitForSelector('html[data-hydrated="true"]');
+
+      if (hydrationErrors.length > 0) {
+        throw new Error(
+          `Hydration failed for ${route}:\n${hydrationErrors.join("\n")}`,
+        );
+      }
+
+      console.log(`Hydrated ${route}`);
+    } finally {
+      await page.close();
+    }
+  }
+} finally {
+  await browser?.close();
+  await new Promise((resolve) => server.close(resolve));
+}

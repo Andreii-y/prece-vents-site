@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import { ScrollToTop } from "@/components/ScrollToTop";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { Toaster } from "@/components/ui/toaster";
@@ -35,11 +36,26 @@ function Router() {
   );
 }
 
-function App() {
+type AppProps = {
+  ssrPath?: string;
+};
+
+function App({ ssrPath }: AppProps) {
+  useEffect(() => {
+    document.documentElement.dataset.hydrated = "true";
+
+    return () => {
+      delete document.documentElement.dataset.hydrated;
+    };
+  }, []);
+
   return (
     <QueryClientProvider client={queryClient}>
       <TooltipProvider>
-        <WouterRouter base={import.meta.env.BASE_URL.replace(/\/$/, "")}>
+        <WouterRouter
+          base={import.meta.env.BASE_URL.replace(/\/$/, "")}
+          ssrPath={ssrPath}
+        >
           <Router />
         </WouterRouter>
         <Toaster />

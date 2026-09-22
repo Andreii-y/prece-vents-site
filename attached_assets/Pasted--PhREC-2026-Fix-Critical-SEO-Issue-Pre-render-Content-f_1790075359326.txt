@@ -1,0 +1,109 @@
+# PhREC 2026 — Fix Critical SEO Issue: Pre-render Content for Crawlers
+
+Context: this is a Vite + React single-page app (client-side rendered only,
+no SSR). An SEO scan flagged this as CRITICAL:
+
+  "Public event content is absent from initial HTML — the conference page
+  sends crawlers an empty React mount instead of its event headline,
+  details, registration content, and links."
+
+This happens because the server currently returns a near-empty
+index.html (just the root div) for every route, and all real content is
+injected client-side by JavaScript after the page loads. Crawlers and bots
+that don't execute JS see nothing.
+
+Fix this with BUILD-TIME PRE-RENDERING — do not attempt a full migration to
+Next.js/Remix or a runtime SSR framework; that's out of scope. Instead:
+
+═══════════════════════════════════════════════════════════
+STEP 1 — Add a pre-render step to the build
+═══════════════════════════════════════════════════════════
+
+1. Add a headless-browser pre-rendering tool as a dev dependency in
+   artifacts/prec-landing/package.json. Use Puppeteer (or Playwright if
+   Puppeteer has install issues in this environment) directly rather than
+   a third-party Vite plugin, since those plugins are often unmaintained —
+   write a small custom prerender script instead:
+
+   artifacts/prec-landing/scripts/prerender.mjs
+
+   This script should, after the normal `vite build` has produced
+   artifacts/prec-landing/dist/:
+   a. Start a local static file server serving dist/ on a temp port
+      (e.g. using `serve` or Node's built-in http module).
+   b. Launch a headless browser instance.
+   c. For each of these known routes:
+        /
+        /register
+        /previous-sponsors
+        /events-gallery
+        /pre-register-2027
+      - Navigate to the route on the local temp server.
+      - Wait for the app to finish rendering (wait for a reliable signal —
+        e.g. a specific element that only appears after data/content has
+        mounted, or a short networkidle wait — avoid a fixed arbitrary
+        timeout if possible).
+      - Capture the fully-rendered `document.documentElement.outerHTML`.
+      - Write that HTML to the matching output path so it's served as
+        that route's static file:
+          /          → dist/index.html (overwrite)
+          /register  → dist/register/index.html
+          /previous-sponsors → dist/previous-sponsors/index.html
+          /events-gallery    → dist/events-gallery/index.html
+          /pre-register-2027 → dist/pre-register-2027/index.html
+   d. Close the browser and stop the temp server when done.
+
+2. Update the build script in package.json so pre-rendering runs
+   automatically after every production build:
+     "build": "vite build && node scripts/prerender.mjs"
+
+═══════════════════════════════════════════════════════════
+STEP 2 — Make sure the server serves the right pre-rendered file per route
+═══════════════════════════════════════════════════════════
+
+Find wherever the production server (likely in artifacts/api-server, or
+wherever the SPA fallback / static file serving currently lives) serves
+dist/index.html for unmatched routes. Update this so that instead of
+always serving the same dist/index.html for every route:
+
+  - If the requested path exactly matches one of the pre-rendered routes
+    above (/, /register, /previous-sponsors, /events-gallery,
+    /pre-register-2027), serve that route's own pre-rendered
+    dist/<route>/index.html.
+  - For any other/unknown path (a genuine 404 case), continue falling back
+    to the generic app shell as before — this part of the behavior does
+    NOT need to change in this task (a separate SEO issue already flagged
+    that unknown routes returning 200 instead of a real 404 needs its own
+    fix later — do not attempt that here, keep this task scoped to
+    pre-rendering only).
+
+═══════════════════════════════════════════════════════════
+STEP 3 — Verify hydration still works correctly
+═══════════════════════════════════════════════════════════
+
+Pre-rendered HTML must still be hydrated correctly by React on the client
+so the page remains fully interactive (forms, buttons, routing) after
+JavaScript loads — this is not meant to replace the SPA, only to give
+crawlers a real first paint. Confirm React is using hydration (not a full
+re-render that would cause a content flash/mismatch warning) on initial
+load for each of the 5 routes.
+
+═══════════════════════════════════════════════════════════
+STEP 4 — Verify the fix
+═══════════════════════════════════════════════════════════
+
+For each of the 5 routes:
+  1. Run the production build.
+  2. Fetch the route's HTML directly (e.g. `curl` the built/served route,
+     or use "view source" — NOT the browser's regular inspector, which
+     shows the post-JS DOM) and confirm the actual event content —
+     headings, key text, links — is present in the raw HTML response, not
+     just an empty root div.
+  3. Load the route normally in a real browser and confirm it still works
+     exactly as before: interactive, no visual flash, no React hydration
+     warnings in the console.
+
+Do not modify any other SEO issue from the scan in this task — this is
+scoped only to the "Public event content is absent from initial HTML"
+critical issue. Do not change unrelated page content, styling, or routes
+beyond what's needed to serve pre-rendered HTML correctly.
