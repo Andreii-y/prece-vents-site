@@ -130,8 +130,13 @@ export function EventsGalleryTeaser() {
             >
               <img
                 src={image.url}
+                srcSet={image.srcSet}
+                sizes="(min-width: 768px) 238px, calc(50vw - 24px)"
                 alt={`Past event preview ${index + 1}`}
+                width="960"
+                height="720"
                 loading="lazy"
+                decoding="async"
                 className="w-full h-full object-cover"
               />
             </div>

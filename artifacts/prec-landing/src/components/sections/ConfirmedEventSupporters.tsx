@@ -6,26 +6,29 @@ import dataone from "@assets/generated_images/supporters/DataOne.PNG";
 import fluence from "@assets/generated_images/supporters/FLUENCE.png";
 import gac from "@assets/generated_images/supporters/GAC.png";
 import jmprof from "@assets/generated_images/supporters/JMPROFREEZE.png";
-import lac from "@assets/generated_images/supporters/LAC.png";
+import lac from "@assets/generated_images/supporters/LAC-384.webp";
 import megaworld from "@assets/generated_images/supporters/MEGAWORLD.png";
 import pacific from "@assets/generated_images/supporters/PACIFIC.png";
-import rfm from "@assets/generated_images/supporters/RFM.png";
+import rfm192Avif from "@assets/generated_images/supporters/RFM-192.avif";
+import rfm384Avif from "@assets/generated_images/supporters/RFM-384.avif";
+import rfm192Webp from "@assets/generated_images/supporters/RFM-192.webp";
+import rfm384Webp from "@assets/generated_images/supporters/RFM-384.webp";
 import rockwell from "@assets/generated_images/supporters/Rockwell.png";
 import trees from "@assets/generated_images/supporters/TREES.png";
 import urc from "@assets/generated_images/supporters/URC.png";
 import waltermart from "@assets/generated_images/supporters/WALTERMART.png";
 import marcopolo from "@assets/generated_images/supporters/MarcoPolo.png";
 import nikkoshi from "@assets/generated_images/supporters/Nikkoshi .png";
-import packageworld from "@assets/generated_images/supporters/PackageWorld.png";
+import packageworld from "@assets/generated_images/supporters/PackageWorld-384.webp";
 import smypc from "@assets/generated_images/supporters/SMYPC.jpg";
 import keepital from "@assets/generated_images/supporters/keepital.jpg";
 import power from "@assets/generated_images/supporters/powerPh.png";
 import fessia from "@assets/generated_images/supporters/fessia.png";
-import philreca from "@assets/generated_images/supporters/philreca.png";
+import philreca from "@assets/generated_images/supporters/philreca-384.webp";
 import iemop from "@assets/generated_images/supporters/IEMOP.png";
 import cci from "@assets/generated_images/supporters/cci.jpg";
 import proptech from "@assets/generated_images/supporters/proptech.jpg";
-import jollibeegroup from "@assets/generated_images/supporters/Jollibee Group logo.png";
+import jollibeegroup from "@assets/generated_images/supporters/Jollibee Group logo-384.webp";
 import picc from "@assets/generated_images/supporters/picc.jpg";
 import smfi from "@assets/generated_images/supporters/smfi.gif";
 import ugep from "@assets/generated_images/supporters/ugep.png";
@@ -35,6 +38,8 @@ interface Supporter {
   logoUrl: string;
   scale?: number;
   url?: string;
+  logoSrcSet?: string;
+  logoAvifSrcSet?: string;
 }
 
 interface SupporterCategory {
@@ -60,7 +65,13 @@ const supporters: Supporter[] = [
   { name: "Rockwell", logoUrl: rockwell, url: "https://e-rockwell.com", scale: 1.5 },
   { name: "URC", logoUrl: urc, url: "https://www.urc.com.ph", scale: 1.7 },
   { name: "Asia Brewery", logoUrl: asiab, url: "https://asiabrewery.com", scale: 1.6 },
-  { name: "RFM", logoUrl: rfm, url: "https://www.rfmfoods.com/Home.aspx" },
+  {
+    name: "RFM",
+    logoUrl: rfm384Webp,
+    logoSrcSet: `${rfm192Webp} 192w, ${rfm384Webp} 384w`,
+    logoAvifSrcSet: `${rfm192Avif} 192w, ${rfm384Avif} 384w`,
+    url: "https://www.rfmfoods.com/Home.aspx",
+  },
   {
     name: "Marco Polo",
     logoUrl: marcopolo,
@@ -101,6 +112,8 @@ function LogoCard({
   logoUrl,
   scale,
   url,
+  logoSrcSet,
+  logoAvifSrcSet,
   size = "default",
 }: Supporter & { size?: "default" | "large" }) {
   const cardContent = (
@@ -112,13 +125,23 @@ function LogoCard({
       }
       title={name}
     >
-      <img
-        src={logoUrl}
-        alt={name}
-        loading="lazy"
-        className="max-h-full max-w-full object-contain"
-        style={scale ? { transform: `scale(${scale})` } : undefined}
-      />
+      <picture className="flex h-full w-full items-center justify-center">
+        {logoAvifSrcSet && (
+          <source type="image/avif" srcSet={logoAvifSrcSet} sizes="176px" />
+        )}
+        <img
+          src={logoUrl}
+          srcSet={logoSrcSet}
+          sizes={size === "large" ? "320px" : "176px"}
+          alt={name}
+          width="384"
+          height="192"
+          loading="lazy"
+          decoding="async"
+          className="max-h-full max-w-full object-contain"
+          style={scale ? { transform: `scale(${scale})` } : undefined}
+        />
+      </picture>
     </div>
   );
 
@@ -187,6 +210,8 @@ export function ConfirmedEventSupporters() {
                   logoUrl={supporter.logoUrl}
                   scale={supporter.scale}
                   url={supporter.url}
+                  logoSrcSet={supporter.logoSrcSet}
+                  logoAvifSrcSet={supporter.logoAvifSrcSet}
                   size={category.size}
                 />
               ))}

@@ -4,7 +4,12 @@ import { Button } from "@/components/ui/button";
 import { useLocation } from "wouter";
 import { Calendar, MapPin, ArrowRight } from "lucide-react";
 import { trackEvent } from "@/lib/analytics";
-import heroBg from "@assets/generated_images/hero-bg-2.png";
+import heroBg768Avif from "@assets/generated_images/hero-bg-2-768.avif";
+import heroBg1440Avif from "@assets/generated_images/hero-bg-2-1440.avif";
+import heroBg1920Avif from "@assets/generated_images/hero-bg-2-1920.avif";
+import heroBg768Webp from "@assets/generated_images/hero-bg-2-768.webp";
+import heroBg1440Webp from "@assets/generated_images/hero-bg-2-1440.webp";
+import heroBg1920Webp from "@assets/generated_images/hero-bg-2-1920.webp";
 import firstGenLogo from "@assets/generated_images/FGen.png";
 
 export function Hero() {
@@ -78,11 +83,28 @@ export function Hero() {
 
       {/* Background Image with Overlay */}
       <div className="absolute inset-0 z-0">
-        <img
-          src={heroBg}
-          alt="Philippine Renewable Energy Conference"
-          className="w-full h-full object-cover object-bottom opacity-30 mix-blend-overlay"
-        />
+        <picture>
+          <source
+            type="image/avif"
+            srcSet={`${heroBg768Avif} 768w, ${heroBg1440Avif} 1440w, ${heroBg1920Avif} 1920w`}
+            sizes="100vw"
+          />
+          <source
+            type="image/webp"
+            srcSet={`${heroBg768Webp} 768w, ${heroBg1440Webp} 1440w, ${heroBg1920Webp} 1920w`}
+            sizes="100vw"
+          />
+          <img
+            src={heroBg1440Webp}
+            srcSet={`${heroBg768Webp} 768w, ${heroBg1440Webp} 1440w, ${heroBg1920Webp} 1920w`}
+            sizes="100vw"
+            alt=""
+            width="1556"
+            height="1011"
+            fetchPriority="high"
+            className="w-full h-full object-cover object-bottom opacity-30 mix-blend-overlay"
+          />
+        </picture>
         <div className="absolute inset-0 bg-gradient-to-b from-dark-teal/80 via-dark-teal/60 to-dark-teal/95" />
         <div className="absolute inset-0 bg-[url('data:image/svg+xml,%3Csvg width=\'60\' height=\'103.92304845413263\' xmlns=\'http://www.w3.org/2000/svg\'%3E%3Cpath d=\'M30 103.92304845413263L0 86.60254037844386L0 51.96152422706631L30 34.64101615137755L60 51.96152422706631L60 86.60254037844386Z\' fill=\'none\' stroke=\'rgba(255,255,255,0.03)\' stroke-width=\'1\'/%3E%3Cpath d=\'M30 51.96152422706631L0 34.64101615137755L0 0L30 -17.32050807568877L60 0L60 34.64101615137755Z\' fill=\'none\' stroke=\'rgba(255,255,255,0.03)\' stroke-width=\'1\'/%3E%3C/svg%3E')] opacity-30 pointer-events-none" />
       </div>
