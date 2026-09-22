@@ -15,6 +15,10 @@ const artifactDir = path.resolve(
 );
 const publicDir = path.join(artifactDir, "dist", "public");
 const appShell = await readFile(path.join(publicDir, "index.html"), "utf8");
+const manifest = JSON.parse(
+  await readFile(path.join(publicDir, ".vite", "manifest.json"), "utf8"),
+);
+const productionAssetPaths = buildProductionAssetPaths(manifest);
 let routes = [];
 const vite = await createViteServer({
   configFile: path.join(artifactDir, "vite.config.ts"),
@@ -68,6 +72,8 @@ try {
     for (const [selector, value] of Object.entries(socialValues)) {
       html = replaceMetaContent(html, selector, value);
     }
+
+    html = replaceDevAssetPaths(html, productionAssetPaths, route);
 
     if (route !== "/") {
       html = html.replace(
@@ -131,6 +137,81 @@ function replaceMetaContent(html, selector, value) {
     pattern,
     `<meta ${selector} content="${escapeHtml(value)}" />`,
   );
+}
+
+function buildProductionAssetPaths(manifest) {
+  const assets = new Map();
+  const basePath = `/${(process.env.BASE_PATH ?? "/")
+    .replace(/^\/+|\/+$/g, "")}`;
+  const normalizedBasePath = basePath === "/" ? "" : basePath;
+
+  for (const [manifestKey, entry] of Object.entries(manifest)) {
+    if (!entry.file) {
+      continue;
+    }
+
+    const productionPath =
+      `${normalizedBasePath}/${entry.file.replace(/^\/+/, "")}`;
+
+    for (const source of [manifestKey, entry.src]) {
+      if (!source) {
+        continue;
+      }
+
+      const sourcePath = decodeAssetPath(source);
+      const marker = "assets/attached_assets/";
+      const markerIndex = sourcePath.indexOf(marker);
+
+      if (markerIndex !== -1) {
+        assets.set(
+          sourcePath.slice(markerIndex + marker.length),
+          productionPath,
+        );
+      }
+    }
+  }
+
+  return assets;
+}
+
+function replaceDevAssetPaths(html, assets, route) {
+  const missingAssets = new Set();
+  const updatedHtml = html.replace(
+    /\/@fs\/[^"'<>\s]*?\/assets\/attached_assets\/([^"'<>\s]+)/g,
+    (match, encodedAssetPath) => {
+      const assetPath = decodeAssetPath(encodedAssetPath);
+      const productionPath = assets.get(assetPath);
+
+      if (!productionPath) {
+        missingAssets.add(assetPath);
+        return match;
+      }
+
+      return productionPath;
+    },
+  );
+
+  for (const assetPath of missingAssets) {
+    console.warn(
+      `No production manifest entry for pre-rendered asset "${assetPath}" on ${route}`,
+    );
+  }
+
+  if (updatedHtml.includes("/@fs/")) {
+    throw new Error(
+      `Pre-rendered HTML for ${route} still contains development-only /@fs/ URLs`,
+    );
+  }
+
+  return updatedHtml;
+}
+
+function decodeAssetPath(value) {
+  try {
+    return decodeURIComponent(value);
+  } catch {
+    return value;
+  }
 }
 
 const contentTypes = {

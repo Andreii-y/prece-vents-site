@@ -1,0 +1,23 @@
+The images on the live site (prece-vents.ph) are not loading — they show broken image icons / alt text instead of the actual logos and photos. I've diagnosed the root cause and need you to fix it.
+
+ROOT CAUSE:
+In artifacts/prec-landing/scripts/prerender.mjs, the prerender step uses Vite's DEV-mode SSR module loader (createViteServer with middlewareMode: true, then vite.ssrLoadModule) to server-render each page into dist/public/index.html and the other route HTML files. In dev mode, Vite resolves image imports (e.g. `import firstGenLogo from "@assets/generated_images/FGen.png"`) to dev-only filesystem URLs like:
+  /@fs/home/runner/workspace/assets/attached_assets/generated_images/FGen.png
+
+Those dev-only /@fs/ paths get baked directly into the static HTML files written to dist/public/. They do NOT exist in production — only the actual client JS bundle correctly uses the real hashed production asset paths (e.g. /assets/FGen-DEpI37sU.png) from the normal `vite build` step. So every prerendered HTML page ships broken image src attributes, which is why images fail to load (or take forever, since the browser is trying and failing to reach nonexistent dev paths before anything can recover).
+
+WHAT TO DO:
+1. In artifacts/prec-landing/vite.config.ts, add `manifest: true` inside the `build` config object, so `vite build` also outputs dist/public/.vite/manifest.json (this maps original source asset paths to their hashed production filenames).
+
+2. In artifacts/prec-landing/scripts/prerender.mjs, after the Vite build has run and before/while the SSR render loop generates each page's HTML:
+   - Read dist/public/.vite/manifest.json.
+   - Build a lookup from each asset's source path (the `src` field in each manifest entry, with any leading "../" segments stripped) to its hashed output path (the `file` field, prefixed with "/").
+   - After generating each page's HTML string (the `html` variable in the per-route loop), before writing it to disk, run a regex replace that finds every occurrence of `/@fs/<anything>/assets/attached_assets/<rest-of-path>` in the HTML, decodes any URL-encoded characters in `<rest-of-path>`, looks it up in the manifest lookup map, and replaces it with the correct hashed `/assets/...` path. Leave the match unchanged if no mapping is found (log a warning instead so nothing silently breaks).
+
+3. Rebuild the project (`npm run build` or the equivalent pnpm filter command for prec-landing specifically — check if PORT and BASE_PATH env vars need to be set first, since vite.config.ts throws if they're missing).
+
+4. After the build finishes, open dist/public/index.html and confirm the <img> tags now reference /assets/<hash>.<ext> paths instead of /@fs/home/runner/workspace/... paths. Check a few other route HTML files too (e.g. dist/public/register/index.html, dist/public/previous-sponsors/index.html) to confirm the fix applied everywhere, not just the homepage.
+
+5. Deploy the fixed build.
+
+Please implement this fix, rebuild, and verify the /@fs/ paths are gone from the generated HTML before confirming it's done.
