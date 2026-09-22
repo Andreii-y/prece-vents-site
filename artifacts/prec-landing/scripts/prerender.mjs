@@ -15,14 +15,7 @@ const artifactDir = path.resolve(
 );
 const publicDir = path.join(artifactDir, "dist", "public");
 const appShell = await readFile(path.join(publicDir, "index.html"), "utf8");
-const routes = [
-  "/",
-  "/register",
-  "/previous-sponsors",
-  "/events-gallery",
-  "/pre-register-2027",
-];
-
+let routes = [];
 const vite = await createViteServer({
   configFile: path.join(artifactDir, "vite.config.ts"),
   appType: "custom",
@@ -30,9 +23,18 @@ const vite = await createViteServer({
 });
 
 try {
-  const { default: App } = await vite.ssrLoadModule("/src/App.tsx");
-  const { ROUTE_METADATA, SITE_NAME, SITE_URL, SOCIAL_IMAGE_URL } =
+  const { default: App, PUBLIC_ROUTE_PATHS } =
+    await vite.ssrLoadModule("/src/App.tsx");
+  const {
+    ROUTE_METADATA,
+    SITE_NAME,
+    SITE_URL,
+    SOCIAL_IMAGE_URL,
+  } =
     await vite.ssrLoadModule("/src/lib/seo.ts");
+  routes = [...PUBLIC_ROUTE_PATHS];
+
+  await validateSitemap(routes, SITE_URL);
 
   for (const route of routes) {
     const metadata = ROUTE_METADATA[route];
@@ -84,6 +86,32 @@ try {
   }
 } finally {
   await vite.close();
+}
+
+async function validateSitemap(routes, siteUrl) {
+  const sitemap = await readFile(
+    path.join(artifactDir, "public", "sitemap.xml"),
+    "utf8",
+  );
+  const sitemapPaths = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(
+    ([, location]) => new URL(location).pathname.replace(/\/$/, "") || "/",
+  );
+  const expectedPaths = routes.map((route) => route.replace(/\/$/, "") || "/");
+
+  if (
+    sitemapPaths.length !== expectedPaths.length ||
+    expectedPaths.some((route) => !sitemapPaths.includes(route))
+  ) {
+    throw new Error(
+      `public/sitemap.xml must contain exactly these public routes: ${expectedPaths.join(", ")}`,
+    );
+  }
+
+  for (const location of sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)) {
+    if (new URL(location[1]).origin !== new URL(siteUrl).origin) {
+      throw new Error(`Sitemap URL must use the canonical origin ${siteUrl}`);
+    }
+  }
 }
 
 function escapeHtml(value) {

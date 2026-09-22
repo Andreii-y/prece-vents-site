@@ -1,4 +1,5 @@
 import { useEffect } from "react";
+import type { ComponentType } from "react";
 import { ScrollToTop } from "@/components/ScrollToTop";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { Toaster } from "@/components/ui/toaster";
@@ -10,6 +11,19 @@ import PreviousSponsorsPage from "@/pages/PreviousSponsorsPage";
 import EventsGalleryPage from "@/pages/EventsGalleryPage";
 import PreRegister2027Page from "@/pages/PreRegister2027Page";
 import RegisterPage from "@/pages/RegisterPage";
+
+const PUBLIC_ROUTES: ReadonlyArray<{
+  path: string;
+  component: ComponentType;
+}> = [
+  { path: "/", component: Home },
+  { path: "/previous-sponsors", component: PreviousSponsorsPage },
+  { path: "/events-gallery", component: EventsGalleryPage },
+  { path: "/pre-register-2027", component: PreRegister2027Page },
+  { path: "/register", component: RegisterPage },
+];
+
+export const PUBLIC_ROUTE_PATHS = PUBLIC_ROUTES.map(({ path }) => path);
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -25,11 +39,9 @@ function Router() {
     <>
       <ScrollToTop />
       <Switch>
-        <Route path="/" component={Home} />
-        <Route path="/previous-sponsors" component={PreviousSponsorsPage} />
-        <Route path="/events-gallery" component={EventsGalleryPage} />
-        <Route path="/pre-register-2027" component={PreRegister2027Page} />
-        <Route path="/register" component={RegisterPage} />
+        {PUBLIC_ROUTES.map(({ path, component }) => (
+          <Route key={path} path={path} component={component} />
+        ))}
         <Route component={NotFound} />
       </Switch>
     </>

@@ -1,7 +1,24 @@
+import { useEffect } from "react";
 import { Card, CardContent } from '@/components/ui/card';
 import { AlertCircle } from 'lucide-react';
 
 export default function NotFound() {
+  useEffect(() => {
+    const robotsMeta = document.querySelector<HTMLMetaElement>(
+      'meta[name="robots"]',
+    );
+    const previousContent = robotsMeta?.content;
+
+    robotsMeta?.setAttribute("content", "noindex, nofollow");
+    document.title = "Page Not Found | Philippine Renewable Energy Conference";
+
+    return () => {
+      if (robotsMeta && previousContent) {
+        robotsMeta.content = previousContent;
+      }
+    };
+  }, []);
+
   return (
     <div className="min-h-screen w-full flex items-center justify-center bg-gray-50">
       <Card className="w-full max-w-md mx-4">
@@ -14,7 +31,7 @@ export default function NotFound() {
           </div>
 
           <p className="mt-4 text-sm text-gray-600">
-            Did you forget to add the page to the router?
+            The page you requested does not exist.
           </p>
         </CardContent>
       </Card>

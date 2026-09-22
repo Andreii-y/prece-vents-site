@@ -1,2 +1,3 @@
 User-agent: *
 Allow: /
+Sitemap: https://prece-vents.ph/sitemap.xml
