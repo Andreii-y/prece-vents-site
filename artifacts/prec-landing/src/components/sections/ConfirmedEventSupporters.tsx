@@ -40,114 +40,46 @@ interface Supporter {
 interface SupporterCategory {
   title: string;
   supporters: Supporter[];
-  size?: "default" | "large";
+  size?: "default" | "large" ;
 }
-
-const supporters: Supporter[] = [
+const partners: Supporter[] = [
   { name: "PHILRECA", logoUrl: philreca, url: "https://web.philreca.org/", scale: 1.3 },
   { name: "IEMOP", logoUrl: iemop, url: "https://www.iemop.ph/", scale: 1.1 },
   { name: "CCI France Philippines", logoUrl: cci, url: "https://ccifrance-philippines.org/", scale: 1.3 },
-  { name: "PropTech Consortium of the Philippines", logoUrl: proptech, url: "https://www.proptech.ph/", scale: 1.2 },
-  { name: "Jollibee Group", logoUrl: jollibeegroup, url: "https://www.jollibeegroup.com/", scale: 1.25 },
-  { name: "Asia Brewery", logoUrl: asiab, url: "https://asiabrewery.com", scale: 1.6 },
-  {
-    name: "Aflow",
-    logoUrl: aflow,
-    url: "https://www.flowdigital.com/en/locations/philippines/ml1",
-  },
-  {
-    name: "Beeinfotech",
-    logoUrl: beeif,
-    url: "https://www.beeinfotech.ph",
-    scale: 2.4,
-  },
   { name: "FESSIA", logoUrl: fessia, url: "https://fessia.org/" },
-  { name: "DataOne", logoUrl: dataone, url: "https://www.data1asia.com" },
-  { name: "Fluence", logoUrl: fluence, url: "https://fluenceenergy.com" },
-  { name: "GAC", logoUrl: gac, url: "https://www.gac.com/philippines" },
-  {
-    name: "JM ProFreeze",
-    logoUrl: jmprof,
-    url: "https://www.jmprofreeze.com.ph",
-  },
-  {
-    name: "LAC",
-    logoUrl: lac,
-    url: "https://www.leonieagricorp.com",
-    scale: 1.8,
-  },
-  {
-    name: "Megaworld",
-    logoUrl: megaworld,
-    url: "https://www.megaworldcorp.com",
-  },
-  {
-    name: "Pacific",
-    logoUrl: pacific,
-    url: "https://pacificsynergyfb.com",
-    scale: 1.2,
-  },
-  { name: "RFM", logoUrl: rfm, url: "https://www.rfmfoods.com/Home.aspx" },
-  {
-    name: "Rockwell",
-    logoUrl: rockwell,
-    url: "https://e-rockwell.com",
-    scale: 1.5,
-  },
-  {
-    name: "Trees",
-    logoUrl: trees,
-    url: "https://trees-kaltimex.com.ph",
-    scale: 1.2,
-  },
+  { name: "PropTech Consortium of the Philippines", logoUrl: proptech, url: "https://www.proptech.ph/", scale: 1.2 },
+  { name: "Keepital", logoUrl: keepital, url: "https://keepital.com", scale: 1.4 },
+  { name: "Philippine Infrastructure & Construction Club", logoUrl: picc, url: "https://picc.com.ph/", scale: 1.3 },
+];
+
+
+const supporters: Supporter[] = [
+  { name: "Jollibee Group", logoUrl: jollibeegroup, url: "https://www.jollibeegroup.com/", scale: 1.25 },
+  { name: "San Miguel Foods", logoUrl: smfi, url: "https://www.sanmiguelfoods.com/", scale: 1.2 },
+  { name: "Megaworld", logoUrl: megaworld, url: "https://www.megaworldcorp.com" },
+  { name: "Rockwell", logoUrl: rockwell, url: "https://e-rockwell.com", scale: 1.5 },
   { name: "URC", logoUrl: urc, url: "https://www.urc.com.ph", scale: 1.7 },
-  {
-    name: "WalterMart",
-    logoUrl: waltermart,
-    url: "https://www.waltermartdelivery.com.ph",
-  },
+  { name: "Asia Brewery", logoUrl: asiab, url: "https://asiabrewery.com", scale: 1.6 },
+  { name: "RFM", logoUrl: rfm, url: "https://www.rfmfoods.com/Home.aspx" },
   {
     name: "Marco Polo",
     logoUrl: marcopolo,
     url: "https://www.marcopolohotels.com/en/marco-polo-ortigas-manila",
   },
-  {
-    name: "Nikkoshi",
-    logoUrl: nikkoshi,
-    url: "https://nikkoshi.com.ph",
-    scale: 1.2,
-  },
-  {
-    name: "Package World",
-    logoUrl: packageworld,
-    url: "https://www.packageworldinc.com",
-    scale: 1.2,
-  },
+  { name: "WalterMart", logoUrl: waltermart, url: "https://www.waltermartdelivery.com.ph" },
+  { name: "Fluence", logoUrl: fluence, url: "https://fluenceenergy.com" },
+  { name: "GAC", logoUrl: gac, url: "https://www.gac.com/philippines" },
+  { name: "Aflow", logoUrl: aflow, url: "https://www.flowdigital.com/en/locations/philippines/ml1" },
+  { name: "Beeinfotech", logoUrl: beeif, url: "https://www.beeinfotech.ph", scale: 2.4 },
+  { name: "DataOne", logoUrl: dataone, url: "https://www.data1asia.com" },
+  { name: "JM ProFreeze", logoUrl: jmprof, url: "https://www.jmprofreeze.com.ph" },
+  { name: "LAC", logoUrl: lac, url: "https://www.leonieagricorp.com", scale: 1.8 },
+  { name: "Pacific", logoUrl: pacific, url: "https://pacificsynergyfb.com", scale: 1.2 },
+  { name: "Trees", logoUrl: trees, url: "https://trees-kaltimex.com.ph", scale: 1.2 },
+  { name: "Nikkoshi", logoUrl: nikkoshi, url: "https://nikkoshi.com.ph", scale: 1.2 },
+  { name: "Package World", logoUrl: packageworld, url: "https://www.packageworldinc.com", scale: 1.2 },
   { name: "SMYPC", logoUrl: smypc, url: "https://smypc.com" },
-  {
-    name: "Keepital",
-    logoUrl: keepital,
-    url: "https://keepital.com",
-    scale: 1.4,
-  },
-  {
-    name: "Philippine Infrastructure & Construction Club",
-    logoUrl: picc,
-    url: "https://picc.com.ph/",
-    scale: 1.3,
-  },
-  {
-    name: "San Miguel Foods",
-    logoUrl: smfi,
-    url: "https://www.sanmiguelfoods.com/",
-    scale: 1.2,
-  },
-  {
-    name: "Upgrade Energy Philippines",
-    logoUrl: ugep,
-    url: "https://ugep-energy.com/",
-    scale: 1.1,
-  },
+  { name: "Upgrade Energy Philippines", logoUrl: ugep, url: "https://ugep-energy.com/", scale: 1.1 },
 ];
 
 const mediaPartners: Supporter[] = [
@@ -159,7 +91,8 @@ const mediaPartners: Supporter[] = [
 ];
 
 const supporterCategories: SupporterCategory[] = [
-  { title: "Official Event Partners & Supporters", supporters },
+  { title: "Official Event Partners", supporters: partners },
+  { title: "Official Event Supporters", supporters },
   { title: "Media Partner", supporters: mediaPartners, size: "large" },
 ];
 
@@ -207,7 +140,7 @@ function LogoCard({
 
 export function ConfirmedEventSupporters() {
   return (
-    <section id="supporters" className="py-24 bg-background">
+    <section id="supporters" className="pt-12 pb-24 bg-background">
       <div className="container mx-auto px-4 md:px-6">
         <div className="text-center max-w-3xl mx-auto mb-16">
           <motion.div
@@ -223,9 +156,9 @@ export function ConfirmedEventSupporters() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ delay: 0.1 }}
-            className="text-3xl md:text-5xl font-display font-bold text-foreground mb-6"
+            className="text-3xl md:text-5xl font-display font-semibold text-foreground mb-6"
           >
-            Official Event Partners & Supporters
+            Official Event Partners
           </motion.h2>
         </div>
 
@@ -236,7 +169,7 @@ export function ConfirmedEventSupporters() {
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                className="text-2xl md:text-3xl font-display font-semibold text-foreground text-center mb-8"
+                className="text-2xl md:text-5xl font-display font-semibold text-foreground text-center mb-8"
               >
                 {category.title}
               </motion.h3>

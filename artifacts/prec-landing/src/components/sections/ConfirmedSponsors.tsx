@@ -19,83 +19,89 @@ interface Sponsor {
   scale?: number;
 }
 
-const energySponsors: Sponsor[] = [
-  {
-    name: "First Gen",
-    logoUrl: firstgen,
-    url: "https://www.firstgen.com.ph",
-    scale: 1.2,
-  },
-];
+// First Gen keeps its own top spot (large card)
+const firstGenSponsor: Sponsor = {
+  name: "First Gen",
+  logoUrl: firstgen,
+  url: "https://www.firstgen.com.ph",
+  scale: 1.2,
+};
 
-const platinumSponsors: Sponsor[] = [
-  {
-    name: "Berde Renewables",
-    logoUrl: berde,
-    url: "https://berderenewables.com",
-    scale: 1.2,
-  },
-  {
-    name: "San Miguel Global Power",
-    logoUrl: smgp,
-    url: "https://www.smcglobalpower.com.ph/?p=1",
-  },
-  {
-    name: "Huawei",
-    logoUrl: huawei,
-    url: "https://www.huawei.com/en/",
-    scale: 1.2,
-  },
-];
-
-const otherSponsors: Sponsor[] = [
-  {
-    name: "The Lantau Group",
-    logoUrl: tlg,
-    url: "https://www.lantaugroup.com",
-    scale: 1.1,
-  },
-  {
-    name: "Buskowitz Energy",
-    logoUrl: busko,
-    url: "https://www.buskowitz.com",
-    scale: 1.3,
-  },
-  {
-    name: "ZNShine Solar",
-    logoUrl: znshine,
-    url: "https://www.znshinesolar.com",
-    scale: 1.1,
-  },
-  {
-    name: "Jinko Solar",
-    logoUrl: jinko,
-    url: "https://www.jinkessolar.com/",
-    scale: 1.8,
-  },
-  {
-    name: "GEOINNOVATIVE",
-    logoUrl: geo,
-    url: "https://www.geoinnovative.com/",
-    scale: 1.6,
-  },
-  {
-    name: "ALSONS POWER GROUP",
-    logoUrl: alson,
-    url: "https://alsonspower.com/",
-    scale: 1.3,
-  },
-  {
-    name: "FDC Retail Electricity Sales Corporation",
-    logoUrl: fdcre,
-    url: "https://fdcutilities.com/core-business/retail-electricity-supply/",
-    scale: 2.3 },
-  {
-    name: "FDC Green Energy Corp.",
-    logoUrl: fdcge,
-    url: "https://fdcutilities.com/",
-    scale: 1.6,
-  },
+// Sponsors, laid out row by row
+const sponsorRows: Sponsor[][] = [
+  [
+    {
+      name: "Berde Renewables",
+      logoUrl: berde,
+      url: "https://berderenewables.com",
+      scale: 1.2,
+    },
+    {
+      name: "San Miguel Global Power",
+      logoUrl: smgp,
+      url: "https://www.smcglobalpower.com.ph/?p=1",
+    },
+    {
+      name: "Huawei",
+      logoUrl: huawei,
+      url: "https://www.huawei.com/en/",
+      scale: 1.2,
+    },
+  ],
+  [
+    {
+      name: "Buskowitz Energy",
+      logoUrl: busko,
+      url: "https://www.buskowitz.com",
+      scale: 1.3,
+    },
+    {
+      name: "ZNShine Solar",
+      logoUrl: znshine,
+      url: "https://www.znshinesolar.com",
+      scale: 1.1,
+    },
+    {
+      name: "Jinko Solar",
+      logoUrl: jinko,
+      url: "https://www.jinkessolar.com/",
+      scale: 1.8,
+    },
+  ],
+  [
+    {
+      name: "The Lantau Group",
+      logoUrl: tlg,
+      url: "https://www.lantaugroup.com",
+      scale: 1.1,
+    },
+    {
+      name: "GEOINNOVATIVE",
+      logoUrl: geo,
+      url: "https://www.geoinnovative.com/",
+      scale: 1.6,
+    },
+    {
+      name: "ALSONS POWER GROUP",
+      logoUrl: alson,
+      url: "https://alsonspower.com/",
+      scale: 1.3,
+    },
+  ],
+  [
+    {
+      name: "FDC Retail Electricity Sales Corporation",
+      logoUrl: fdcre,
+      url: "https://fdcutilities.com/core-business/retail-electricity-supply/",
+      scale: 2.3,
+    },
+    {
+      name: "FDC Green Energy Corp.",
+      logoUrl: fdcge,
+      url: "https://fdcutilities.com/",
+      scale: 1.6,
+    },
+  ],
 ];
 
 function LogoCard({
@@ -138,47 +144,9 @@ function LogoCard({
   );
 }
 
-function SponsorTier({
-  label,
-  sponsors,
-  delay,
-  size = "default",
-}: {
-  label: string;
-  sponsors: Sponsor[];
-  delay: number;
-  size?: "default" | "large";
-}) {
-  return (
-    <motion.div
-      initial={{ opacity: 0, y: 20 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true }}
-      transition={{ delay }}
-      className="mb-12"
-    >
-      <p className="text-center text-sm md:text-base font-semibold tracking-wide uppercase text-muted-foreground mb-6">
-        {label}
-      </p>
-      <div className="flex flex-wrap justify-center gap-3 sm:gap-4 md:gap-6 max-w-5xl mx-auto">
-        {sponsors.map((sponsor) => (
-          <LogoCard
-            key={sponsor.logoUrl}
-            name={sponsor.name}
-            logoUrl={sponsor.logoUrl}
-            url={sponsor.url}
-            scale={sponsor.scale}
-            size={size}
-          />
-        ))}
-      </div>
-    </motion.div>
-  );
-}
-
 export function ConfirmedSponsors() {
   return (
-    <section id="confirmed-sponsors" className="py-24 bg-background">
+    <section id="confirmed-sponsors" className="pt-24 pb-0 bg-background">
       <div className="container mx-auto px-4 md:px-6">
         <div className="text-center max-w-3xl mx-auto mb-16">
           <motion.div
@@ -194,23 +162,44 @@ export function ConfirmedSponsors() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ delay: 0.1 }}
-            className="text-3xl md:text-5xl font-display font-bold text-foreground mb-6"
+            className="text-3xl md:text-5xl font-display font-semibold text-foreground mb-6"
           >
             Confirmed Sponsors
           </motion.h2>
         </div>
-        <SponsorTier
-          label="Energy Sponsor"
-          sponsors={energySponsors}
-          delay={0.15}
-          size="large"
-        />
-        <SponsorTier
-          label="Platinum Sponsor"
-          sponsors={platinumSponsors}
-          delay={0.2}
-        />
-        <SponsorTier label="Sponsors" sponsors={otherSponsors} delay={0.25} />
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ delay: 0.15 }}
+          className="flex flex-col items-center gap-3 sm:gap-4 md:gap-6"
+        >
+          <div className="mb-4 md:mb-6">
+            <LogoCard
+              name={firstGenSponsor.name}
+              logoUrl={firstGenSponsor.logoUrl}
+              url={firstGenSponsor.url}
+              scale={firstGenSponsor.scale}
+              size="large"
+            />
+          </div>
+          {sponsorRows.map((row, rowIndex) => (
+            <div
+              key={rowIndex}
+              className="flex flex-wrap justify-center gap-3 sm:gap-4 md:gap-6"
+            >
+              {row.map((sponsor) => (
+                <LogoCard
+                  key={sponsor.logoUrl}
+                  name={sponsor.name}
+                  logoUrl={sponsor.logoUrl}
+                  url={sponsor.url}
+                  scale={sponsor.scale}
+                />
+              ))}
+            </div>
+          ))}
+        </motion.div>
       </div>
     </section>
   );

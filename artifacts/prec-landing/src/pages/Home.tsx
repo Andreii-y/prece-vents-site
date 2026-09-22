@@ -18,6 +18,7 @@ import { Speakers } from "@/components/sections/Speakers";
 import { PastEvents } from "@/components/sections/PastEvents";
 import { ExperienceMore } from "@/components/sections/ExperienceMore";
 import { StrongCta } from "@/components/sections/StrongCta";
+import { MessagePhilreca } from "@/components/sections/MessagePhilreca";
 
 export default function Home() {
   useEffect(() => {
@@ -49,6 +50,7 @@ export default function Home() {
 
         <ConfirmedSponsors />
         <ConfirmedEventSupporters />
+        <MessagePhilreca />
 
         <EventHighlights />
         <PreRegistrationTeaser />
