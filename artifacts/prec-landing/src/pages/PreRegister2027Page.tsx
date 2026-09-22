@@ -5,6 +5,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import * as z from "zod";
 import { CheckCircle2 } from "lucide-react";
 import { StandalonePageLayout } from "@/components/layout/StandalonePageLayout";
+import { ROUTE_METADATA } from "@/lib/seo";
 import {
   Form,
   FormControl,
@@ -88,7 +89,7 @@ export default function PreRegister2027Page() {
   };
 
   return (
-    <StandalonePageLayout title="Pre-Register for 2027 — PhREC">
+    <StandalonePageLayout metadata={ROUTE_METADATA["/pre-register-2027"]}>
       <section className="py-20 bg-muted/30 min-h-[calc(100vh-5rem)]">
         <div className="container mx-auto px-4 md:px-6">
           <motion.div

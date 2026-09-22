@@ -19,9 +19,12 @@ import { PastEvents } from "@/components/sections/PastEvents";
 import { ExperienceMore } from "@/components/sections/ExperienceMore";
 import { StrongCta } from "@/components/sections/StrongCta";
 import { MessagePhilreca } from "@/components/sections/MessagePhilreca";
+import { applyRouteMetadata, ROUTE_METADATA } from "@/lib/seo";
 
 export default function Home() {
   useEffect(() => {
+    applyRouteMetadata(ROUTE_METADATA["/"]);
+
     const scrollTarget = new URLSearchParams(window.location.search).get(
       "scroll",
     );

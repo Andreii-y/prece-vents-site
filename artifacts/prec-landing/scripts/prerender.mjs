@@ -31,13 +31,48 @@ const vite = await createViteServer({
 
 try {
   const { default: App } = await vite.ssrLoadModule("/src/App.tsx");
+  const { ROUTE_METADATA, SITE_NAME, SITE_URL, SOCIAL_IMAGE_URL } =
+    await vite.ssrLoadModule("/src/lib/seo.ts");
 
   for (const route of routes) {
+    const metadata = ROUTE_METADATA[route];
+    const canonicalUrl = new URL(metadata.path, SITE_URL).toString();
     const appHtml = renderToString(React.createElement(App, { ssrPath: route }));
-    const html = appShell.replace(
-      '<div id="root"></div>',
-      `<div id="root">${appHtml}</div>`,
-    );
+    let html = appShell
+      .replace(/<title>[\s\S]*?<\/title>/, `<title>${escapeHtml(metadata.title)}</title>`)
+      .replace(
+        /<meta\s+name="description"\s+content="[^"]*"\s*\/>/,
+        `<meta name="description" content="${escapeHtml(metadata.description)}" />`,
+      )
+      .replace(
+        /<link rel="canonical" href="[^"]*"\s*\/>/,
+        `<link rel="canonical" href="${canonicalUrl}" />`,
+      )
+      .replace('<div id="root"></div>', `<div id="root">${appHtml}</div>`);
+
+    const socialValues = {
+      'property="og:url"': canonicalUrl,
+      'property="og:title"': metadata.title,
+      'property="og:description"': metadata.description,
+      'property="og:image"': SOCIAL_IMAGE_URL,
+      'property="og:site_name"': SITE_NAME,
+      'property="og:locale"': "en_PH",
+      'name="twitter:url"': canonicalUrl,
+      'name="twitter:title"': metadata.title,
+      'name="twitter:description"': metadata.description,
+      'name="twitter:image"': SOCIAL_IMAGE_URL,
+    };
+
+    for (const [selector, value] of Object.entries(socialValues)) {
+      html = replaceMetaContent(html, selector, value);
+    }
+
+    if (route !== "/") {
+      html = html.replace(
+        /\s*<!-- Structured Data -->\s*<script type="application\/ld\+json">[\s\S]*?<\/script>/,
+        "",
+      );
+    }
     const outputPath =
       route === "/"
         ? path.join(publicDir, "index.html")
@@ -49,6 +84,25 @@ try {
   }
 } finally {
   await vite.close();
+}
+
+function escapeHtml(value) {
+  return value
+    .replaceAll("&", "&amp;")
+    .replaceAll('"', "&quot;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;");
+}
+
+function replaceMetaContent(html, selector, value) {
+  const escapedSelector = selector.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const pattern = new RegExp(
+    `<meta\\s+${escapedSelector}\\s+content="[^"]*"\\s*\\/>`,
+  );
+  return html.replace(
+    pattern,
+    `<meta ${selector} content="${escapeHtml(value)}" />`,
+  );
 }
 
 const contentTypes = {
