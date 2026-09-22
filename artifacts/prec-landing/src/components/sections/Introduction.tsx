@@ -48,11 +48,11 @@ export function Introduction() {
         >
           {/* Title - Left */}
           <div className="lg:w-1/3">
-            <h3 className="text-left text-2xl md:text-3xl font-display font-bold text-[#3D7A8C] leading-tight">
+            <h2 className="text-left text-2xl md:text-3xl font-display font-bold text-[#3D7A8C] leading-tight">
               Em
               <span className="text-[#4CAF50]">POWER</span>
               ing the Philippines Through Sustainable &amp; Reliable Power
-            </h3>
+            </h2>
           </div>
 
           {/* Divider */}
