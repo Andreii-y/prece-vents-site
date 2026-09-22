@@ -9,6 +9,7 @@ const router: IRouter = Router();
 const preRegistrationSchema = z.object({
   full_name: z.string().trim().min(2),
   email: z.string().trim().email(),
+  mobile_number: z.string().trim().min(1),
   registrant_type: z.enum(["speaker", "sponsor", "exhibitor", "delegate"]),
 });
 
@@ -85,6 +86,7 @@ router.post("/preregister-2027", async (req, res): Promise<void> => {
             <table cellpadding="8" style="border-collapse:collapse;font-family:sans-serif;font-size:14px;">
               <tr><td><strong>Full Name</strong></td><td>${escapeHtml(inserted.full_name)}</td></tr>
               <tr><td><strong>Email Address</strong></td><td>${escapeHtml(inserted.email)}</td></tr>
+              <tr><td><strong>Mobile Number</strong></td><td>${escapeHtml(inserted.mobile_number ?? "—")}</td></tr>
               <tr><td><strong>Interested As</strong></td><td style="text-transform:capitalize">${escapeHtml(inserted.registrant_type)}</td></tr>
               <tr><td><strong>Submitted At</strong></td><td>${inserted.created_at.toISOString()}</td></tr>
             </table>

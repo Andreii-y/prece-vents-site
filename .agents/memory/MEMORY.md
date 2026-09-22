@@ -1,2 +1,3 @@
 - [Event video compatibility](event-video-compatibility.md) — Event Highlights now uses a responsive YouTube embed for the hosted recap video.
 - [API code generation limitation](api-codegen-limitation.md) — Orval is currently incompatible with this workspace runtime; preserve coordinated manual contract edits.
+- [2027 mobile-number compatibility](preregistration-mobile-compatibility.md) — Historical pre-registrations may lack mobile numbers; all new submissions require one.

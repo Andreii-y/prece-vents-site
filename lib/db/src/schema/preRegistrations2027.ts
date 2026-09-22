@@ -6,6 +6,7 @@ export const preRegistrations2027Table = pgTable("pre_registrations_2027", {
   id: serial("id").primaryKey(),
   full_name: text("full_name").notNull(),
   email: text("email").notNull().unique(),
+  mobile_number: text("mobile_number"),
   registrant_type: text("registrant_type").notNull(),
   created_at: timestamp("created_at", { withTimezone: true })
     .notNull()

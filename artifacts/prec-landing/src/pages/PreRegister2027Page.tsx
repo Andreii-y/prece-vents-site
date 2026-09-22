@@ -27,6 +27,7 @@ import { trackEvent } from "@/lib/analytics";
 const formSchema = z.object({
   full_name: z.string().trim().min(2, "Please enter your full name"),
   email: z.string().trim().email("Please enter a valid email address"),
+  mobile_number: z.string().trim().min(1, "Please enter your mobile number"),
   registrant_type: z.enum(["speaker", "sponsor", "exhibitor", "delegate"], {
     required_error: "Please select how you are interested in participating",
   }),
@@ -44,6 +45,7 @@ export default function PreRegister2027Page() {
     defaultValues: {
       full_name: "",
       email: "",
+      mobile_number: "",
       registrant_type: undefined,
     },
   });
@@ -167,6 +169,27 @@ export default function PreRegister2027Page() {
                               type="email"
                               autoComplete="email"
                               placeholder="you@company.com"
+                              className="h-11"
+                            />
+                          </FormControl>
+                          <FormMessage />
+                        </FormItem>
+                      )}
+                    />
+
+                    <FormField
+                      control={form.control}
+                      name="mobile_number"
+                      render={({ field }) => (
+                        <FormItem>
+                          <FormLabel>Mobile Number *</FormLabel>
+                          <FormControl>
+                            <Input
+                              {...field}
+                              type="tel"
+                              inputMode="tel"
+                              autoComplete="tel"
+                              placeholder="+63 912 345 6789 or international number"
                               className="h-11"
                             />
                           </FormControl>
