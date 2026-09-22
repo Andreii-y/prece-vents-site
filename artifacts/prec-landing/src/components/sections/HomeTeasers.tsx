@@ -123,7 +123,7 @@ export function EventsGalleryTeaser() {
         </div>
 
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-5xl mx-auto">
-          {galleryImages.slice(0, 4).map((image, index) => (
+          {galleryImages.slice(0, 4).map((image) => (
             <div
               key={image.url}
               className="aspect-[4/3] rounded-xl overflow-hidden border border-border bg-white shadow-sm"
@@ -132,7 +132,7 @@ export function EventsGalleryTeaser() {
                 src={image.url}
                 srcSet={image.srcSet}
                 sizes="(min-width: 768px) 238px, calc(50vw - 24px)"
-                alt={`Past event preview ${index + 1}`}
+                alt={image.alt}
                 width="960"
                 height="720"
                 loading="lazy"
