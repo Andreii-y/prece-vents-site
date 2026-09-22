@@ -12,9 +12,9 @@ export function Introduction() {
           viewport={{ once: true, margin: "-80px" }}
           className="mb-14 rounded-2xl border border-[#3D7A8C]/20 bg-[#3D7A8C]/5 p-6 md:p-10"
         >
-          <h3 className="text-2xl md:text-3xl font-display font-bold text-[#3D7A8C]">
+          <h2 className="text-2xl md:text-3xl font-display font-bold text-[#3D7A8C]">
             Be Part of the Country's Leading Energy Event
-          </h3>
+          </h2>
           <p className="mt-5 text-base leading-8 text-muted-foreground">
             Be part of the 4th Philippine Renewable Energy Conference &amp;
             Exhibition 2026—the country&apos;s leading renewable energy event,
@@ -48,11 +48,11 @@ export function Introduction() {
         >
           {/* Title - Left */}
           <div className="lg:w-1/3">
-            <h2 className="text-left text-2xl md:text-3xl font-display font-bold text-[#3D7A8C] leading-tight">
+            <h3 className="text-left text-2xl md:text-3xl font-display font-bold text-[#3D7A8C] leading-tight">
               Em
               <span className="text-[#4CAF50]">POWER</span>
               ing the Philippines Through Sustainable &amp; Reliable Power
-            </h2>
+            </h3>
           </div>
 
           {/* Divider */}
