@@ -102,6 +102,7 @@ export function Hero() {
             width="1556"
             height="1011"
             fetchPriority="high"
+            decoding="async"
             className="w-full h-full object-cover object-bottom opacity-30 mix-blend-overlay"
           />
         </picture>
@@ -138,6 +139,10 @@ export function Hero() {
             <img
               src={firstGenLogo}
               alt="First Gen"
+              width="3078"
+              height="1043"
+              fetchPriority="high"
+              decoding="async"
               className="h-60 sm:h-68 w-auto object-contain"
             />
           </motion.div>

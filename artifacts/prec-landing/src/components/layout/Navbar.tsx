@@ -66,6 +66,10 @@ export function Navbar() {
           <img
             src={Logo}
             alt="e-vents logo"
+            width="32"
+            height="32"
+            fetchPriority="high"
+            decoding="async"
             className="w-8 h-8 object-contain brightness-0 invert"
           />
           <span className="font-display font-bold text-xl tracking-tight text-white">

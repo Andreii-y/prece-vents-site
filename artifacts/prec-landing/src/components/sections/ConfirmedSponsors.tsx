@@ -123,7 +123,10 @@ function LogoCard({
       <img
         src={logoUrl}
         alt={name}
+        width={size === "large" ? 320 : 176}
+        height={size === "large" ? 192 : 112}
         loading="lazy"
+        decoding="async"
         className="max-h-full max-w-full object-contain"
         style={scale ? { transform: `scale(${scale})` } : undefined}
       />

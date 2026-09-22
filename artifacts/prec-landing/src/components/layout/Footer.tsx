@@ -32,6 +32,10 @@ export function Footer() {
               <img
                 src={Logo}
                 alt="e-vents logo"
+                width="32"
+                height="32"
+                loading="lazy"
+                decoding="async"
                 className="w-8 h-8 object-contain brightness-0 invert"
               />
               <div className="font-display font-bold text-xl tracking-tight">

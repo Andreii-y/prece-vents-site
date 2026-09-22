@@ -79,7 +79,10 @@ export function PreviousSponsorsTeaser() {
               <img
                 src={sponsor.logoUrl}
                 alt={sponsor.name}
+                width="144"
+                height="96"
                 loading="lazy"
+                decoding="async"
                 className="max-h-full max-w-full object-contain"
               />
             </div>

@@ -8,7 +8,15 @@ export function MessageSenator() {
       <div className="container mx-auto px-4 md:px-6 max-w-6xl">
         {/* Header Title & Logo Accent */}
         <div className="text-center mb-10 flex flex-col items-center">
-          <img src={winLogo} alt="" className="w-20 h-20 object-contain mb-3" />
+          <img
+            src={winLogo}
+            alt=""
+            width="120"
+            height="120"
+            loading="lazy"
+            decoding="async"
+            className="w-20 h-20 object-contain mb-3"
+          />
           <p className="text-xs md:text-sm font-semibold tracking-widest uppercase text-white/80 mb-1">
             A Message from the Office of the Senator
           </p>
@@ -27,6 +35,10 @@ export function MessageSenator() {
             <img
               src={senatorPhoto}
               alt="Senator Win Gatchalian"
+              width="1020"
+              height="1320"
+              loading="lazy"
+              decoding="async"
               className="w-full h-full object-cover"
             />
           </div>

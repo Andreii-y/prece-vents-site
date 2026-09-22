@@ -148,8 +148,11 @@ export function Speakers() {
                   <img
                     src={speaker.image}
                     alt={speaker.name}
+                    width="400"
+                    height="400"
                     className="w-full h-full object-contain transition-transform duration-700 group-hover:scale-105"
                     loading="lazy"
+                    decoding="async"
                   />
                 ) : (
                   <div className="w-full aspect-square flex flex-col items-center justify-center text-slate-400">

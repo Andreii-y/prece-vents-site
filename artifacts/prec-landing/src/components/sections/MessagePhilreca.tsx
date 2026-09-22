@@ -34,7 +34,10 @@ export function MessagePhilreca() {
             <img
               src={philrecaLetter}
               alt="Message of Support from the Philippine Rural Electric Cooperatives Association, Inc. (PHILRECA) for the 4th Philippine Renewable Energy Conference & Exhibition 2026, on 28-29 October 2026 at City of Dreams Manila, Manila, Philippines."
+              width="822"
+              height="1060"
               loading="lazy"
+              decoding="async"
               className="w-full h-auto object-contain"
             />
           </div>

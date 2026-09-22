@@ -485,7 +485,10 @@ export function LogoCard({
       <img
         src={logoUrl}
         alt={name}
+        width={size === "large" ? 320 : 128}
+        height={size === "large" ? 192 : 80}
         loading="lazy"
+        decoding="async"
         className="max-h-full max-w-full object-contain"
       />
     </div>

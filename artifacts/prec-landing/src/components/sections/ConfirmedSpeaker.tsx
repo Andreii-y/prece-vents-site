@@ -36,6 +36,10 @@ export function ConfirmedSpeaker() {
             <img
               src={philipRoxas}
               alt="Philip Roxas, Commercial Director at Berde Renewables"
+              width="660"
+              height="990"
+              loading="lazy"
+              decoding="async"
               className="w-full aspect-[2/3] object-cover rounded-xl"
             />
           </div>
