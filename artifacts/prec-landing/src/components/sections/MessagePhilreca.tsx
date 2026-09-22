@@ -33,7 +33,7 @@ export function MessagePhilreca() {
           <div className="block w-full sm:w-4/5 md:w-3/5 lg:w-1/2 rounded-sm overflow-hidden shadow-2xl bg-white">
             <img
               src={philrecaLetter}
-              alt="Message of Support from the Philippine Rural Electric Cooperatives Association, Inc. (PHILRECA) for the 4th Philippine Renewable Energy Conference & Exhibition 2026, on 28-29 October 2026 at the City of Dreams Manila."
+              alt="Message of Support from the Philippine Rural Electric Cooperatives Association, Inc. (PHILRECA) for the 4th Philippine Renewable Energy Conference & Exhibition 2026, on 28-29 October 2026 at City of Dreams Manila, Manila, Philippines."
               loading="lazy"
               className="w-full h-auto object-contain"
             />
