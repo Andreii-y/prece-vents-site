@@ -1,10 +1,5 @@
 import { motion } from "framer-motion";
 
-const galleryAssets = import.meta.glob<string>(
-  "@assets/generated_images/gallery/*-{480,960}.webp",
-  { eager: true, query: "?url", import: "default" },
-);
-
 interface GalleryImage {
   url: string;
   srcSet: string;
@@ -176,27 +171,10 @@ const galleryImageDetails = [
   },
 ];
 
-function getGalleryAsset(filenameDouble: string, filenameSingle: string) {
-  const entry = Object.entries(galleryAssets).find(
-    ([path]) =>
-      path.endsWith(`/${filenameDouble}`) ||
-      path.endsWith(`/${filenameSingle}`),
-  );
-
-  return entry ? entry[1] : "";
-}
-
 export const galleryImages: GalleryImage[] = galleryImageDetails.map(
   ({ number, alt }) => {
-    // Checks both gall1-480.webp and gal1-480.webp to guarantee a match
-    const small = getGalleryAsset(
-      `gall${number}-480.webp`,
-      `gal${number}-480.webp`,
-    );
-    const large = getGalleryAsset(
-      `gall${number}-960.webp`,
-      `gal${number}-960.webp`,
-    );
+    const small = `/generated_images/gallery/gall${number}-480.webp`;
+    const large = `/generated_images/gallery/gall${number}-960.webp`;
 
     return {
       url: large,
