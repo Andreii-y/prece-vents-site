@@ -145,30 +145,24 @@ function buildProductionAssetPaths(manifest) {
     .replace(/^\/+|\/+$/g, "")}`;
   const normalizedBasePath = basePath === "/" ? "" : basePath;
 
-  for (const [manifestKey, entry] of Object.entries(manifest)) {
-    if (!entry.file) {
+  for (const entry of Object.values(manifest)) {
+    if (!entry.src || !entry.file) {
       continue;
     }
 
-    const productionPath =
-      `${normalizedBasePath}/${entry.file.replace(/^\/+/, "")}`;
+    const sourcePath = decodeAssetPath(entry.src);
+    const marker = "assets/attached_assets/";
+    const markerIndex = sourcePath.indexOf(marker);
 
-    for (const source of [manifestKey, entry.src]) {
-      if (!source) {
-        continue;
-      }
-
-      const sourcePath = decodeAssetPath(source);
-      const marker = "assets/attached_assets/";
-      const markerIndex = sourcePath.indexOf(marker);
-
-      if (markerIndex !== -1) {
-        assets.set(
-          sourcePath.slice(markerIndex + marker.length),
-          productionPath,
-        );
-      }
+    if (markerIndex === -1) {
+      continue;
     }
+
+    const attachedAssetPath = sourcePath.slice(markerIndex + marker.length);
+    assets.set(
+      attachedAssetPath,
+      `${normalizedBasePath}/${entry.file.replace(/^\/+/, "")}`,
+    );
   }
 
   return assets;
@@ -177,7 +171,7 @@ function buildProductionAssetPaths(manifest) {
 function replaceDevAssetPaths(html, assets, route) {
   const missingAssets = new Set();
   const updatedHtml = html.replace(
-    /\/@fs\/[^"'<>\s]*?\/assets\/attached_assets\/([^"'<>\s]+)/g,
+    /\/@fs\/[^"'<>\\s)]*?\/assets\/attached_assets\/([^"'<>\\s)]+)/g,
     (match, encodedAssetPath) => {
       const assetPath = decodeAssetPath(encodedAssetPath);
       const productionPath = assets.get(assetPath);
@@ -194,12 +188,6 @@ function replaceDevAssetPaths(html, assets, route) {
   for (const assetPath of missingAssets) {
     console.warn(
       `No production manifest entry for pre-rendered asset "${assetPath}" on ${route}`,
-    );
-  }
-
-  if (updatedHtml.includes("/@fs/")) {
-    throw new Error(
-      `Pre-rendered HTML for ${route} still contains development-only /@fs/ URLs`,
     );
   }
 

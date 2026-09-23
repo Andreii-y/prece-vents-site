@@ -29,10 +29,6 @@ export function MessagePresident() {
             <img
               src={presLetter}
               alt="Message from the Office of the President for the 3rd Philippine Renewable Energy Conference (2025) — the official message for the 4th Conference & Exhibition 2026 is pending"
-              width="738"
-              height="1046"
-              loading="lazy"
-              decoding="async"
               className="w-full h-auto object-contain opacity-90"
             />
           </div>
@@ -42,10 +38,6 @@ export function MessagePresident() {
             <img
               src={pbbmPhoto}
               alt="Ferdinand R. Marcos Jr., President of the Philippines"
-              width="800"
-              height="1297"
-              loading="lazy"
-              decoding="async"
               className="w-full h-full object-cover"
             />
           </div>
