@@ -5,7 +5,8 @@
   "type": "module",
   "scripts": {
     "dev": "vite --config vite.config.ts --host 0.0.0.0",
-    "build": "vite build --config vite.config.ts && node scripts/prerender.mjs",
+    "prebuild": "mkdir -p public && cp -r ../../assets/attached_assets/generated_images/sponsors/* public/ 2>/dev/null || true",
+    "build": "PORT=${PORT:-3000} BASE_PATH=${BASE_PATH:-\"/\"} vite build --config vite.config.ts && node scripts/prerender.mjs",
     "serve": "vite preview --config vite.config.ts --host 0.0.0.0",
     "typecheck": "tsc -p tsconfig.json --noEmit"
   },
