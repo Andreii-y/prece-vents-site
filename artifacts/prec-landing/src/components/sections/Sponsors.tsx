@@ -1,14 +1,14 @@
 import { motion } from "framer-motion";
-import firstGenLogo from "@assets/generated_images/FGen.png";
 
 export interface Sponsor {
   name: string;
   logoUrl: string;
 }
 
+// ✅ FIX: Use absolute static path from public/
 const energySponsor: Sponsor = {
   name: "First Gen",
-  logoUrl: firstGenLogo,
+  logoUrl: "/generated_images/FGen.png",
 };
 
 export const allSponsors: Sponsor[] = [
@@ -528,7 +528,6 @@ export function Sponsors() {
           viewport={{ once: true }}
           className="mb-14"
         >
-        
           <div className="flex justify-center">
             <LogoCard
               name={energySponsor.name}

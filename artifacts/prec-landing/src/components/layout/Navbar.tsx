@@ -3,7 +3,6 @@ import { motion, useScroll, useMotionValueEvent } from "framer-motion";
 import { Link, useLocation } from "wouter";
 import { Button } from "@/components/ui/button";
 import { trackEvent } from "@/lib/analytics";
-import Logo from "@assets/generated_images/e-vents logo (no bg).png";
 
 export function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -64,7 +63,7 @@ export function Navbar() {
           className="flex items-center gap-3 cursor-pointer bg-transparent border-none p-0 justify-self-start"
         >
           <img
-            src={Logo}
+            src="/e-vents logo (no bg).png"
             alt="e-vents logo"
             width="32"
             height="32"

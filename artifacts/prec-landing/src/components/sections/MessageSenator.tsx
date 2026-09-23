@@ -1,6 +1,4 @@
 import { motion } from "framer-motion";
-import senatorPhoto from "@assets/generated_images/Win-Gatchalian.png";
-import winLogo from "@assets/generated_images/winlogo.png";
 
 export function MessageSenator() {
   return (
@@ -9,7 +7,7 @@ export function MessageSenator() {
         {/* Header Title & Logo Accent */}
         <div className="text-center mb-10 flex flex-col items-center">
           <img
-            src={winLogo}
+            src="/generated_images/winlogo.png"
             alt=""
             width="120"
             height="120"
@@ -33,7 +31,7 @@ export function MessageSenator() {
         >
           <div className="rounded-sm overflow-hidden shadow-2xl w-full sm:w-2/3 md:w-1/2">
             <img
-              src={senatorPhoto}
+              src="/generated_images/Win-Gatchalian.png"
               alt="Senator Win Gatchalian"
               width="1020"
               height="1320"

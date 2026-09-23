@@ -1,7 +1,6 @@
 import { Mail, Phone, MapPin, Linkedin, Facebook, User } from "lucide-react";
 import { Link, useLocation } from "wouter";
 import { trackEvent } from "@/lib/analytics";
-import Logo from "@assets/generated_images/e-vents logo (no bg).png";
 
 export function Footer() {
   const [location, navigate] = useLocation();
@@ -30,7 +29,7 @@ export function Footer() {
           <div>
             <div className="flex items-center gap-2 mb-6">
               <img
-                src={Logo}
+                src="/e-vents logo (no bg).png"
                 alt="e-vents logo"
                 width="32"
                 height="32"
@@ -89,7 +88,11 @@ export function Footer() {
             <ul className="space-y-4 text-white/60">
               <li>
                 <a
-                  href={location.split("?")[0] === "/" ? "#introduction" : "/?scroll=introduction"}
+                  href={
+                    location.split("?")[0] === "/"
+                      ? "#introduction"
+                      : "/?scroll=introduction"
+                  }
                   onClick={(e) => scrollTo("introduction", e)}
                   className="hover:text-gold transition-colors"
                 >
@@ -99,7 +102,11 @@ export function Footer() {
 
               <li>
                 <a
-                  href={location.split("?")[0] === "/" ? "#speakers" : "/?scroll=speakers"}
+                  href={
+                    location.split("?")[0] === "/"
+                      ? "#speakers"
+                      : "/?scroll=speakers"
+                  }
                   onClick={(e) => scrollTo("speakers", e)}
                   className="hover:text-gold transition-colors"
                 >
@@ -118,7 +125,11 @@ export function Footer() {
 
               <li>
                 <a
-                  href={location.split("?")[0] === "/" ? "#past-events" : "/?scroll=past-events"}
+                  href={
+                    location.split("?")[0] === "/"
+                      ? "#past-events"
+                      : "/?scroll=past-events"
+                  }
                   onClick={(e) => scrollTo("past-events", e)}
                   className="hover:text-gold transition-colors"
                 >

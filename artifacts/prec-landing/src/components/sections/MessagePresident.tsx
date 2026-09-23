@@ -1,6 +1,4 @@
 import { motion } from "framer-motion";
-import presLetter from "@assets/generated_images/pres_message.png";
-import pbbmPhoto from "@assets/generated_images/PBBM-Official-Photo-1.jpg";
 
 export function MessagePresident() {
   return (
@@ -24,10 +22,10 @@ export function MessagePresident() {
           transition={{ duration: 0.5 }}
           className="grid grid-cols-2 gap-3 sm:gap-6 items-stretch max-w-5xl mx-auto"
         >
-          {/* Left: Letter image, clearly marked as a 2025 (3rd conference) letter */}
+          {/* Left: Letter image */}
           <div className="relative rounded-sm overflow-hidden shadow-2xl bg-white">
             <img
-              src={presLetter}
+              src="/generated_images/pres_message.png"
               alt="Message from the Office of the President for the 3rd Philippine Renewable Energy Conference (2025) — the official message for the 4th Conference & Exhibition 2026 is pending"
               className="w-full h-auto object-contain opacity-90"
             />
@@ -36,7 +34,7 @@ export function MessagePresident() {
           {/* Right: Official photo */}
           <div className="rounded-sm overflow-hidden shadow-2xl">
             <img
-              src={pbbmPhoto}
+              src="/generated_images/PBBM-Official-Photo-1.jpg"
               alt="Ferdinand R. Marcos Jr., President of the Philippines"
               className="w-full h-full object-cover"
             />

@@ -1,116 +1,90 @@
 import { motion } from "framer-motion";
 import { User } from "lucide-react";
-import winGatchalian from "@assets/Speakers_Images/1.-SENATOR-WIN-GATCHALIAN.png";
-import myleneCapongcol from "@assets/Speakers_Images/2.-Usec.-Mylene-Celestino-Capongcol-Department-of-Energy.png";
-import akmadBrahim from "@assets/Speakers_Images/3.-Minister-Akmad-A.-Brahim-Ministry-of-Environment-Natural-Resources-and-Energy-MENRE-BARMM.png";
-import rubyDeGuzman from "@assets/Speakers_Images/4.-Dir.-Ruby-B.-De-Guzman-Department-of-Energy-REMB-Confirmed.png";
-import ruthYuOwen from "@assets/Speakers_Images/5.-Ms.-Ruth-Yu-Owen-ECCP-European-Chamber-of-Commerce-of-The-Philippines.png";
-import lizaPangilinan from "@assets/Speakers_Images/6.-Ms.-Liza-V.-Pangilinan-Department-of-Energy-REMB.png";
-import romeoMontenegro from "@assets/Speakers_Images/7.-Asec.-Romeo-Montenegro-Mindanao-Development-Authority.png";
-import ellenJoyceSuficiencia from "@assets/Speakers_Images/8.-Dir.-Ellen-Joyce-L.-Suficiencia-Bangko-Sentral-ng-Pilipinas.png";
-import roseMarieMendoza from "@assets/Speakers_Images/9.-Dr.-Rose-Marie-Mendoza-Philippine-Board-of-Investments.png";
-import joseLayug from "@assets/Speakers_Images/10.-Atty.-Jose-M.-Layug-Jr.-DREAM-Developers-Of-Renewable-Energy-For-Advancement.png";
-import richieAvigaleRamosPilares from "@assets/Speakers_Images/11.-Atty.-Richie-Avigale-Ramos-Pilares-DREAM-Developers-Of-Renewable-Energy-For-Advancement.png";
-import dennisJordan from "@assets/Speakers_Images/12.-Dennis-B.-Jordan-Meralco-PowerGen-Corporation.png";
-import gilesPuno from "@assets/Speakers_Images/13.-Mr.-Giles-B.-Puno-First-Gen.png";
-import arjonValencia from "@assets/Speakers_Images/14.-Engr.-Arjon-B.-Valencia-Independent-Electricity-Market-Operator-of-the-Philippines-Inc.-IEMOP.png";
-import eufemioBuluran from "@assets/Speakers_Images/15.-Mr.-Eufemio-C.-Buluran-Jr.-National-Grid-Corporation-Of-The-Philippines-Confirmed.png";
-import ryanBragais from "@assets/Speakers_Images/16.-Mr.-Ryan-Jayson-E.-Bragais-National-Grid-Corporation-of-The-Philippines.png";
-import kristinaPobre from "@assets/Speakers_Images/17.-Ar.-Kristina-Samantha-Pobre-Arthaland-Corporation.png";
-import sheilaTrance from "@assets/Speakers_Images/18.-Ms.-Sheila-Trance-Austrade-Australian-Embassy.png";
-import joseUyIII from "@assets/Speakers_Images/19.-Mr.-Jose-Uy-III-Nestle-Philippines.png";
-import marioSuelto from "@assets/Speakers_Images/20.-Mr.-Mario-Lawrence-C-Suelto-Philippine-Green-Building-Council.png";
-import giancarloEnriquez from "@assets/Speakers_Images/21.-Mr.-Giancarlo-Pocholo-Enriquez-The-Climate-Reality-Project-Philippines.png";
-import jobJacobGonzales from "@assets/Speakers_Images/22.-Engr.-Job-Jacob-JJ-Gonzales-Center-for-Renewable-Energy-and-Sustainable-Technology-CREST.png";
-import smithLim from "@assets/Speakers_Images/23.-Mr.-Smith-C.-Lim-SGV-Co.png";
-import kinYuLam from "@assets/Speakers_Images/24.-Mr.-Kin-Yu-Lam-Cargill-Bioindustrial.png";
-import andrewKoger from "@assets/Speakers_Images/25.-Mr.-Andrew-Koger-Green-Tiger-Markets.png";
-import andyChiu from "@assets/Speakers_Images/26.-Mr.-Andy-Chiu-AndSolar-Technology-Co.-Ltd.png";
 
 const speakers = [
-  { image: winGatchalian, name: "Sen. Win Gatchalian" },
+  { image: "/Speakers_Images/1.-SENATOR-WIN-GATCHALIAN.png", name: "Sen. Win Gatchalian" },
   {
-    image: myleneCapongcol,
+    image: "/Speakers_Images/2.-Usec.-Mylene-Celestino-Capongcol-Department-of-Energy.png",
     name: "Usec. Mylene Celestino Capongcol — Department of Energy",
   },
   {
-    image: akmadBrahim,
+    image: "/Speakers_Images/3.-Minister-Akmad-A.-Brahim-Ministry-of-Environment-Natural-Resources-and-Energy-MENRE-BARMM.png",
     name: "Minister Akmad A. Brahim — Ministry of Environment, Natural Resources and Energy (MENRE-BARMM)",
   },
   {
-    image: rubyDeGuzman,
+    image: "/Speakers_Images/4.-Dir.-Ruby-B.-De-Guzman-Department-of-Energy-REMB-Confirmed.png",
     name: "Dir. Ruby B. De Guzman — Department of Energy (REMB)",
   },
   {
-    image: ruthYuOwen,
+    image: "/Speakers_Images/5.-Ms.-Ruth-Yu-Owen-ECCP-European-Chamber-of-Commerce-of-The-Philippines.png",
     name: "Ms. Ruth Yu-Owen — ECCP (European Chamber of Commerce of the Philippines)",
   },
   {
-    image: lizaPangilinan,
+    image: "/Speakers_Images/6.-Ms.-Liza-V.-Pangilinan-Department-of-Energy-REMB.png",
     name: "Ms. Liza V. Pangilinan — Department of Energy (REMB)",
   },
   {
-    image: romeoMontenegro,
+    image: "/Speakers_Images/7.-Asec.-Romeo-Montenegro-Mindanao-Development-Authority.png",
     name: "Asec. Romeo Montenegro — Mindanao Development Authority",
   },
   {
-    image: ellenJoyceSuficiencia,
+    image: "/Speakers_Images/8.-Dir.-Ellen-Joyce-L.-Suficiencia-Bangko-Sentral-ng-Pilipinas.png",
     name: "Dir. Ellen Joyce L. Suficiencia — Bangko Sentral ng Pilipinas",
   },
   {
-    image: roseMarieMendoza,
+    image: "/Speakers_Images/9.-Dr.-Rose-Marie-Mendoza-Philippine-Board-of-Investments.png",
     name: "Dr. Rose Marie Mendoza — Philippine Board of Investments",
   },
   {
-    image: joseLayug,
+    image: "/Speakers_Images/10.-Atty.-Jose-M.-Layug-Jr.-DREAM-Developers-Of-Renewable-Energy-For-Advancement.png",
     name: "Atty. Jose M. Layug Jr. — DREAM (Developers of Renewable Energy for Advancement)",
   },
   {
-    image: richieAvigaleRamosPilares,
+    image: "/Speakers_Images/11.-Atty.-Richie-Avigale-Ramos-Pilares-DREAM-Developers-Of-Renewable-Energy-For-Advancement.png",
     name: "Atty. Richie Avigale Ramos Pilares — DREAM",
   },
   {
-    image: dennisJordan,
+    image: "/Speakers_Images/12.-Dennis-B.-Jordan-Meralco-PowerGen-Corporation.png",
     name: "Dennis B. Jordan — Meralco PowerGen Corporation",
   },
-  { image: gilesPuno, name: "Mr. Giles B. Puno — First Gen" },
+  { image: "/Speakers_Images/13.-Mr.-Giles-B.-Puno-First-Gen.png", name: "Mr. Giles B. Puno — First Gen" },
   {
-    image: arjonValencia,
+    image: "/Speakers_Images/14.-Engr.-Arjon-B.-Valencia-Independent-Electricity-Market-Operator-of-the-Philippines-Inc.-IEMOP.png",
     name: "Engr. Arjon B. Valencia — Independent Electricity Market Operator of the Philippines, Inc. (IEMOP)",
   },
   {
-    image: eufemioBuluran,
+    image: "/Speakers_Images/15.-Mr.-Eufemio-C.-Buluran-Jr.-National-Grid-Corporation-Of-The-Philippines-Confirmed.png",
     name: "Mr. Eufemio C. Buluran Jr. — National Grid Corporation of the Philippines",
   },
   {
-    image: ryanBragais,
+    image: "/Speakers_Images/16.-Mr.-Ryan-Jayson-E.-Bragais-National-Grid-Corporation-of-The-Philippines.png",
     name: "Mr. Ryan Jayson E. Bragais — National Grid Corporation of the Philippines",
   },
   {
-    image: kristinaPobre,
+    image: "/Speakers_Images/17.-Ar.-Kristina-Samantha-Pobre-Arthaland-Corporation.png",
     name: "Ar. Kristina Samantha Pobre — Arthaland Corporation",
   },
   {
-    image: sheilaTrance,
+    image: "/Speakers_Images/18.-Ms.-Sheila-Trance-Austrade-Australian-Embassy.png",
     name: "Ms. Sheila Trance — Austrade (Australian Embassy)",
   },
-  { image: joseUyIII, name: "Mr. Jose Uy III — Nestlé Philippines" },
+  { image: "/Speakers_Images/19.-Mr.-Jose-Uy-III-Nestle-Philippines.png", name: "Mr. Jose Uy III — Nestlé Philippines" },
   {
-    image: marioSuelto,
+    image: "/Speakers_Images/20.-Mr.-Mario-Lawrence-C-Suelto-Philippine-Green-Building-Council.png",
     name: "Mr. Mario Lawrence C. Suelto — Philippine Green Building Council",
   },
   {
-    image: giancarloEnriquez,
+    image: "/Speakers_Images/21.-Mr.-Giancarlo-Pocholo-Enriquez-The-Climate-Reality-Project-Philippines.png",
     name: "Mr. Giancarlo Pocholo Enriquez — The Climate Reality Project Philippines",
   },
   {
-    image: jobJacobGonzales,
+    image: "/Speakers_Images/22.-Engr.-Job-Jacob-JJ-Gonzales-Center-for-Renewable-Energy-and-Sustainable-Technology-CREST.png",
     name: 'Engr. Job Jacob "JJ" Gonzales — Center for Renewable Energy and Sustainable Technology (CREST)',
   },
-  { image: smithLim, name: "Mr. Smith C. Lim — SGV & Co." },
-  { image: kinYuLam, name: "Mr. Kin Yu Lam — Cargill Bioindustrial" },
-  { image: andrewKoger, name: "Mr. Andrew Koger — Green Tiger Markets" },
-  { image: andyChiu, name: "Mr. Andy Chiu — AndSolar Technology Co., Ltd." },
+  { image: "/Speakers_Images/23.-Mr.-Smith-C.-Lim-SGV-Co.png", name: "Mr. Smith C. Lim — SGV & Co." },
+  { image: "/Speakers_Images/24.-Mr.-Kin-Yu-Lam-Cargill-Bioindustrial.png", name: "Mr. Kin Yu Lam — Cargill Bioindustrial" },
+  { image: "/Speakers_Images/25.-Mr.-Andrew-Koger-Green-Tiger-Markets.png", name: "Mr. Andrew Koger — Green Tiger Markets" },
+  { image: "/Speakers_Images/26.-Mr.-Andy-Chiu-AndSolar-Technology-Co.-Ltd.png", name: "Mr. Andy Chiu — AndSolar Technology Co., Ltd." },
 ];
 
 export function Speakers() {

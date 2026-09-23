@@ -1,5 +1,4 @@
 import { motion } from "framer-motion";
-import philipRoxas from "@assets/Speakers_Images/27.-Mr.-Philip-Roxas-Berde-Renewables.jpg";
 
 export function ConfirmedSpeaker() {
   return (
@@ -34,7 +33,7 @@ export function ConfirmedSpeaker() {
         >
           <div className="bg-white border border-border/60 shadow-sm rounded-2xl p-3 sm:p-4 mx-auto w-full max-w-[300px]">
             <img
-              src={philipRoxas}
+              src="/Speakers_Images/27.-Mr.-Philip-Roxas-Berde-Renewables.jpg"
               alt="Philip Roxas, Commercial Director at Berde Renewables"
               width="660"
               height="990"
@@ -49,23 +48,22 @@ export function ConfirmedSpeaker() {
               Philip Roxas
             </p>
             <h3 className="text-2xl font-display font-bold text-center text-foreground mb-5">
-              Commercial Director,{" "}  
-              <span className="text-[#4CAF50]">Berde</span>
-              {" "} Renewables
+              Commercial Director, <span className="text-[#4CAF50]">Berde</span>{" "}
+              Renewables
             </h3>
             <div className="space-y-4 text-muted-foreground text-justify leading-relaxed">
               <p>
-                Philip Roxas is the Commercial Director at Berde Renewables,
-                one of the fastest-growing renewable energy leaders in the
+                Philip Roxas is the Commercial Director at Berde Renewables, one
+                of the fastest-growing renewable energy leaders in the
                 Philippines, Thailand, and across Southeast Asia.
               </p>
               <p>
                 He leads the company&apos;s commercial strategy and business
-                development, delivering large-scale C&amp;I solar projects
-                that accelerate the Philippines&apos; clean energy transition.
-                With over 30 years of sales and marketing experience, he has
-                held senior leadership roles at Miescor Infrastructure
-                Development Corporation and Meralco Energy Inc.
+                development, delivering large-scale C&amp;I solar projects that
+                accelerate the Philippines&apos; clean energy transition. With
+                over 30 years of sales and marketing experience, he has held
+                senior leadership roles at Miescor Infrastructure Development
+                Corporation and Meralco Energy Inc.
               </p>
             </div>
           </div>

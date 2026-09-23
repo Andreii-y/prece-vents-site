@@ -1,16 +1,4 @@
 import { motion } from "framer-motion";
-import firstgen from "@assets/generated_images/sponsors/FGencopy.png";
-import smgp from "@assets/generated_images/sponsors/SMGP.png";
-import berde from "@assets/generated_images/sponsors/BERDE.png";
-import tlg from "@assets/generated_images/sponsors/TLG.jpg";
-import busko from "@assets/generated_images/sponsors/BUSKO.png";
-import znshine from "@assets/generated_images/sponsors/ZNSHINE.jpeg";
-import jinko from "@assets/generated_images/sponsors/JINKO.jpeg";
-import geo from "@assets/generated_images/sponsors/GeoInnovative.png";
-import huawei from "@assets/generated_images/sponsors/huawei.png";
-import alson from "@assets/generated_images/sponsors/alson.jpg";
-import fdcre from "@assets/generated_images/sponsors/fdcre.png";
-import fdcge from "@assets/generated_images/sponsors/fdcge.png";
 
 interface Sponsor {
   name: string;
@@ -22,7 +10,7 @@ interface Sponsor {
 // First Gen keeps its own top spot (large card)
 const firstGenSponsor: Sponsor = {
   name: "First Gen",
-  logoUrl: firstgen,
+  logoUrl: "/FGencopy.png",
   url: "https://www.firstgen.com.ph",
   scale: 1.2,
 };
@@ -32,18 +20,18 @@ const sponsorRows: Sponsor[][] = [
   [
     {
       name: "Berde Renewables",
-      logoUrl: berde,
+      logoUrl: "/BERDE.png",
       url: "https://berderenewables.com",
       scale: 1.2,
     },
     {
       name: "San Miguel Global Power",
-      logoUrl: smgp,
+      logoUrl: "/SMGP.png",
       url: "https://www.smcglobalpower.com.ph/?p=1",
     },
     {
       name: "Huawei",
-      logoUrl: huawei,
+      logoUrl: "/huawei.png",
       url: "https://www.huawei.com/en/",
       scale: 1.2,
     },
@@ -51,19 +39,19 @@ const sponsorRows: Sponsor[][] = [
   [
     {
       name: "Buskowitz Energy",
-      logoUrl: busko,
+      logoUrl: "/BUSKO.png",
       url: "https://www.buskowitz.com",
       scale: 1.3,
     },
     {
       name: "ZNShine Solar",
-      logoUrl: znshine,
+      logoUrl: "/ZNSHINE.jpeg",
       url: "https://www.znshinesolar.com",
       scale: 1.1,
     },
     {
       name: "Jinko Solar",
-      logoUrl: jinko,
+      logoUrl: "/JINKO.jpeg",
       url: "https://www.jinkessolar.com/",
       scale: 1.8,
     },
@@ -71,19 +59,19 @@ const sponsorRows: Sponsor[][] = [
   [
     {
       name: "The Lantau Group",
-      logoUrl: tlg,
+      logoUrl: "/TLG.jpg",
       url: "https://www.lantaugroup.com",
       scale: 1.1,
     },
     {
       name: "GEOINNOVATIVE",
-      logoUrl: geo,
+      logoUrl: "/GeoInnovative.png",
       url: "https://www.geoinnovative.com/",
       scale: 1.6,
     },
     {
       name: "ALSONS POWER GROUP",
-      logoUrl: alson,
+      logoUrl: "/alson.jpg",
       url: "https://alsonspower.com/",
       scale: 1.3,
     },
@@ -91,13 +79,13 @@ const sponsorRows: Sponsor[][] = [
   [
     {
       name: "FDC Retail Electricity Sales Corporation",
-      logoUrl: fdcre,
+      logoUrl: "/fdcre.png",
       url: "https://fdcutilities.com/core-business/retail-electricity-supply/",
       scale: 2.3,
     },
     {
       name: "FDC Green Energy Corp.",
-      logoUrl: fdcge,
+      logoUrl: "/fdcge.png",
       url: "https://fdcutilities.com/",
       scale: 1.6,
     },
