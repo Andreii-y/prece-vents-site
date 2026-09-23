@@ -13,8 +13,9 @@ if (Number.isNaN(port) || port <= 0) {
   throw new Error(`Invalid PORT value: "${rawPort}"`);
 }
 
-// Fallback to root path "/" if process.env.BASE_PATH is not set
-const basePath = process.env.BASE_PATH || "/";
+// Ensure base path always starts with a leading slash '/' to prevent relative path breakage on sub-routes
+const rawBasePath = process.env.BASE_PATH || "/";
+const basePath = rawBasePath.startsWith("/") ? rawBasePath : `/${rawBasePath}`;
 
 export default defineConfig({
   base: basePath,
@@ -39,13 +40,7 @@ export default defineConfig({
   resolve: {
     alias: {
       "@": path.resolve(import.meta.dirname, "src"),
-      "@assets": path.resolve(
-        import.meta.dirname,
-        "..",
-        "..",
-        "assets",
-        "attached_assets",
-      ),
+      "@assets": path.resolve(import.meta.dirname, "public"),
     },
     dedupe: ["react", "react-dom"],
   },

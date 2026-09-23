@@ -1,4 +1,5 @@
 import { motion } from "framer-motion";
+
 const galleryAssets = import.meta.glob<string>(
   "@assets/generated_images/gallery/*-{480,960}.webp",
   { eager: true, query: "?url", import: "default" },

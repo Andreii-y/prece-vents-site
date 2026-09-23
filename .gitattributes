@@ -2,3 +2,5 @@ attached_assets/generated_images/hero-vid.mp4 filter=lfs diff=lfs merge=lfs -tex
 assets/attached_assets/generated_images/hero-vid.mp4 filter=lfs diff=lfs merge=lfs -text
 assets/hero-vid-Bk2qw0Ru.mp4 filter=lfs diff=lfs merge=lfs -text
 assets/attached_assets/generated_images/hero-vid.webm filter=lfs diff=lfs merge=lfs -text
+artifacts/prec-landing/public/generated_images/hero-vid.mp4 filter=lfs diff=lfs merge=lfs -text
+artifacts/prec-landing/public/generated_images/hero-vid.webm filter=lfs diff=lfs merge=lfs -text
