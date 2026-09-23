@@ -145,12 +145,18 @@ function buildProductionAssetPaths(manifest) {
     .replace(/^\/+|\/+$/g, "")}`;
   const normalizedBasePath = basePath === "/" ? "" : basePath;
 
-  for (const entry of Object.values(manifest)) {
-    if (!entry.src || !entry.file) {
+  for (const [key, entry] of Object.entries(manifest)) {
+    if (!entry.file) {
       continue;
     }
 
-    const sourcePath = decodeAssetPath(entry.src);
+    // JS/CSS chunk entries carry `src` (the originating source file path).
+    // Pure asset entries (images, fonts, etc.) have no `src` field at all —
+    // for those, the manifest key itself IS the resolved source path.
+    // The previous version only ever read `entry.src`, so every image
+    // manifest entry was silently skipped, leaving dev-only asset paths
+    // baked into the pre-rendered production HTML (→ 404s in production).
+    const sourcePath = decodeAssetPath(entry.src ?? key);
     const marker = "assets/attached_assets/";
     const markerIndex = sourcePath.indexOf(marker);
 
