@@ -4,13 +4,15 @@ import { Button } from "@/components/ui/button";
 import { useLocation } from "wouter";
 import { Calendar, MapPin, ArrowRight } from "lucide-react";
 import { trackEvent } from "@/lib/analytics";
-import heroBg768Avif from "@assets/generated_images/hero-bg-2-768.avif";
-import heroBg1440Avif from "@assets/generated_images/hero-bg-2-1440.avif";
-import heroBg1920Avif from "@assets/generated_images/hero-bg-2-1920.avif";
-import heroBg768Webp from "@assets/generated_images/hero-bg-2-768.webp";
-import heroBg1440Webp from "@assets/generated_images/hero-bg-2-1440.webp";
-import heroBg1920Webp from "@assets/generated_images/hero-bg-2-1920.webp";
-import firstGenLogo from "@assets/generated_images/FGen.png";
+
+// Static public paths for Hero assets
+const heroBg768Avif = "/generated_images/hero-bg-2-768.avif";
+const heroBg1440Avif = "/generated_images/hero-bg-2-1440.avif";
+const heroBg1920Avif = "/generated_images/hero-bg-2-1920.avif";
+const heroBg768Webp = "/generated_images/hero-bg-2-768.webp";
+const heroBg1440Webp = "/generated_images/hero-bg-2-1440.webp";
+const heroBg1920Webp = "/generated_images/hero-bg-2-1920.webp";
+const firstGenLogo = "/generated_images/FGen.png";
 
 export function Hero() {
   const [, navigate] = useLocation();
@@ -147,7 +149,7 @@ export function Hero() {
             />
           </motion.div>
 
-          {/* Countdown Timer replacing the tagline block directly under the heading */}
+          {/* Countdown Timer */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}

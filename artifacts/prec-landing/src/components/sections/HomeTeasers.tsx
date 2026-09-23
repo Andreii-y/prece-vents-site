@@ -55,6 +55,8 @@ export function PreRegistrationTeaser() {
 }
 
 export function PreviousSponsorsTeaser() {
+  const sponsorsList = allSponsors ? allSponsors.slice(0, 8) : [];
+
   return (
     <section className="py-20 bg-background">
       <div className="container mx-auto px-4 md:px-6">
@@ -64,15 +66,15 @@ export function PreviousSponsorsTeaser() {
             Previous Sponsors
           </h2>
           <p className="mt-4 text-muted-foreground leading-7">
-            Meet the organizations that have supported the Philippine
-            renewable energy community and helped make this platform possible.
+            Meet the organizations that have supported the Philippine renewable
+            energy community and helped make this platform possible.
           </p>
         </div>
 
         <div className="flex flex-wrap justify-center gap-3 sm:gap-4 max-w-5xl mx-auto">
-          {allSponsors.slice(0, 8).map((sponsor) => (
+          {sponsorsList.map((sponsor, idx) => (
             <div
-              key={sponsor.logoUrl}
+              key={sponsor.logoUrl || idx}
               className="bg-white border border-border/60 rounded-xl flex items-center justify-center p-3 h-20 w-28 sm:h-24 sm:w-36"
               title={sponsor.name}
             >
@@ -111,6 +113,8 @@ export function PreviousSponsorsTeaser() {
 }
 
 export function EventsGalleryTeaser() {
+  const galleryList = galleryImages ? galleryImages.slice(0, 4) : [];
+
   return (
     <section className="py-20 bg-muted/30">
       <div className="container mx-auto px-4 md:px-6">
@@ -126,9 +130,9 @@ export function EventsGalleryTeaser() {
         </div>
 
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-5xl mx-auto">
-          {galleryImages.slice(0, 4).map((image) => (
+          {galleryList.map((image, idx) => (
             <div
-              key={image.url}
+              key={image.url || idx}
               className="aspect-[4/3] rounded-xl overflow-hidden border border-border bg-white shadow-sm"
             >
               <img
