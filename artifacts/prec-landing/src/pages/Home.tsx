@@ -56,12 +56,12 @@ export default function Home() {
         <MessagePhilreca />
 
         <EventHighlights />
-        <PreRegistrationTeaser />
         <MessagePresident />
         <MessageSenator />
         <Speakers />
         <PreviousSponsorsTeaser />
         <EventsGalleryTeaser />
+        <PreRegistrationTeaser />
         <PastEvents />
       </main>
 

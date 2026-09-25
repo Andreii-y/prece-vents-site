@@ -89,7 +89,13 @@ const sponsorRows: Sponsor[][] = [
       url: "https://fdcutilities.com/",
       scale: 1.6,
     },
+    { name: "Fluence", logoUrl: "/generated_images/supporters/FLUENCE.png", url: "https://fluenceenergy.com" },
   ],
+  [
+    { name: "Trees", logoUrl: "/generated_images/supporters/TREES.png", url: "https://trees-kaltimex.com.ph", scale: 1.2 },
+    { name: "GAC", logoUrl: "/generated_images/supporters/GAC.png", url: "https://www.gac.com/philippines" },
+    { name: "Upgrade Energy Philippines", logoUrl: "/generated_images/supporters/ugep.png", url: "https://ugep-energy.com/", scale: 1.1 },
+  ]
 ];
 
 function LogoCard({
@@ -152,7 +158,7 @@ export function ConfirmedSponsors() {
             transition={{ delay: 0.1 }}
             className="text-3xl md:text-5xl font-display font-semibold text-foreground mb-6"
           >
-            Confirmed Sponsors
+            Sponsors
           </motion.h2>
         </div>
         <motion.div
