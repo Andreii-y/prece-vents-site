@@ -44,9 +44,9 @@ const sponsorRows: Sponsor[][] = [
       scale: 1.3,
     },
     {
-      name: "ZNShine Solar",
-      logoUrl: "/ZNSHINE.jpeg",
-      url: "https://www.znshinesolar.com",
+      name: "Peak Energy",
+      logoUrl: "/generated_images/sponsors/peak.png",
+      url: "https://www.peakenergy.asia/",
       scale: 1.1,
     },
     {
@@ -95,6 +95,9 @@ const sponsorRows: Sponsor[][] = [
     { name: "Trees", logoUrl: "/generated_images/supporters/TREES.png", url: "https://trees-kaltimex.com.ph", scale: 1.2 },
     { name: "GAC", logoUrl: "/generated_images/supporters/GAC.png", url: "https://www.gac.com/philippines" },
     { name: "Upgrade Energy Philippines", logoUrl: "/generated_images/supporters/ugep.png", url: "https://ugep-energy.com/", scale: 1.1 },
+  ],
+  [
+    { name: "ZNShine Solar", logoUrl: "/ZNSHINE.jpeg", url: "https://www.znshinesolar.com", scale: 1.1 }
   ]
 ];
 

@@ -34,10 +34,23 @@ const partners: Supporter[] = [
     logoUrl: "/generated_images/supporters/fessia.png", 
     url: "https://fessia.org/" 
   },
-  { name: "PropTech Consortium of the Philippines", logoUrl: "/generated_images/supporters/proptech.jpg", url: "https://www.proptech.ph/", scale: 1.2 },
-  { name: "Keepital", logoUrl: "/generated_images/supporters/keepital.jpg", url: "https://keepital.com", scale: 1.4 },
-  { name: "Philippine Infrastructure & Construction Club", logoUrl: "/generated_images/supporters/picc.jpg", url: "https://picc.com.ph/", scale: 1.3 },
-  { name: "TradeIL", logoUrl: "/generated_images/supporters/TradeIL.jpg" },
+  { name: "PropTech Consortium of the Philippines", 
+    logoUrl: "/generated_images/supporters/proptech.jpg", 
+    url: "https://www.proptech.ph/", 
+    scale: 1.2 
+  },
+  { name: "Keepital", 
+    logoUrl: "/generated_images/supporters/keepital.jpg", 
+    url: "https://keepital.com", 
+    scale: 1.4 
+  },
+  { name: "Philippine Infrastructure & Construction Club", 
+    logoUrl: "/generated_images/supporters/picc.jpg", 
+    url: "https://picc.com.ph/", 
+    scale: 1.3 
+  },
+  { name: "TradeIL", 
+    logoUrl: "/generated_images/supporters/TradeIL.jpg" },
 ];
 
 const supporters: Supporter[] = [
