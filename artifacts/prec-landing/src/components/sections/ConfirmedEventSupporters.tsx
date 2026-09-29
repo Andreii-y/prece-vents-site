@@ -53,11 +53,12 @@ const partners: Supporter[] = [
     name: "Philippine Infrastructure & Construction Club",
     logoUrl: "/generated_images/supporters/picc.jpg",
     url: "https://picc.com.ph/",
-    scale: 1.3,
+    scale: 1.2,
   },
   {
     name: "TradeIL",
     logoUrl: "/generated_images/supporters/TradeIL.jpg",
+    scale: 1.5,
   },
 ];
 
@@ -132,6 +133,7 @@ const supporters: Supporter[] = [
     name: "JM ProFreeze",
     logoUrl: "/generated_images/supporters/JMPROFREEZE.png",
     url: "https://www.jmprofreeze.com.ph",
+    scale: 1.2,
   },
   {
     name: "LAC",
@@ -162,6 +164,158 @@ const supporters: Supporter[] = [
     logoUrl: "/generated_images/supporters/SMYPC.jpg",
     url: "https://smypc.com",
   },
+  {
+    name: "Manila Water",
+    logoUrl: "/generated_images/supporters/ManilaWater.png",
+    url: "https://www.manilawater.com/",
+    scale: 1.2,
+  },
+  {
+    name: "Iceberg",
+    logoUrl: "/generated_images/supporters/Iceberg.png",
+    scale: 1.4,
+  },
+  {
+    name: "Frabelle",
+    logoUrl: "/generated_images/supporters/Frabelle.png",
+    url: "https://frabelle.com/",
+    scale: 1.5,
+  },
+  {
+    name: "Calamba Medical Center",
+    logoUrl: "/generated_images/supporters/calamba%20medical.png",
+    url: "https://cmc.ph/",
+    scale: 1.9,
+  },
+  {
+    name: "ASCOT",
+    logoUrl: "/generated_images/supporters/ASCOT.png",
+    url: "https://www.ascot.edu.ph/",
+    scale: 1.7,
+  },
+  {
+    name: "Aikawa",
+    logoUrl: "/generated_images/supporters/aikawa.png",
+    scale: 1.2,
+  },
+  {
+    name: "Capital Town",
+    logoUrl: "/generated_images/supporters/Capital%20Town%20Logo.png",
+    url: "https://www.megaworldcorp.com/news-and-updates/iconic-township-lifestyle-goes-pampanga",
+    scale: 1.1,
+  },
+  {
+    name: "DHL",
+    logoUrl: "/generated_images/supporters/DHL_Logo.png",
+    url: "https://www.dhl.com/ph-en/home.html",
+    scale: 1.2,
+  },
+  {
+    name: "Can Asia",
+    logoUrl: "/generated_images/supporters/Can%20asia.JPG",
+    scale: 1.2,
+  },
+  {
+    name: "Clark City",
+    logoUrl: "/generated_images/supporters/clark%20city.jpeg",
+    scale: 1.3,
+  },
+
+  {
+    name: "Digital Edge",
+    logoUrl: "/generated_images/supporters/digital%20edge.png",
+    url: "https://www.digitaledgedc.com/",
+  },
+  {
+    name: "Megaworld",
+    logoUrl: "/generated_images/supporters/megaworld.png",
+    url: "https://www.megaworldcorp.com/",
+    scale: 1.1,
+  },
+  {
+    name: "New Zealand Creamery",
+    logoUrl: "/generated_images/supporters/NewZealandCreamery.jpg",
+    scale: 1.1,
+  },
+  {
+    name: "FPIP",
+    logoUrl: "/generated_images/supporters/FPIP.png",
+    url: "https://fpip.com/",
+    scale: 1.3,
+  },
+  {
+    name: "Glacier",
+    logoUrl: "/generated_images/supporters/glacier.jpg",
+    url: "https://glacier.com.ph/",
+    scale: 1.9,
+  },
+  {
+    name: "DREPCORE",
+    logoUrl: "/generated_images/supporters/DREPCORE.jpg",
+    scale: 1.3,
+  },
+  {
+    name: "JBC",
+    logoUrl: "/generated_images/supporters/JBC.jpg",
+    scale: 1.2,
+  },
+  {
+    name: "MINISO",
+    logoUrl: "/generated_images/supporters/MINISO.png",
+    url: "https://www.miniso.com/",
+    scale: 2.4,
+  },
+  {
+    name: "Nexem",
+    logoUrl: "/generated_images/supporters/nexem.png",
+    url: "https://www.em-devices.ph/",
+    scale: 1.1,
+  },
+  {
+    name: "RK Rubber",
+    logoUrl: "/generated_images/supporters/RKRubber.jpeg",
+    url: "https://rkrubber.ph/",
+    scale: 1.2,
+  },
+  {
+    name: "Shi Manufacturing",
+    logoUrl: "/generated_images/supporters/ShiManuf.png",
+    url: "https://www.shi.co.jp/english/company/base/overseas/",
+    scale: 1.3,
+  },
+  {
+    name: "NBC",
+    logoUrl: "/generated_images/supporters/NBC.jpg",
+    scale: 1.2,
+  },
+  {
+    name: "Yamaichi Seiko",
+    logoUrl: "/generated_images/supporters/YamaichiSeiko.png",
+    url: "https://www.yamaichiseikoph.com/",
+    scale: 1.1,
+  },
+  {
+    name: "Tanduay",
+    logoUrl: "/generated_images/supporters/Tanduay.png",
+    scale: 1.3,
+  },
+  {
+    name: "PLDT",
+    logoUrl: "/generated_images/supporters/PLDT.png",
+    url: "https://www.pldt.com/",
+    scale: 1.2,
+  },
+  {
+    name: "JetBest",
+    logoUrl: "/generated_images/supporters/JetBest.jpg",
+    url: "https://www.jetbest.com.ph/",
+  },
+  {
+    name: "Frankie's",
+    logoUrl: "/generated_images/supporters/Frankies.png",
+    url: "https://frankiesnywings.com/",
+    scale: 1.1,
+  },
 ];
 
 const mediaPartners: Supporter[] = [
@@ -169,11 +323,13 @@ const mediaPartners: Supporter[] = [
     name: "Power Philippines",
     logoUrl: "/generated_images/supporters/powerPh.png",
     url: "https://www.powerphilippines.com",
+    scale: 1.2,
   },
   {
     name: "Daily Tribune",
     logoUrl: "/generated_images/supporters/DailyTribune.jpg",
     url: "https://tribune.net.ph/",
+    scale: 1.2,
   },
 ];
 

@@ -53,7 +53,7 @@ const sponsorRows: Sponsor[][] = [
       name: "Jinko Solar",
       logoUrl: "/JINKO.jpeg",
       url: "https://www.jinkessolar.com/",
-      scale: 1.8,
+      scale: 2,
     },
   ],
   [
@@ -95,11 +95,12 @@ const sponsorRows: Sponsor[][] = [
     { name: "Trees", 
       logoUrl: "/generated_images/supporters/TREES.png", 
       url: "https://trees-kaltimex.com.ph", 
-      scale: 1.2 
+      scale: 1.2,
     },
     { name: "GAC", 
       logoUrl: "/generated_images/supporters/GAC.png", 
-      url: "https://www.gac.com/philippines" 
+      url: "https://www.gac.com/philippines",
+      scale: 1.2,
     },
     { name: "Upgrade Energy Philippines", 
       logoUrl: "/generated_images/supporters/ugep.png", 
