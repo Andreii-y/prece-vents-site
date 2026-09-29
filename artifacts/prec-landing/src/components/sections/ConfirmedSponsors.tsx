@@ -10,7 +10,7 @@ interface Sponsor {
 // First Gen keeps its own top spot (large card)
 const firstGenSponsor: Sponsor = {
   name: "First Gen",
-  logoUrl: "/FGencopy.png",
+  logoUrl: "/generated_images/sponsors/FGencopy.png",
   url: "https://www.firstgen.com.ph",
   scale: 1.2,
 };
@@ -20,7 +20,7 @@ const sponsorRows: Sponsor[][] = [
   [
     {
       name: "Berde Renewables",
-      logoUrl: "/BERDE.png",
+      logoUrl: "/generated_images/sponsors/BERDE.png",
       url: "https://berderenewables.com",
       scale: 1.2,
     },
@@ -92,12 +92,26 @@ const sponsorRows: Sponsor[][] = [
     { name: "Fluence", logoUrl: "/generated_images/supporters/FLUENCE.png", url: "https://fluenceenergy.com" },
   ],
   [
-    { name: "Trees", logoUrl: "/generated_images/supporters/TREES.png", url: "https://trees-kaltimex.com.ph", scale: 1.2 },
-    { name: "GAC", logoUrl: "/generated_images/supporters/GAC.png", url: "https://www.gac.com/philippines" },
-    { name: "Upgrade Energy Philippines", logoUrl: "/generated_images/supporters/ugep.png", url: "https://ugep-energy.com/", scale: 1.1 },
+    { name: "Trees", 
+      logoUrl: "/generated_images/supporters/TREES.png", 
+      url: "https://trees-kaltimex.com.ph", 
+      scale: 1.2 
+    },
+    { name: "GAC", 
+      logoUrl: "/generated_images/supporters/GAC.png", 
+      url: "https://www.gac.com/philippines" 
+    },
+    { name: "Upgrade Energy Philippines", 
+      logoUrl: "/generated_images/supporters/ugep.png", 
+      url: "https://ugep-energy.com/", 
+      scale: 1.1 },
   ],
   [
-    { name: "ZNShine Solar", logoUrl: "/ZNSHINE.jpeg", url: "https://www.znshinesolar.com", scale: 1.1 }
+    { name: "ZNShine Solar", 
+      logoUrl: "/generated_images/sponsors/ZNSHINE.jpeg", 
+      url: "https://www.znshinesolar.com", 
+      scale: 1.1 
+    }
   ]
 ];
 

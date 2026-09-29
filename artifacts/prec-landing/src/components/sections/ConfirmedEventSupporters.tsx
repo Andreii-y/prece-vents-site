@@ -14,76 +14,166 @@ interface SupporterCategory {
 }
 
 const partners: Supporter[] = [
-  { name: "PHILRECA", 
-    logoUrl: "/generated_images/supporters/philreca.png", 
-    url: "https://web.philreca.org/", 
-    scale: 1.3 
+  {
+    name: "PHILRECA",
+    logoUrl: "/generated_images/supporters/philreca.png",
+    url: "https://web.philreca.org/",
+    scale: 1.3,
   },
-
-  { name: "IEMOP", 
-    logoUrl: "/generated_images/supporters/IEMOP.png", 
-    url: "https://www.iemop.ph/", 
-    scale: 1.1 
+  {
+    name: "IEMOP",
+    logoUrl: "/generated_images/supporters/IEMOP.png",
+    url: "https://www.iemop.ph/",
+    scale: 1.1,
   },
-  { name: "CCI France Philippines", 
-    logoUrl: "/generated_images/supporters/cci.jpg", 
-    url: "https://ccifrance-philippines.org/", 
-    scale: 1.3 
+  {
+    name: "CCI France Philippines",
+    logoUrl: "/generated_images/supporters/cci.jpg",
+    url: "https://ccifrance-philippines.org/",
+    scale: 1.3,
   },
-  { name: "FESSIA", 
-    logoUrl: "/generated_images/supporters/fessia.png", 
-    url: "https://fessia.org/" 
+  {
+    name: "FESSIA",
+    logoUrl: "/generated_images/supporters/fessia.png",
+    url: "https://fessia.org/",
   },
-  { name: "PropTech Consortium of the Philippines", 
-    logoUrl: "/generated_images/supporters/proptech.jpg", 
-    url: "https://www.proptech.ph/", 
-    scale: 1.2 
+  {
+    name: "PropTech Consortium of the Philippines",
+    logoUrl: "/generated_images/supporters/proptech.jpg",
+    url: "https://www.proptech.ph/",
+    scale: 1.2,
   },
-  { name: "Keepital", 
-    logoUrl: "/generated_images/supporters/keepital.jpg", 
-    url: "https://keepital.com", 
-    scale: 1.4 
+  {
+    name: "Keepital",
+    logoUrl: "/generated_images/supporters/keepital.jpg",
+    url: "https://keepital.com",
+    scale: 1.4,
   },
-  { name: "Philippine Infrastructure & Construction Club", 
-    logoUrl: "/generated_images/supporters/picc.jpg", 
-    url: "https://picc.com.ph/", 
-    scale: 1.3 
+  {
+    name: "Philippine Infrastructure & Construction Club",
+    logoUrl: "/generated_images/supporters/picc.jpg",
+    url: "https://picc.com.ph/",
+    scale: 1.3,
   },
-  { name: "TradeIL", 
-    logoUrl: "/generated_images/supporters/TradeIL.jpg" },
+  {
+    name: "TradeIL",
+    logoUrl: "/generated_images/supporters/TradeIL.jpg",
+  },
 ];
 
 const supporters: Supporter[] = [
-  { name: "Jollibee Group", logoUrl: "/generated_images/supporters/Jollibee%20Group%20logo.png", url: "https://www.jollibeegroup.com/", scale: 1.25 },
-  { name: "San Miguel Foods", logoUrl: "/generated_images/supporters/smfi.gif", url: "https://www.sanmiguelfoods.com/", scale: 1.2 },
-  { name: "Megaworld", logoUrl: "/generated_images/supporters/MEGAWORLD.png", url: "https://www.megaworldcorp.com" },
-  { name: "Rockwell", logoUrl: "/generated_images/supporters/Rockwell.png", url: "https://e-rockwell.com", scale: 1.5 },
-  { name: "URC", logoUrl: "/generated_images/supporters/URC.png", url: "https://www.urc.com.ph", scale: 1.7 },
-  { name: "Asia Brewery", logoUrl: "/generated_images/supporters/AsiaBrewery.png", url: "https://asiabrewery.com", scale: 1.6 },
-  { name: "RFM", logoUrl: "/generated_images/supporters/RFM.png", url: "https://www.rfmfoods.com/Home.aspx" },
+  {
+    name: "Jollibee Group",
+    logoUrl: "/generated_images/supporters/Jollibee%20Group%20logo.png",
+    url: "https://www.jollibeegroup.com/",
+    scale: 1.25,
+  },
+  {
+    name: "San Miguel Foods",
+    logoUrl: "/generated_images/supporters/smfi.gif",
+    url: "https://www.sanmiguelfoods.com/",
+    scale: 1.2,
+  },
+  {
+    name: "Megaworld",
+    logoUrl: "/generated_images/supporters/MEGAWORLD.png",
+    url: "https://www.megaworldcorp.com",
+  },
+  {
+    name: "Rockwell",
+    logoUrl: "/generated_images/supporters/Rockwell.png",
+    url: "https://e-rockwell.com",
+    scale: 1.5,
+  },
+  {
+    name: "URC",
+    logoUrl: "/generated_images/supporters/URC.png",
+    url: "https://www.urc.com.ph",
+    scale: 1.7,
+  },
+  {
+    name: "Asia Brewery",
+    logoUrl: "/generated_images/supporters/AsiaBrewery.png",
+    url: "https://asiabrewery.com",
+    scale: 1.6,
+  },
+  {
+    name: "RFM",
+    logoUrl: "/generated_images/supporters/RFM.png",
+    url: "https://www.rfmfoods.com/Home.aspx",
+  },
   {
     name: "Marco Polo",
     logoUrl: "/generated_images/supporters/MarcoPolo.png",
     url: "https://www.marcopolohotels.com/en/marco-polo-ortigas-manila",
   },
-  { name: "WalterMart", logoUrl: "/generated_images/supporters/WALTERMART.png", url: "https://www.waltermartdelivery.com.ph" },
-  { name: "Aflow", logoUrl: "/generated_images/supporters/AFLOW.png", url: "https://www.flowdigital.com/en/locations/philippines/ml1" },
-  { name: "Beeinfotech", logoUrl: "/generated_images/supporters/Beeinfotech.jpg", url: "https://www.beeinfotech.ph", scale: 2.4 },
-  { name: "DataOne", logoUrl: "/generated_images/supporters/DataOne.PNG", url: "https://www.data1asia.com" },
-  { name: "JM ProFreeze", logoUrl: "/generated_images/supporters/JMPROFREEZE.png", url: "https://www.jmprofreeze.com.ph" },
-  { name: "LAC", logoUrl: "/generated_images/supporters/LAC.png", url: "https://www.leonieagricorp.com", scale: 1.8 },
-  { name: "Pacific", logoUrl: "/generated_images/supporters/PACIFIC.png", url: "https://pacificsynergyfb.com", scale: 1.2 },
-  { name: "Nikkoshi", logoUrl: "/generated_images/supporters/Nikkoshi%20.png", url: "https://nikkoshi.com.ph", scale: 1.2 },
-  { name: "Package World", logoUrl: "/generated_images/supporters/PackageWorld.png", url: "https://www.packageworldinc.com", scale: 1.2 },
-  { name: "SMYPC", logoUrl: "/generated_images/supporters/SMYPC.jpg", url: "https://smypc.com" },
+  {
+    name: "WalterMart",
+    logoUrl: "/generated_images/supporters/WALTERMART.png",
+    url: "https://www.waltermartdelivery.com.ph",
+  },
+  {
+    name: "Aflow",
+    logoUrl: "/generated_images/supporters/AFLOW.png",
+    url: "https://www.flowdigital.com/en/locations/philippines/ml1",
+  },
+  {
+    name: "Beeinfotech",
+    logoUrl: "/generated_images/supporters/Beeinfotech.jpg",
+    url: "https://www.beeinfotech.ph",
+    scale: 2.4,
+  },
+  {
+    name: "DataOne",
+    logoUrl: "/generated_images/supporters/DataOne.PNG",
+    url: "https://www.data1asia.com",
+  },
+  {
+    name: "JM ProFreeze",
+    logoUrl: "/generated_images/supporters/JMPROFREEZE.png",
+    url: "https://www.jmprofreeze.com.ph",
+  },
+  {
+    name: "LAC",
+    logoUrl: "/generated_images/supporters/LAC.png",
+    url: "https://www.leonieagricorp.com",
+    scale: 1.8,
+  },
+  {
+    name: "Pacific",
+    logoUrl: "/generated_images/supporters/PACIFIC.png",
+    url: "https://pacificsynergyfb.com",
+    scale: 1.2,
+  },
+  {
+    name: "Nikkoshi",
+    logoUrl: "/generated_images/supporters/Nikkoshi%20.png",
+    url: "https://nikkoshi.com.ph",
+    scale: 1.2,
+  },
+  {
+    name: "Package World",
+    logoUrl: "/generated_images/supporters/PackageWorld.png",
+    url: "https://www.packageworldinc.com",
+    scale: 1.2,
+  },
+  {
+    name: "SMYPC",
+    logoUrl: "/generated_images/supporters/SMYPC.jpg",
+    url: "https://smypc.com",
+  },
 ];
-
 
 const mediaPartners: Supporter[] = [
   {
     name: "Power Philippines",
     logoUrl: "/generated_images/supporters/powerPh.png",
     url: "https://www.powerphilippines.com",
+  },
+  {
+    name: "Daily Tribune",
+    logoUrl: "/generated_images/supporters/DailyTribune.jpg",
+    url: "https://tribune.net.ph/",
   },
 ];
 
