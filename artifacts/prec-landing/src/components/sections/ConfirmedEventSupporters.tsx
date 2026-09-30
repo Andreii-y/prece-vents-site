@@ -5,6 +5,7 @@ interface Supporter {
   logoUrl: string;
   scale?: number;
   url?: string;
+  size?: "default" | "large"; // override ng laki ng card para sa isang logo
 }
 
 interface SupporterCategory {
@@ -321,7 +322,9 @@ const supporters: Supporter[] = [
     logoUrl: "/generated_images/supporters/eight.png",
     url: "https://eight8ate.ph/",
     scale: 1.1,
+    size: "large", // malaking card, kagaya ng Media Partner
   },
+  
 ];
 
 const mediaPartners: Supporter[] = [
@@ -352,13 +355,14 @@ function LogoCard({
   url,
   size = "default",
 }: Supporter & { size?: "default" | "large" }) {
+  const sizeClasses =
+    size === "large"
+      ? "p-4 sm:p-6 md:p-8 h-28 sm:h-40 md:h-48 w-40 sm:w-64 md:w-80"
+      : "p-2 sm:p-3 md:p-4 h-16 sm:h-24 md:h-28 w-24 sm:w-36 md:w-44";
+
   const cardContent = (
     <div
-      className={
-        size === "large"
-          ? "bg-white border border-border/60 shadow-sm rounded-xl flex items-center justify-center p-4 sm:p-6 md:p-8 h-28 sm:h-40 md:h-48 w-40 sm:w-64 md:w-80 transition-all duration-300 hover:shadow-md hover:border-primary/40 hover:-translate-y-1 overflow-hidden"
-          : "bg-white border border-border/60 shadow-sm rounded-xl flex items-center justify-center p-2 sm:p-3 md:p-4 h-16 sm:h-24 md:h-28 w-24 sm:w-36 md:w-44 transition-all duration-300 hover:shadow-md hover:border-primary/40 hover:-translate-y-1 overflow-hidden"
-      }
+      className={`bg-white border border-border/60 shadow-sm rounded-xl flex items-center justify-center transition-all duration-300 hover:shadow-md hover:border-primary/40 hover:-translate-y-1 overflow-hidden ${sizeClasses}`}
       title={name}
     >
       <img
@@ -429,17 +433,42 @@ export function ConfirmedEventSupporters() {
               viewport={{ once: true }}
               className="flex flex-wrap justify-center gap-3 sm:gap-4 md:gap-6 max-w-5xl mx-auto"
             >
-              {category.supporters.map((supporter) => (
-                <LogoCard
-                  key={supporter.logoUrl}
-                  name={supporter.name}
-                  logoUrl={supporter.logoUrl}
-                  scale={supporter.scale}
-                  url={supporter.url}
-                  size={category.size}
-                />
-              ))}
+              {category.supporters
+                .filter((supporter) => !supporter.size)
+                .map((supporter) => (
+                  <LogoCard
+                    key={supporter.logoUrl}
+                    name={supporter.name}
+                    logoUrl={supporter.logoUrl}
+                    scale={supporter.scale}
+                    url={supporter.url}
+                    size={category.size}
+                  />
+                ))}
             </motion.div>
+
+            {/* Mga logo na may sariling size (hal. Eight-8-Ate): laging nasa ibaba, sariling row */}
+            {category.supporters.some((supporter) => supporter.size) && (
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                className="flex flex-wrap justify-center gap-3 sm:gap-4 md:gap-6 max-w-5xl mx-auto mt-8 md:mt-12"
+              >
+                {category.supporters
+                  .filter((supporter) => supporter.size)
+                  .map((supporter) => (
+                    <LogoCard
+                      key={supporter.logoUrl}
+                      name={supporter.name}
+                      logoUrl={supporter.logoUrl}
+                      scale={supporter.scale}
+                      url={supporter.url}
+                      size={supporter.size}
+                    />
+                  ))}
+              </motion.div>
+            )}
           </div>
         ))}
       </div>
