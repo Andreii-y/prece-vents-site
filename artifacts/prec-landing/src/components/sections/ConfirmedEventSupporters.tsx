@@ -202,7 +202,6 @@ const supporters: Supporter[] = [
   {
     name: "Capital Town",
     logoUrl: "/generated_images/supporters/Capital%20Town%20Logo.png",
-    url: "https://www.megaworldcorp.com/news-and-updates/iconic-township-lifestyle-goes-pampanga",
     scale: 1.1,
   },
   {
@@ -298,6 +297,7 @@ const supporters: Supporter[] = [
   {
     name: "Tanduay",
     logoUrl: "/generated_images/supporters/Tanduay.png",
+    url: "https://www.tanduay.com/",
     scale: 1.3,
   },
   {
@@ -318,11 +318,18 @@ const supporters: Supporter[] = [
     scale: 1.1,
   },
   {
+    name: "  PMFTC, Inc.",
+    logoUrl: "/generated_images/supporters/pmftc.png",
+    url: "https://www.pmi.com/markets/philippines/en/about-us/overview",
+    scale: 2,
+  },
+  
+  {
     name: "Eight-8-Ate Holdings, Inc.'s",
     logoUrl: "/generated_images/supporters/eight.png",
     url: "https://eight8ate.ph/",
     scale: 1.1,
-    size: "large", // malaking card, kagaya ng Media Partner
+    size: "large", 
   },
   
 ];
