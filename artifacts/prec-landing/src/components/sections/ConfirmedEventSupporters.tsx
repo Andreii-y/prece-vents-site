@@ -316,6 +316,12 @@ const supporters: Supporter[] = [
     url: "https://frankiesnywings.com/",
     scale: 1.1,
   },
+  {
+    name: "Eight-8-Ate Holdings, Inc.'s",
+    logoUrl: "/generated_images/supporters/eight.png",
+    url: "https://eight8ate.ph/",
+    scale: 1.1,
+  },
 ];
 
 const mediaPartners: Supporter[] = [

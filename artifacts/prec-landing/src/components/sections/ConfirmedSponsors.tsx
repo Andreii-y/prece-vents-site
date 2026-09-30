@@ -7,7 +7,6 @@ interface Sponsor {
   scale?: number;
 }
 
-// First Gen keeps its own top spot (large card)
 const firstGenSponsor: Sponsor = {
   name: "First Gen",
   logoUrl: "/generated_images/sponsors/FGencopy.png",
@@ -26,12 +25,12 @@ const sponsorRows: Sponsor[][] = [
     },
     {
       name: "San Miguel Global Power",
-      logoUrl: "/SMGP.png",
+      logoUrl: "/generated_images/sponsors/SMGP.png",
       url: "https://www.smcglobalpower.com.ph/?p=1",
     },
     {
       name: "Huawei",
-      logoUrl: "/huawei.png",
+      logoUrl: "/generated_images/sponsors/huawei.png",
       url: "https://www.huawei.com/en/",
       scale: 1.2,
     },
@@ -39,7 +38,7 @@ const sponsorRows: Sponsor[][] = [
   [
     {
       name: "Buskowitz Energy",
-      logoUrl: "/BUSKO.png",
+      logoUrl: "/generated_images/sponsors/BUSKO.png",
       url: "https://www.buskowitz.com",
       scale: 1.3,
     },
@@ -51,7 +50,7 @@ const sponsorRows: Sponsor[][] = [
     },
     {
       name: "Jinko Solar",
-      logoUrl: "/JINKO.jpeg",
+      logoUrl: "/generated_images/sponsors/JINKO.jpeg",
       url: "https://www.jinkessolar.com/",
       scale: 2,
     },
@@ -59,19 +58,19 @@ const sponsorRows: Sponsor[][] = [
   [
     {
       name: "The Lantau Group",
-      logoUrl: "/TLG.jpg",
+      logoUrl: "/generated_images/sponsors/TLG.jpg",
       url: "https://www.lantaugroup.com",
       scale: 1.1,
     },
     {
       name: "GEOINNOVATIVE",
-      logoUrl: "/GeoInnovative.png",
+      logoUrl: "/generated_images/sponsors/GeoInnovative.png",
       url: "https://www.geoinnovative.com/",
       scale: 1.6,
     },
     {
       name: "ALSONS POWER GROUP",
-      logoUrl: "/alson.jpg",
+      logoUrl: "/generated_images/sponsors/alson.jpg",
       url: "https://alsonspower.com/",
       scale: 1.3,
     },
@@ -79,13 +78,13 @@ const sponsorRows: Sponsor[][] = [
   [
     {
       name: "FDC Retail Electricity Sales Corporation",
-      logoUrl: "/fdcre.png",
+      logoUrl: "/generated_images/sponsors/fdcre.png",
       url: "https://fdcutilities.com/core-business/retail-electricity-supply/",
       scale: 2.3,
     },
     {
       name: "FDC Green Energy Corp.",
-      logoUrl: "/fdcge.png",
+      logoUrl: "/generated_images/sponsors/fdcge.png",
       url: "https://fdcutilities.com/",
       scale: 1.6,
     },
