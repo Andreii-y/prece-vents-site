@@ -381,6 +381,18 @@ const mediaPartners: Supporter[] = [
     url: "https://www.inquirer.net/",
     scale: 1.2,
   },
+  {
+    name: "Business Mirror",
+    logoUrl: "/generated_images/supporters/business.jpg",
+    url: "https://businessmirror.com.ph/",
+    scale: 1.2,
+  },
+  {
+    name: "Philippines Graphic",
+    logoUrl: "/generated_images/supporters/graphic.jpg",
+    url: "https://philippinesgraphic.com.ph/",
+    scale: 1.2,
+  },
 ];
 
 const supporterCategories: SupporterCategory[] = [
