@@ -376,12 +376,6 @@ const mediaPartners: Supporter[] = [
     scale: 1.2,
   },
   {
-    name: "Keepital",
-    logoUrl: "/generated_images/supporters/keepital.jpg",
-    url: "https://keepital.com",
-    scale: 1.4,
-  },
-  {
     name: "Inquirer",
     logoUrl: "/generated_images/supporters/inquirer.jpg",
     url: "https://www.inquirer.net/",
