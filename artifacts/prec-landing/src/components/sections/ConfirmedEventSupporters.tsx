@@ -318,12 +318,40 @@ const supporters: Supporter[] = [
     scale: 1.1,
   },
   {
-    name: "  PMFTC, Inc.",
+    name: "PMFTC, Inc.",
     logoUrl: "/generated_images/supporters/pmftc.png",
     url: "https://www.pmi.com/markets/philippines/en/about-us/overview",
     scale: 2,
   },
-  
+  {
+    name: "Coca-Cola Europacific Aboitiz Philippines (CCEAP)",
+    logoUrl: "/generated_images/supporters/cceap.png",
+    url: "https://www.cocacolaep.com/ph/",
+    scale: 1.2,
+  },
+  {
+    name: "Anghel Kape",
+    logoUrl: "/generated_images/supporters/anghel.jpg",
+    scale: 1.2,
+  },
+  {
+    name: "Figaro Culinary Group",
+    logoUrl: "/generated_images/supporters/figaro.jpg",
+    url: "https://www.figaro.ph/",
+    scale: 1.2,
+  },
+  {
+    name: "Laguna Auto-Parts Manufacturing Corporation",
+    logoUrl: "/generated_images/supporters/lamcor.jpeg",
+    url: "http://www.lamcor.ph/",
+    scale: 1.2,
+  },
+  {
+    name: "Nature's Spring",
+    logoUrl: "/generated_images/supporters/nature.png",
+    url: "https://naturespring.com.ph/",
+    scale: 1.2,
+  },
   {
     name: "Eight-8-Ate Holdings, Inc.'s",
     logoUrl: "/generated_images/supporters/eight.png",
@@ -345,6 +373,18 @@ const mediaPartners: Supporter[] = [
     name: "Daily Tribune",
     logoUrl: "/generated_images/supporters/DailyTribune.jpg",
     url: "https://tribune.net.ph/",
+    scale: 1.2,
+  },
+  {
+    name: "Keepital",
+    logoUrl: "/generated_images/supporters/keepital.jpg",
+    url: "https://keepital.com",
+    scale: 1.4,
+  },
+  {
+    name: "Inquirer",
+    logoUrl: "/generated_images/supporters/inquirer.jpg",
+    url: "https://www.inquirer.net/",
     scale: 1.2,
   },
 ];
