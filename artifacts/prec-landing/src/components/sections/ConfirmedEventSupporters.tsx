@@ -350,16 +350,59 @@ const supporters: Supporter[] = [
     name: "Nature's Spring",
     logoUrl: "/generated_images/supporters/nature.png",
     url: "https://naturespring.com.ph/",
+    scale: 1.3,
+  },
+  {
+    name: "Century Properties Management, Inc.",
+    logoUrl: "/generated_images/supporters/CENTURY%20PROPERTIES.png",
+    url: "https://www.cpmi.com.ph",
+    scale: 1.1,
+  },
+  {
+    name: "Monde Nissin",
+    logoUrl: "/generated_images/supporters/MONDE%20NISSIN.png",
+    url: "https://mondenissin.com",
+    scale: 1.4,
+  },
+  {
+    name: "Skyline Hospital And Medical Center",
+    logoUrl: "/generated_images/supporters/SKYLINE%20HOSPITAL.png",
+    url: "https://www.skylinehospital.ph",
+    scale: 1.4,
+  },
+  {
+    name: "SteelAsia",
+    logoUrl: "/generated_images/supporters/SteelAsia.png",
+    scale: 1.2,
+  },
+  {
+    name: "Crystal Cold Storage",
+    logoUrl: "/generated_images/supporters/CRYSTAL%20COLD%20STORAGE.png",
+    scale: 1.2,
+  },
+  {
+    name: "Yakult",
+    logoUrl: "/generated_images/supporters/YAKULT%20LOGO.JPG",
+    scale: 1.2,
+  },
+  {
+    name: "RHR",
+    logoUrl: "/generated_images/supporters/RHR.png",
+    scale: 1.2,
+  },
+  {
+    name: "Peotraco",
+    logoUrl: "/generated_images/supporters/PEOTRACO.png",
     scale: 1.2,
   },
   {
     name: "Eight-8-Ate Holdings, Inc.'s",
     logoUrl: "/generated_images/supporters/eight.png",
     url: "https://eight8ate.ph/",
-    scale: 1.1,
+    scale: 1.2,
     size: "large", 
   },
-  
+
 ];
 
 const mediaPartners: Supporter[] = [
@@ -379,7 +422,7 @@ const mediaPartners: Supporter[] = [
     name: "Inquirer",
     logoUrl: "/generated_images/supporters/inquirer.jpg",
     url: "https://www.inquirer.net/",
-    scale: 1.2,
+    scale: 1.3,
   },
   {
     name: "Business Mirror",
@@ -391,6 +434,11 @@ const mediaPartners: Supporter[] = [
     name: "Philippines Graphic",
     logoUrl: "/generated_images/supporters/graphic.jpg",
     url: "https://philippinesgraphic.com.ph/",
+    scale: 1.2,
+  },
+  {
+    name: "TMT",
+    logoUrl: "/generated_images/supporters/TMT.png",
     scale: 1.2,
   },
 ];

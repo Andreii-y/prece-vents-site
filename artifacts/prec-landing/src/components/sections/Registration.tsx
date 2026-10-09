@@ -389,10 +389,10 @@ export function Registration() {
                         </Select>
                         {registrationType === "delegate" && (
                           <div className="rounded-lg border border-gold/50 bg-gold/10 px-4 py-3 text-sm leading-6 text-white">
-                            Disclaimer: The Delegate Pass is not free of charge. A
-                            separate email will be sent to confirm the registered
-                            attendee and provide further details regarding the
-                            event.
+                            Disclaimer: The Delegate Pass is not free of charge.
+                            A separate email will be sent to confirm the
+                            registered attendee and provide further details
+                            regarding the event.
                           </div>
                         )}
                         <FormMessage />
