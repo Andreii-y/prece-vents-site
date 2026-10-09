@@ -22,7 +22,7 @@ const partners: Supporter[] = [
     scale: 1.3,
   },
   {
-    name: "IEMOP",
+    name: "Independent Electricity Market Operator of the Philippines Inc.",
     logoUrl: "/generated_images/supporters/IEMOP.png",
     url: "https://www.iemop.ph/",
     scale: 1.1,
@@ -126,7 +126,7 @@ const supporters: Supporter[] = [
     scale: 2.4,
   },
   {
-    name: "DataOne",
+    name: "DataOne Asia",
     logoUrl: "/generated_images/supporters/DataOne.PNG",
     url: "https://www.data1asia.com",
   },
@@ -137,19 +137,19 @@ const supporters: Supporter[] = [
     scale: 1.2,
   },
   {
-    name: "LAC",
+    name: "Leonie Agriceutical Corp.",
     logoUrl: "/generated_images/supporters/LAC.png",
     url: "https://www.leonieagricorp.com",
     scale: 1.8,
   },
   {
-    name: "Pacific",
+    name: "Pacific Synergy",
     logoUrl: "/generated_images/supporters/PACIFIC.png",
     url: "https://pacificsynergyfb.com",
     scale: 1.2,
   },
   {
-    name: "Nikkoshi",
+    name: "Nikkoshi Philippines Corporation",
     logoUrl: "/generated_images/supporters/Nikkoshi%20.png",
     url: "https://nikkoshi.com.ph",
     scale: 1.2,
@@ -191,17 +191,19 @@ const supporters: Supporter[] = [
   {
     name: "ASCOT",
     logoUrl: "/generated_images/supporters/ASCOT.png",
-    url: "https://www.ascot.edu.ph/",
+    url: "https://www.discoverasr.com/en/ascott-the-residence",
     scale: 1.7,
   },
   {
     name: "Aikawa",
     logoUrl: "/generated_images/supporters/aikawa.png",
+    url: "https://www.aikawa.hu/home",
     scale: 1.2,
   },
   {
-    name: "Capital Town",
+    name: "Capital Town Pampanga",
     logoUrl: "/generated_images/supporters/Capital%20Town%20Logo.png",
+    url: "https://capitaltown.weebly.com/",
     scale: 1.1,
   },
   {
@@ -216,7 +218,7 @@ const supporters: Supporter[] = [
     scale: 1.2,
   },
   {
-    name: "Clark City",
+    name: "Clark Cityfront Mall",
     logoUrl: "/generated_images/supporters/clark%20city.jpeg",
     scale: 1.3,
   },
@@ -235,10 +237,11 @@ const supporters: Supporter[] = [
   {
     name: "New Zealand Creamery",
     logoUrl: "/generated_images/supporters/NewZealandCreamery.jpg",
+    url: "https://www.newzealandcreameryinc.com/#!/",
     scale: 1.1,
   },
   {
-    name: "FPIP",
+    name: "First Philippine Industrial Park",
     logoUrl: "/generated_images/supporters/FPIP.png",
     url: "https://fpip.com/",
     scale: 1.3,
@@ -255,8 +258,9 @@ const supporters: Supporter[] = [
     scale: 1.3,
   },
   {
-    name: "JBC",
+    name: "JBC Food Corporation",
     logoUrl: "/generated_images/supporters/JBC.jpg",
+    url: "https://www.jbcfood.com/",
     scale: 1.2,
   },
   {
@@ -278,7 +282,7 @@ const supporters: Supporter[] = [
     scale: 1.2,
   },
   {
-    name: "Shi Manufacturing",
+    name: "SHI Manufacturing & Services",
     logoUrl: "/generated_images/supporters/ShiManuf.png",
     url: "https://www.shi.co.jp/english/company/base/overseas/",
     scale: 1.3,
@@ -289,7 +293,7 @@ const supporters: Supporter[] = [
     scale: 1.2,
   },
   {
-    name: "Yamaichi Seiko",
+    name: "Yamaichi Seiko Philippines Inc.",
     logoUrl: "/generated_images/supporters/YamaichiSeiko.png",
     url: "https://www.yamaichiseikoph.com/",
     scale: 1.1,
@@ -442,8 +446,9 @@ const mediaPartners: Supporter[] = [
     scale: 1.2,
   },
   {
-    name: "TMT",
+    name: "The Manila Times",
     logoUrl: "/generated_images/supporters/TMT.png",
+    url: "https://www.manilatimes.net/",
     scale: 1.2,
   },
 ];
@@ -553,7 +558,7 @@ export function ConfirmedEventSupporters() {
                 ))}
             </motion.div>
 
-            {/* Mga logo na may sariling size (hal. Eight-8-Ate): laging nasa ibaba, sariling row */}
+            {/* mga logo na may sariling size (hal. Eight-8-Ate): laging nasa ibaba, sariling row */}
             {category.supporters.some((supporter) => supporter.size) && (
               <motion.div
                 initial={{ opacity: 0, y: 20 }}
