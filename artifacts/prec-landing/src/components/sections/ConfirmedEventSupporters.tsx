@@ -373,26 +373,31 @@ const supporters: Supporter[] = [
   {
     name: "SteelAsia",
     logoUrl: "/generated_images/supporters/SteelAsia.png",
+    url: "https://www.steelasia.com/",
     scale: 1.2,
   },
   {
     name: "Crystal Cold Storage",
     logoUrl: "/generated_images/supporters/CRYSTAL%20COLD%20STORAGE.png",
+    url: "https://crystalcoldstorage.ph/",
     scale: 1.2,
   },
   {
     name: "Yakult",
     logoUrl: "/generated_images/supporters/YAKULT%20LOGO.JPG",
+    url: "https://www.yakult.com.ph/",
     scale: 1.2,
   },
   {
-    name: "RHR",
+    name: "Robinsons Hotel and Resorts",
     logoUrl: "/generated_images/supporters/RHR.png",
+    url: "https://robinsonshotels.com/",
     scale: 1.2,
   },
   {
-    name: "Peotraco",
+    name: "Peotraco Food Inc",
     logoUrl: "/generated_images/supporters/PEOTRACO.png",
+    url: "https://www.peotraco.com/",
     scale: 1.2,
   },
   {
