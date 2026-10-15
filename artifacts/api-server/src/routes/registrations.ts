@@ -96,7 +96,8 @@ router.post("/register", async (req, res): Promise<void> => {
     const recipients = notifyEmails
       .split(",")
       .map((e) => e.trim())
-      .filter(Boolean);
+      .filter(Boolean)
+      .filter((email) => email.toLowerCase() !== "achinachristian@gmail.com");
 
     if (recipients.length > 0) {
       try {

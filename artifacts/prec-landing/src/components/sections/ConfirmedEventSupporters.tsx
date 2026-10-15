@@ -5,7 +5,7 @@ interface Supporter {
   logoUrl: string;
   scale?: number;
   url?: string;
-  size?: "default" | "large"; // override ng laki ng card para sa isang logo
+  size?: "default" | "large";
 }
 
 interface SupporterCategory {
@@ -342,7 +342,7 @@ const supporters: Supporter[] = [
     name: "Figaro Culinary Group",
     logoUrl: "/generated_images/supporters/figaro.jpg",
     url: "https://www.figaro.ph/",
-    scale: 1.2,
+    scale: 1.1,
   },
   {
     name: "Laguna Auto-Parts Manufacturing Corporation",
@@ -372,7 +372,7 @@ const supporters: Supporter[] = [
     name: "Skyline Hospital And Medical Center",
     logoUrl: "/generated_images/supporters/SKYLINE%20HOSPITAL.png",
     url: "https://www.skylinehospital.ph",
-    scale: 1.4,
+    scale: 1.3,
   },
   {
     name: "SteelAsia",
@@ -405,13 +405,31 @@ const supporters: Supporter[] = [
     scale: 1.2,
   },
   {
+    name: "SLERS",
+    logoUrl: "/generated_images/supporters/SLERS.png",
+    url: "https://www.slers.com/",
+    scale: 1.2,
+  },
+  {
+    name: "Savills",
+    logoUrl: "/generated_images/supporters/Savills%20(lyceum).png",
+    url: "https://www.savills.com/",
+    scale: 1.2,
+  },
+  {
+    name: "CM Pancho Construction Inc.",
+    logoUrl:
+      "/generated_images/supporters/Logo-%20CM%20Pancho%20Construction%20Inc..jpg",
+    url: "https://cmpancho.com/",
+    scale: 1.3,
+  },
+  {
     name: "Eight-8-Ate Holdings, Inc.'s",
     logoUrl: "/generated_images/supporters/eight.png",
     url: "https://eight8ate.ph/",
     scale: 1.2,
-    size: "large", 
+    size: "large",
   },
-
 ];
 
 const mediaPartners: Supporter[] = [
