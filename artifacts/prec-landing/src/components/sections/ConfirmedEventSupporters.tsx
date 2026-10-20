@@ -61,6 +61,12 @@ const partners: Supporter[] = [
     logoUrl: "/generated_images/supporters/TradeIL.jpg",
     scale: 1.5,
   },
+  {
+    name: "Global Renewables Alliance",
+    logoUrl: "/generated_images/sponsors/gra.png",
+    url: "https://globalrenewablesalliance.org",
+    scale: 1.2,
+  },
 ];
 
 const supporters: Supporter[] = [
