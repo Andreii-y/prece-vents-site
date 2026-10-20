@@ -144,6 +144,7 @@ const remainingRows: Sponsor[][] = [
     {
       name: "EA Drone",
       logoUrl: "/generated_images/sponsors/EA.jpg",
+      url: "https://www.facebook.com/share/1GyW1gKHLe/",
       scale: 1.3,
     },
   ],
