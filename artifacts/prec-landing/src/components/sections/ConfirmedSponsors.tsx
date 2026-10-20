@@ -31,6 +31,12 @@ const largeSponsors: Sponsor[] = [
     url: "https://berderenewables.com",
     scale: 1.2,
   },
+  {
+    name: "Tata Consultancy Services",
+    logoUrl: "/generated_images/sponsors/tata.jpg",
+    url: "https://www.tcs.com",
+    scale: 1.2,
+  },
 ];
 
 // TIER 3 — medium, 3rd row
@@ -134,6 +140,11 @@ const remainingRows: Sponsor[][] = [
       logoUrl: "/generated_images/sponsors/ZNSHINE.jpeg",
       url: "https://www.znshinesolar.com",
       scale: 1.1,
+    },
+    {
+      name: "EA Drone",
+      logoUrl: "/generated_images/sponsors/EA.jpg",
+      scale: 1.3,
     },
   ],
 ];
