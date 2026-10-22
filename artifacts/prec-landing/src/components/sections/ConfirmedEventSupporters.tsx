@@ -65,7 +65,7 @@ const partners: Supporter[] = [
     name: "Global Renewables Alliance",
     logoUrl: "/generated_images/sponsors/gra.png",
     url: "https://globalrenewablesalliance.org",
-    scale: 1.2,
+    scale: 1.1,
   },
 ];
 
@@ -97,7 +97,7 @@ const supporters: Supporter[] = [
     name: "URC",
     logoUrl: "/generated_images/supporters/URC.png",
     url: "https://www.urc.com.ph",
-    scale: 1.7,
+    scale: 1.8,
   },
   {
     name: "Asia Brewery",
@@ -170,6 +170,7 @@ const supporters: Supporter[] = [
     name: "SMYPC",
     logoUrl: "/generated_images/supporters/SMYPC.jpg",
     url: "https://smypc.com",
+    scale: 1.1,
   },
   {
     name: "Manila Water",
@@ -180,7 +181,7 @@ const supporters: Supporter[] = [
   {
     name: "Iceberg",
     logoUrl: "/generated_images/supporters/Iceberg.png",
-    scale: 1.4,
+    scale: 1.5,
   },
   {
     name: "Frabelle",
@@ -257,11 +258,6 @@ const supporters: Supporter[] = [
     logoUrl: "/generated_images/supporters/glacier.jpg",
     url: "https://glacier.com.ph/",
     scale: 1.9,
-  },
-  {
-    name: "DREPCORE",
-    logoUrl: "/generated_images/supporters/DREPCORE.jpg",
-    scale: 1.3,
   },
   {
     name: "JBC Food Corporation",
@@ -430,10 +426,35 @@ const supporters: Supporter[] = [
     scale: 1.3,
   },
   {
+    name: "Global Renewables Alliance",
+    logoUrl: "/generated_images/supporters/GRA.png",
+    scale: 1.1,
+  },
+  {
+    name: "Polytechnic University of the Philippines",
+    logoUrl: "/generated_images/supporters/PUP.png",
+    scale: 1.2,
+  },
+  {
+    name: "PUPwired",
+    logoUrl: "/generated_images/supporters/PUPwired.png",
+    scale: 1.2,
+  },
+  {
+    name: "Race to Net Zero",
+    logoUrl: "/generated_images/supporters/RaceToNetZero.png",
+    scale: 1.2,
+  },
+  {
+    name: "SIHM",
+    logoUrl: "/generated_images/supporters/sihm.png",
+    scale: 1.2,
+  },
+  {
     name: "Eight-8-Ate Holdings, Inc.'s",
     logoUrl: "/generated_images/supporters/eight.png",
     url: "https://eight8ate.ph/",
-    scale: 1.2,
+    scale: 1.3,
     size: "large",
   },
 ];
