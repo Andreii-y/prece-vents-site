@@ -24,6 +24,13 @@ const partners: Supporter[] = [
     size: "large",
   },
   {
+    name: "National Grid Corporation of the Philippine",
+    logoUrl: "/generated_images/supporters/ngcp.png",
+    url: "https://www.ngcp.ph/",
+    scale: 1.1,
+    size: "large",
+  },
+  {
     name: "PHILRECA",
     logoUrl: "/generated_images/supporters/philreca.png",
     url: "https://web.philreca.org/",
