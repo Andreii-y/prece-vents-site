@@ -150,10 +150,12 @@ const remainingRows: Sponsor[][] = [
     {
       name: "Chomar Unitrade Services Co. Ltd.",
       logoUrl: "/generated_images/sponsors/chomar.png",
+      url: "https://chomarunitrade.com/"
     },
     {
       name: "Fluke",
       logoUrl: "/generated_images/sponsors/fluke.png",
+      url: "https://www.fluke.com/"
     },
   ],
 ];

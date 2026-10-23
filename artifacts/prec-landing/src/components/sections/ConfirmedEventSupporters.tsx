@@ -6,6 +6,7 @@ interface Supporter {
   scale?: number;
   url?: string;
   size?: "default" | "large";
+  ownRow?: boolean; // true = ilalagay sa sariling row sa ibaba ng category
 }
 
 interface SupporterCategory {
@@ -16,16 +17,25 @@ interface SupporterCategory {
 
 const partners: Supporter[] = [
   {
+    name: "Department of Energy",
+    logoUrl: "/generated_images/supporters/doe.png",
+    url: "https://doe.gov.ph/",
+    scale: 1.3,
+    size: "large",
+  },
+  {
     name: "PHILRECA",
     logoUrl: "/generated_images/supporters/philreca.png",
     url: "https://web.philreca.org/",
     scale: 1.3,
+    size: "large",
   },
   {
     name: "Independent Electricity Market Operator of the Philippines Inc.",
     logoUrl: "/generated_images/supporters/IEMOP.png",
     url: "https://www.iemop.ph/",
     scale: 1.1,
+    size: "large",
   },
   {
     name: "CCI France Philippines",
@@ -42,18 +52,6 @@ const partners: Supporter[] = [
     name: "PropTech Consortium of the Philippines",
     logoUrl: "/generated_images/supporters/proptech.jpg",
     url: "https://www.proptech.ph/",
-    scale: 1.2,
-  },
-  {
-    name: "Keepital",
-    logoUrl: "/generated_images/supporters/keepital.jpg",
-    url: "https://keepital.com",
-    scale: 1.4,
-  },
-  {
-    name: "Philippine Infrastructure & Construction Club",
-    logoUrl: "/generated_images/supporters/picc.jpg",
-    url: "https://picc.com.ph/",
     scale: 1.2,
   },
   {
@@ -428,27 +426,37 @@ const supporters: Supporter[] = [
   {
     name: "Global Renewables Alliance",
     logoUrl: "/generated_images/supporters/GRA.png",
+    url: "https://globalrenewablesalliance.org/",
     scale: 1.1,
   },
   {
     name: "Polytechnic University of the Philippines",
     logoUrl: "/generated_images/supporters/PUP.png",
+    url: "https://www.pup.edu.ph/",
     scale: 1.2,
   },
   {
     name: "PUPwired",
     logoUrl: "/generated_images/supporters/PUPwired.png",
+    url: "https://www.facebook.com/pupwired/",
     scale: 1.2,
   },
   {
     name: "Race to Net Zero",
     logoUrl: "/generated_images/supporters/RaceToNetZero.png",
+    url: "https://racetozeroph.com/",
     scale: 1.2,
   },
   {
-    name: "SIHM",
+    name: "School of International Hospitality Management",
     logoUrl: "/generated_images/supporters/sihm.png",
     scale: 1.2,
+  },
+  {
+    name: "VITRO Data Center",
+    logoUrl: "/generated_images/supporters/vitro.png",
+    url: "  https://vitrodc.com/",
+    scale: 1.3,
   },
   {
     name: "Eight-8-Ate Holdings, Inc.'s",
@@ -456,6 +464,7 @@ const supporters: Supporter[] = [
     url: "https://eight8ate.ph/",
     scale: 1.3,
     size: "large",
+    ownRow: true,
   },
 ];
 
@@ -467,16 +476,22 @@ const mediaPartners: Supporter[] = [
     scale: 1.2,
   },
   {
-    name: "Daily Tribune",
-    logoUrl: "/generated_images/supporters/DailyTribune.jpg",
-    url: "https://tribune.net.ph/",
-    scale: 1.2,
+    name: "Keepital",
+    logoUrl: "/generated_images/supporters/keepital.jpg",
+    url: "https://keepital.com",
+    scale: 1.4,
   },
   {
     name: "Inquirer",
     logoUrl: "/generated_images/supporters/inquirer.jpg",
     url: "https://www.inquirer.net/",
     scale: 1.3,
+  },
+  {
+    name: "Daily Tribune",
+    logoUrl: "/generated_images/supporters/DailyTribune.jpg",
+    url: "https://tribune.net.ph/",
+    scale: 1.2,
   },
   {
     name: "Business Mirror",
@@ -571,62 +586,67 @@ export function ConfirmedEventSupporters() {
           </motion.h2>
         </div>
 
-        {supporterCategories.map((category, index) => (
-          <div key={category.title} className={index > 0 ? "mt-16" : undefined}>
-            {index > 0 && (
-              <motion.h3
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                className="text-2xl md:text-5xl font-display font-semibold text-foreground text-center mb-8"
-              >
-                {category.title}
-              </motion.h3>
-            )}
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              className="flex flex-wrap justify-center gap-3 sm:gap-4 md:gap-6 max-w-5xl mx-auto"
-            >
-              {category.supporters
-                .filter((supporter) => !supporter.size)
-                .map((supporter) => (
-                  <LogoCard
-                    key={supporter.logoUrl}
-                    name={supporter.name}
-                    logoUrl={supporter.logoUrl}
-                    scale={supporter.scale}
-                    url={supporter.url}
-                    size={category.size}
-                  />
-                ))}
-            </motion.div>
+        {supporterCategories.map((category, index) => {
+          const sizeOf = (supporter: Supporter) =>
+            supporter.size ?? category.size ?? "default";
 
-            {/* mga logo na may sariling size (hal. Eight-8-Ate): laging nasa ibaba, sariling row */}
-            {category.supporters.some((supporter) => supporter.size) && (
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                className="flex flex-wrap justify-center gap-3 sm:gap-4 md:gap-6 max-w-5xl mx-auto mt-8 md:mt-12"
-              >
-                {category.supporters
-                  .filter((supporter) => supporter.size)
-                  .map((supporter) => (
+          // 1) malalaking logo: laging nasa taas, hiwalay na row
+          const largeItems = category.supporters.filter(
+            (supporter) => !supporter.ownRow && sizeOf(supporter) === "large",
+          );
+          // 2) normal na logo: nasa ilalim ng malalaki, hindi sila magtatabi
+          const normalItems = category.supporters.filter(
+            (supporter) => !supporter.ownRow && sizeOf(supporter) !== "large",
+          );
+          // 3) ownRow (hal. Eight-8-Ate): laging nasa pinakababa
+          const ownRowItems = category.supporters.filter(
+            (supporter) => supporter.ownRow,
+          );
+
+          const groups = [largeItems, normalItems, ownRowItems].filter(
+            (items) => items.length > 0,
+          );
+
+          return (
+            <div
+              key={category.title}
+              className={index > 0 ? "mt-16" : undefined}
+            >
+              {index > 0 && (
+                <motion.h3
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  className="text-2xl md:text-5xl font-display font-semibold text-foreground text-center mb-8"
+                >
+                  {category.title}
+                </motion.h3>
+              )}
+              {groups.map((items, groupIndex) => (
+                <motion.div
+                  key={groupIndex}
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  className={`flex flex-wrap justify-center gap-3 sm:gap-4 md:gap-6 max-w-5xl mx-auto ${
+                    groupIndex > 0 ? "mt-8 md:mt-12" : ""
+                  }`}
+                >
+                  {items.map((supporter) => (
                     <LogoCard
                       key={supporter.logoUrl}
                       name={supporter.name}
                       logoUrl={supporter.logoUrl}
                       scale={supporter.scale}
                       url={supporter.url}
-                      size={supporter.size}
+                      size={sizeOf(supporter)}
                     />
                   ))}
-              </motion.div>
-            )}
-          </div>
-        ))}
+                </motion.div>
+              ))}
+            </div>
+          );
+        })}
       </div>
     </section>
   );
