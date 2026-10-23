@@ -31,6 +31,13 @@ const partners: Supporter[] = [
     size: "large",
   },
   {
+    name: "Renewable Energy Management Bureau",
+    logoUrl: "/generated_images/supporters/remb.jpg",
+    url: "https://doe.gov.ph/renewable-energy-management-bureau",
+    scale: 1.8,
+    size: "large",
+  },
+  {
     name: "PHILRECA",
     logoUrl: "/generated_images/supporters/philreca.png",
     url: "https://web.philreca.org/",
@@ -597,15 +604,15 @@ export function ConfirmedEventSupporters() {
           const sizeOf = (supporter: Supporter) =>
             supporter.size ?? category.size ?? "default";
 
-          // 1) malalaking logo: laging nasa taas, hiwalay na row
+          // large logo, laging nasa taas, hiwalay na row
           const largeItems = category.supporters.filter(
             (supporter) => !supporter.ownRow && sizeOf(supporter) === "large",
           );
-          // 2) normal na logo: nasa ilalim ng malalaki, hindi sila magtatabi
+          // normal logo nasa ilalim ng latge, hindi  magtatabi
           const normalItems = category.supporters.filter(
             (supporter) => !supporter.ownRow && sizeOf(supporter) !== "large",
           );
-          // 3) ownRow (hal. Eight-8-Ate): laging nasa pinakababa
+          // ownRow, laging nasa pinakababa
           const ownRowItems = category.supporters.filter(
             (supporter) => supporter.ownRow,
           );
