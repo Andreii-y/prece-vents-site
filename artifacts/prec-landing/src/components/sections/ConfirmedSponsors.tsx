@@ -61,104 +61,121 @@ const mediumSponsors: Sponsor[] = [
   },
 ];
 
-// TIER 4 — the rest (standard size), laid out row by row
-const remainingRows: Sponsor[][] = [
-  [
-    {
-      name: "Huawei",
-      logoUrl: "/generated_images/sponsors/huawei.png",
-      url: "https://www.huawei.com/en/",
-      scale: 1.2,
-    },
-    {
-      name: "Jinko Solar",
-      logoUrl: "/generated_images/sponsors/JINKO.jpeg",
-      url: "https://www.jinkessolar.com/",
-      scale: 2.2,
-    },
-    {
-      name: "The Lantau Group",
-      logoUrl: "/generated_images/sponsors/TLG.jpg",
-      url: "https://www.lantaugroup.com",
-      scale: 1.1,
-    },
-  ],
-  [
-    {
-      name: "GEOINNOVATIVE",
-      logoUrl: "/generated_images/sponsors/GeoInnovative.png",
-      url: "https://www.geoinnovative.com/",
-      scale: 1.6,
-    },
-    {
-      name: "ALSONS POWER GROUP",
-      logoUrl: "/generated_images/sponsors/alson.jpg",
-      url: "https://alsonspower.com/",
-      scale: 1.3,
-    },
-    {
-      name: "FDC Retail Electricity Sales Corporation",
-      logoUrl: "/generated_images/sponsors/fdcre.png",
-      url: "https://fdcutilities.com/core-business/retail-electricity-supply/",
-      scale: 2.3,
-    },
-  ],
-  [
-    {
-      name: "FDC Green Energy Corp.",
-      logoUrl: "/generated_images/sponsors/fdcge.png",
-      url: "https://fdcutilities.com/",
-      scale: 1.6,
-    },
-    {
-      name: "Fluence",
-      logoUrl: "/generated_images/supporters/FLUENCE.png",
-      url: "https://fluenceenergy.com",
-    },
-    {
-      name: "Trees",
-      logoUrl: "/generated_images/supporters/TREES.png",
-      url: "https://trees-kaltimex.com.ph",
-      scale: 1.2,
-    },
-  ],
-  [
-    {
-      name: "GAC",
-      logoUrl: "/generated_images/supporters/GAC.png",
-      url: "https://www.gac.com/philippines",
-      scale: 1.2,
-    },
-    {
-      name: "Upgrade Energy Philippines",
-      logoUrl: "/generated_images/supporters/ugep.png",
-      url: "https://ugep-energy.com/",
-      scale: 1.1,
-    },
-    {
-      name: "ZNShine Solar",
-      logoUrl: "/generated_images/sponsors/ZNSHINE.jpeg",
-      url: "https://www.znshinesolar.com",
-      scale: 1.1,
-    },
-    {
-      name: "EA Drone",
-      logoUrl: "/generated_images/sponsors/EA.jpg",
-      url: "https://www.facebook.com/share/1GyW1gKHLe/",
-      scale: 1.3,
-    },
-    {
-      name: "Chomar Unitrade Services Co. Ltd.",
-      logoUrl: "/generated_images/sponsors/chomar.png",
-      url: "https://chomarunitrade.com/"
-    },
-    {
-      name: "Fluke",
-      logoUrl: "/generated_images/sponsors/fluke.png",
-      url: "https://www.fluke.com/"
-    },
-  ],
+// TIER 4 — everyone else (standard size). Just keep adding sponsors to this
+// flat list; they are automatically split into rows of REMAINING_PER_ROW.
+const REMAINING_PER_ROW = 5;
+
+const remainingSponsors: Sponsor[] = [
+  {
+    name: "Huawei",
+    logoUrl: "/generated_images/sponsors/huawei.png",
+    url: "https://www.huawei.com/en/",
+    scale: 1.2,
+  },
+  {
+    name: "Jinko Solar",
+    logoUrl: "/generated_images/sponsors/JINKO.jpeg",
+    url: "https://www.jinkessolar.com/",
+    scale: 2.2,
+  },
+  {
+    name: "The Lantau Group",
+    logoUrl: "/generated_images/sponsors/TLG.jpg",
+    url: "https://www.lantaugroup.com",
+    scale: 1.1,
+  },
+  {
+    name: "GEOINNOVATIVE",
+    logoUrl: "/generated_images/sponsors/GeoInnovative.png",
+    url: "https://www.geoinnovative.com/",
+    scale: 1.6,
+  },
+  {
+    name: "ALSONS POWER GROUP",
+    logoUrl: "/generated_images/sponsors/alson.jpg",
+    url: "https://alsonspower.com/",
+    scale: 1.3,
+  },
+  {
+    name: "FDC Retail Electricity Sales Corporation",
+    logoUrl: "/generated_images/sponsors/fdcre.png",
+    url: "https://fdcutilities.com/core-business/retail-electricity-supply/",
+    scale: 2.3,
+  },
+  {
+    name: "FDC Green Energy Corp.",
+    logoUrl: "/generated_images/sponsors/fdcge.png",
+    url: "https://fdcutilities.com/",
+    scale: 1.6,
+  },
+  {
+    name: "Fluence",
+    logoUrl: "/generated_images/supporters/FLUENCE.png",
+    url: "https://fluenceenergy.com",
+  },
+  {
+    name: "Trees",
+    logoUrl: "/generated_images/supporters/TREES.png",
+    url: "https://trees-kaltimex.com.ph",
+    scale: 1.2,
+  },
+  {
+    name: "GAC",
+    logoUrl: "/generated_images/supporters/GAC.png",
+    url: "https://www.gac.com/philippines",
+    scale: 1.2,
+  },
+  {
+    name: "Upgrade Energy Philippines",
+    logoUrl: "/generated_images/supporters/ugep.png",
+    url: "https://ugep-energy.com/",
+    scale: 1.1,
+  },
+  {
+    name: "ZNShine Solar",
+    logoUrl: "/generated_images/sponsors/ZNSHINE.jpeg",
+    url: "https://www.znshinesolar.com",
+    scale: 1.1,
+  },
+  {
+    name: "EA Drone",
+    logoUrl: "/generated_images/sponsors/EA.jpg",
+    url: "https://www.facebook.com/share/1GyW1gKHLe/",
+    scale: 1.3,
+  },
+  {
+    name: "Chomar Unitrade Services Co. Ltd.",
+    logoUrl: "/generated_images/sponsors/chomar.png",
+    url: "https://chomarunitrade.com/",
+  },
+  {
+    name: "Fluke",
+    logoUrl: "/generated_images/sponsors/fluke.png",
+    url: "https://www.fluke.com/",
+  },
+  {
+    name: "TCL",
+    logoUrl: "/generated_images/sponsors/TCL.png",
+  },
+  {
+    name: "Presidium",
+    logoUrl: "/generated_images/sponsors/presidium.png",
+  },
+  {
+    name: "Xcel",
+    logoUrl: "/generated_images/sponsors/xcel.png",
+  },
 ];
+
+function chunk<T>(items: T[], size: number): T[][] {
+  const rows: T[][] = [];
+  for (let i = 0; i < items.length; i += size) {
+    rows.push(items.slice(i, i + size));
+  }
+  return rows;
+}
+
+const remainingRows: Sponsor[][] = chunk(remainingSponsors, REMAINING_PER_ROW);
 
 const CARD_SIZE_CLASSES: Record<CardSize, string> = {
   // Tier 1: First Gen
@@ -272,13 +289,13 @@ export function ConfirmedSponsors() {
             />
           </div>
 
-          {/* Tier 2: SMGP and Berde (large) */}
+          {/* Tier 2: SMGP, Berde, TCS (large) */}
           <SponsorRow sponsors={largeSponsors} size="large" />
 
           {/* Tier 3: Buskowitz, Peak Energy, TotalEnergies (medium) */}
           <SponsorRow sponsors={mediumSponsors} size="medium" />
 
-          {/* Tier 4: everyone else (default / standard) */}
+          {/* Tier 4: everyone else (default / standard), 5 per row */}
           {remainingRows.map((row, rowIndex) => (
             <SponsorRow key={rowIndex} sponsors={row} size="default" />
           ))}
