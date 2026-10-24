@@ -147,23 +147,28 @@ const remainingSponsors: Sponsor[] = [
     name: "Chomar Unitrade Services Co. Ltd.",
     logoUrl: "/generated_images/sponsors/chomar.png",
     url: "https://chomarunitrade.com/",
+    scale: 1.2,
   },
   {
     name: "Fluke",
     logoUrl: "/generated_images/sponsors/fluke.png",
     url: "https://www.fluke.com/",
+    scale: 1.1,
   },
   {
     name: "TCL",
     logoUrl: "/generated_images/sponsors/TCL.png",
+    scale: 1.1,
   },
   {
     name: "Presidium",
     logoUrl: "/generated_images/sponsors/presidium.png",
+    scale: 1.4,
   },
   {
     name: "Xcel",
     logoUrl: "/generated_images/sponsors/xcel.png",
+    scale: 2.2,
   },
 ];
 
