@@ -109,23 +109,6 @@ const remainingSponsors: Sponsor[] = [
     scale: 1.6,
   },
   {
-    name: "Fluence",
-    logoUrl: "/generated_images/supporters/FLUENCE.png",
-    url: "https://fluenceenergy.com",
-  },
-  {
-    name: "Trees",
-    logoUrl: "/generated_images/supporters/TREES.png",
-    url: "https://trees-kaltimex.com.ph",
-    scale: 1.2,
-  },
-  {
-    name: "GAC",
-    logoUrl: "/generated_images/supporters/GAC.png",
-    url: "https://www.gac.com/philippines",
-    scale: 1.2,
-  },
-  {
     name: "Upgrade Energy Philippines",
     logoUrl: "/generated_images/supporters/ugep.png",
     url: "https://ugep-energy.com/",
@@ -169,6 +152,23 @@ const remainingSponsors: Sponsor[] = [
     name: "Xcel",
     logoUrl: "/generated_images/sponsors/xcel.png",
     scale: 2.2,
+  },
+  {
+    name: "Fluence",
+    logoUrl: "/generated_images/supporters/FLUENCE.png",
+    url: "https://fluenceenergy.com",
+  },
+  {
+    name: "Trees",
+    logoUrl: "/generated_images/supporters/TREES.png",
+    url: "https://trees-kaltimex.com.ph",
+    scale: 1.2,
+  },
+  {
+    name: "GAC",
+    logoUrl: "/generated_images/supporters/GAC.png",
+    url: "https://www.gac.com/philippines",
+    scale: 1.2,
   },
 ];
 
