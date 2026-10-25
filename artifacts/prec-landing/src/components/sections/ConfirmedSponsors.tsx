@@ -62,9 +62,8 @@ const mediumSponsors: Sponsor[] = [
 ];
 
 // TIER 4 — everyone else (standard size). Just keep adding sponsors to this
-// flat list; they are automatically split into rows of REMAINING_PER_ROW.
-const REMAINING_PER_ROW = 5;
-
+// flat list; they flow together in ONE wrapping group, so the rows fill up
+// naturally on every screen size (no forced break after a fixed count).
 const remainingSponsors: Sponsor[] = [
   {
     name: "Huawei",
@@ -172,16 +171,6 @@ const remainingSponsors: Sponsor[] = [
   },
 ];
 
-function chunk<T>(items: T[], size: number): T[][] {
-  const rows: T[][] = [];
-  for (let i = 0; i < items.length; i += size) {
-    rows.push(items.slice(i, i + size));
-  }
-  return rows;
-}
-
-const remainingRows: Sponsor[][] = chunk(remainingSponsors, REMAINING_PER_ROW);
-
 const CARD_SIZE_CLASSES: Record<CardSize, string> = {
   // Tier 1: First Gen
   xl: "p-4 sm:p-6 md:p-8 h-28 sm:h-40 md:h-48 w-40 sm:w-64 md:w-80",
@@ -233,12 +222,16 @@ function LogoCard({
 function SponsorRow({
   sponsors,
   size = "default",
+  className = "",
 }: {
   sponsors: Sponsor[];
   size?: CardSize;
+  className?: string;
 }) {
   return (
-    <div className="flex flex-wrap justify-center gap-3 sm:gap-4 md:gap-6">
+    <div
+      className={`flex flex-wrap justify-center gap-3 sm:gap-4 md:gap-6 ${className}`}
+    >
       {sponsors.map((sponsor) => (
         <LogoCard
           key={sponsor.logoUrl}
@@ -300,10 +293,13 @@ export function ConfirmedSponsors() {
           {/* Tier 3: Buskowitz, Peak Energy, TotalEnergies (medium) */}
           <SponsorRow sponsors={mediumSponsors} size="medium" />
 
-          {/* Tier 4: everyone else (default / standard), 5 per row */}
-          {remainingRows.map((row, rowIndex) => (
-            <SponsorRow key={rowIndex} sponsors={row} size="default" />
-          ))}
+          {/* Tier 4: everyone else (default / standard) — one wrapping group,
+              max-w-5xl keeps it at 5 per row on desktop */}
+          <SponsorRow
+            sponsors={remainingSponsors}
+            size="default"
+            className="w-full max-w-5xl"
+          />
         </motion.div>
       </div>
     </section>

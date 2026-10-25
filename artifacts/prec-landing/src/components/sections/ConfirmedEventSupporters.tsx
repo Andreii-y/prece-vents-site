@@ -473,6 +473,47 @@ const supporters: Supporter[] = [
     scale: 1.3,
   },
   {
+    name: "Eton Properties Philippines, Inc.",
+    logoUrl: "/generated_images/supporters/eton.png",
+    url: "https://eton.com.ph/",
+    scale: 1.3,
+  },
+  {
+    name: "Far Eastern University",
+    logoUrl: "/generated_images/supporters/feu.png",
+    url: "https://www.feu.edu.ph/",
+    scale: 1.3,
+  },
+  {
+    name: "First Atkins Holdings Corp.",
+    logoUrl: "/generated_images/supporters/atkins.png",
+    url: "https://atkinsimport.com.ph/",
+    scale: 1.3,
+  },
+  {
+    name: "Motolite Energy Solutions",
+    logoUrl: "/generated_images/supporters/motolite.jpg",
+    url: "https://www.motolite.com/",
+    scale: 1.3,
+  },
+  {
+    name: "Pro-Excel Property Managers, Inc.",
+    logoUrl: "/generated_images/supporters/ppmi.png",
+    scale: 1.1,
+  },
+  {
+    name: "TAGUM AGRICULTURAL DEVELOPMENT COMPANY, INC. ",
+    logoUrl: "/generated_images/supporters/tdc.png",
+    url: "https://www.anflocor.com/tadeco",
+    scale: 1.1,
+  },
+  {
+    name: "University of Science and Technology of Southern Philippines",
+    logoUrl: "/generated_images/supporters/ustp.png",
+    url: "https://www.ustp.edu.ph/",
+    scale: 1.3,
+  },
+  {
     name: "Eight-8-Ate Holdings, Inc.'s",
     logoUrl: "/generated_images/supporters/eight.png",
     url: "https://eight8ate.ph/",
