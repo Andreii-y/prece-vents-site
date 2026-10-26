@@ -58,6 +58,12 @@ const partners: Supporter[] = [
     scale: 1.3,
   },
   {
+    name: "Global Renewables Alliance",
+    logoUrl: "/generated_images/sponsors/gra.png",
+    url: "https://globalrenewablesalliance.org",
+    scale: 1.1,
+  },
+  {
     name: "FESSIA",
     logoUrl: "/generated_images/supporters/fessia.png",
     url: "https://fessia.org/",
@@ -73,12 +79,7 @@ const partners: Supporter[] = [
     logoUrl: "/generated_images/supporters/TradeIL.jpg",
     scale: 1.5,
   },
-  {
-    name: "Global Renewables Alliance",
-    logoUrl: "/generated_images/sponsors/gra.png",
-    url: "https://globalrenewablesalliance.org",
-    scale: 1.1,
-  },
+
 ];
 
 const supporters: Supporter[] = [
