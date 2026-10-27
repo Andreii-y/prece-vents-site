@@ -561,6 +561,18 @@ const mediaPartners: Supporter[] = [
     url: "https://www.manilatimes.net/",
     scale: 1.2,
   },
+  {
+    name: "Philippine Daily Inquirer",
+    logoUrl: "/generated_images/supporters/pdinq.png",
+    url: "https://inquirer.com.ph",
+    scale: 1.2,
+  },
+  {
+    name: "Inquirer Business",
+    logoUrl: "/generated_images/supporters/inqb.png",
+    url: "https://business.inquirer.net",
+    scale: 1.2,
+  },
 ];
 
 const supporterCategories: SupporterCategory[] = [
