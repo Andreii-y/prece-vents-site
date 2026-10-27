@@ -439,12 +439,6 @@ const supporters: Supporter[] = [
     scale: 1.3,
   },
   {
-    name: "Global Renewables Alliance",
-    logoUrl: "/generated_images/supporters/GRA.png",
-    url: "https://globalrenewablesalliance.org/",
-    scale: 1.1,
-  },
-  {
     name: "Polytechnic University of the Philippines",
     logoUrl: "/generated_images/supporters/PUP.png",
     url: "https://www.pup.edu.ph/",
