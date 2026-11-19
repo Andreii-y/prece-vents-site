@@ -30,24 +30,6 @@ export function PreRegistrationTeaser() {
               Edition 2027!
             </strong>
           </p>
-          <Button
-            asChild
-            variant="outline"
-            className="mt-8 border-white text-white hover:bg-white hover:text-[#3D7A8C]"
-          >
-            <Link
-              href="/pre-register-2027"
-              onClick={() =>
-                trackEvent("preregistration_cta_clicked", {
-                  edition: 2027,
-                  location: "homepage_teaser",
-                })
-              }
-            >
-              Pre-Registration for the 5th Edition 2027
-              <ArrowRight className="h-4 w-4" />
-            </Link>
-          </Button>
         </motion.div>
       </div>
     </section>

@@ -15,6 +15,12 @@ export const ROUTE_METADATA: Record<string, RouteMetadata> = {
       "Join Philippine renewable energy leaders on October 28–29, 2026, at City of Dreams Manila for insights, partnerships, and clean energy solutions.",
     path: "/",
   },
+  "/4th-edition": {
+    title: "4th Edition 2026 Archive | Philippine Renewable Energy Conference",
+    description:
+      "Revisit the 4th Philippine Renewable Energy Conference & Exhibition 2026 at City of Dreams Manila, including its speakers, sponsors, partners and event highlights.",
+    path: "/4th-edition",
+  },
   "/register": {
     title: "Register for PhREC 2026 | Renewable Energy Conference",
     description:

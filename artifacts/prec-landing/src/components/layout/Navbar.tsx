@@ -14,11 +14,12 @@ export function Navbar() {
   });
 
   const isHomePage = location.split("?")[0] === "/";
+  const isArchivedEdition = location.split("?")[0] === "/4th-edition";
+  const isEditionPage = isHomePage || isArchivedEdition;
   const isSolid = isScrolled || !isHomePage;
 
   const scrollTo = (id: string) => {
-    const isHome = location.split("?")[0] === "/";
-    if (!isHome) {
+    if (!isEditionPage) {
       navigate(`/?scroll=${id}`);
       return;
     }
@@ -53,7 +54,7 @@ export function Navbar() {
         <button
           type="button"
           onClick={() => {
-            if (location.split("?")[0] === "/") {
+            if (isEditionPage) {
               window.scrollTo({ top: 0, behavior: "smooth" });
             } else {
               navigate("/");
@@ -119,6 +120,7 @@ export function Navbar() {
           </Link>
         </nav>
 
+        {!isArchivedEdition && (
         <div className="flex items-center gap-4 justify-self-end">
           {/* Register Button */}
           <Button
@@ -134,6 +136,7 @@ export function Navbar() {
             JOIN NOW!
           </Button>
         </div>
+        )}
       </div>
     </motion.header>
   );

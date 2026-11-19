@@ -210,6 +210,7 @@ function decodeAssetPath(value) {
 
 const contentTypes = {
   ".css": "text/css; charset=utf-8",
+  ".avif": "image/avif",
   ".gif": "image/gif",
   ".html": "text/html; charset=utf-8",
   ".ico": "image/x-icon",
@@ -276,6 +277,7 @@ if (!address || typeof address === "string") {
 }
 
 let browser;
+const validatedImageUrls = new Set();
 
 try {
   const executablePath =
@@ -293,6 +295,7 @@ try {
   for (const route of routes) {
     const page = await browser.newPage();
     const hydrationErrors = [];
+    const failedImages = [];
 
     page.on("console", (message) => {
       if (/hydration|did not match/i.test(message.text())) {
@@ -301,6 +304,11 @@ try {
     });
     page.on("pageerror", (error) => {
       hydrationErrors.push(error.message);
+    });
+    page.on("response", (response) => {
+      if (response.request().resourceType() === "image" && response.status() >= 400) {
+        failedImages.push(`${response.status()} ${response.url()}`);
+      }
     });
 
     try {
@@ -316,6 +324,43 @@ try {
       }
 
       console.log(`Hydrated ${route}`);
+
+      if (route === "/" || route === "/4th-edition") {
+        const imageUrls = await page.$$eval(
+          "img, picture source",
+          (elements) => elements.flatMap((element) => {
+            const urls = [];
+            const src = element.getAttribute("src");
+            const srcset = element.getAttribute("srcset");
+            if (src) urls.push(new URL(src, document.baseURI).href);
+            if (srcset) {
+              for (const candidate of srcset.split(",")) {
+                const url = candidate.trim().replace(/\s+\d+(?:\.\d+)?[wx]$/, "");
+                urls.push(new URL(url, document.baseURI).href);
+              }
+            }
+            return urls;
+          }),
+        );
+
+        // Check every local candidate, including images not yet requested by
+        // native lazy loading and responsive picture sources not selected here.
+        for (const url of new Set(imageUrls)) {
+          if (!url.startsWith(`http://127.0.0.1:${address.port}/`)) continue;
+          if (validatedImageUrls.has(url)) continue;
+          const response = await fetch(url);
+          await response.arrayBuffer();
+          if (!response.ok || !response.headers.get("content-type")?.startsWith("image/")) {
+            throw new Error(`Invalid image on ${route}: ${response.status} ${url}`);
+          }
+          validatedImageUrls.add(url);
+        }
+
+        if (failedImages.length > 0) {
+          throw new Error(`Image requests failed on ${route}:\n${failedImages.join("\n")}`);
+        }
+        console.log(`Validated image URLs for ${route} (including lazy/responsive candidates)`);
+      }
     } finally {
       await page.close();
     }

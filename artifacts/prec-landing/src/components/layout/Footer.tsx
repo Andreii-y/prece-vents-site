@@ -4,10 +4,12 @@ import { trackEvent } from "@/lib/analytics";
 
 export function Footer() {
   const [location, navigate] = useLocation();
+  const isArchivedEdition = location.split("?")[0] === "/4th-edition";
+  const isEditionPage = location.split("?")[0] === "/" || isArchivedEdition;
   const scrollTo = (id: string, e: React.MouseEvent<HTMLAnchorElement>) => {
     e.preventDefault();
 
-    if (location.split("?")[0] !== "/") {
+    if (!isEditionPage) {
       navigate(`/?scroll=${id}`);
       return;
     }
@@ -89,7 +91,7 @@ export function Footer() {
               <li>
                 <a
                   href={
-                    location.split("?")[0] === "/"
+                    isEditionPage
                       ? "#introduction"
                       : "/?scroll=introduction"
                   }
@@ -103,7 +105,7 @@ export function Footer() {
               <li>
                 <a
                   href={
-                    location.split("?")[0] === "/"
+                    isEditionPage
                       ? "#speakers"
                       : "/?scroll=speakers"
                   }
@@ -126,7 +128,7 @@ export function Footer() {
               <li>
                 <a
                   href={
-                    location.split("?")[0] === "/"
+                    isEditionPage
                       ? "#past-events"
                       : "/?scroll=past-events"
                   }
@@ -137,6 +139,7 @@ export function Footer() {
                 </a>
               </li>
 
+              {!isArchivedEdition && (
               <li>
                 <Link
                   href="/register"
@@ -151,6 +154,7 @@ export function Footer() {
                   JOIN NOW!
                 </Link>
               </li>
+              )}
             </ul>
           </div>
 

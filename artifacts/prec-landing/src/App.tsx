@@ -7,6 +7,7 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import NotFound from "@/pages/not-found";
 import { Route, Switch, Router as WouterRouter } from "wouter";
 import Home from "@/pages/Home";
+import FifthEditionPage from "@/pages/FifthEditionPage";
 import PreviousSponsorsPage from "@/pages/PreviousSponsorsPage";
 import EventsGalleryPage from "@/pages/EventsGalleryPage";
 import PreRegister2027Page from "@/pages/PreRegister2027Page";
@@ -16,7 +17,8 @@ const PUBLIC_ROUTES: ReadonlyArray<{
   path: string;
   component: ComponentType;
 }> = [
-  { path: "/", component: Home },
+  { path: "/", component: FifthEditionPage },
+  { path: "/4th-edition", component: Home },
   { path: "/previous-sponsors", component: PreviousSponsorsPage },
   { path: "/events-gallery", component: EventsGalleryPage },
   { path: "/pre-register-2027", component: PreRegister2027Page },

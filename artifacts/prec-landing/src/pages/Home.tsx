@@ -1,4 +1,5 @@
 import { useEffect } from "react";
+import { Link } from "wouter";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { Hero } from "@/components/sections/Hero";
@@ -23,7 +24,7 @@ import { applyRouteMetadata, ROUTE_METADATA } from "@/lib/seo";
 
 export default function Home() {
   useEffect(() => {
-    applyRouteMetadata(ROUTE_METADATA["/"]);
+    applyRouteMetadata(ROUTE_METADATA["/4th-edition"]);
 
     const scrollTarget = new URLSearchParams(window.location.search).get(
       "scroll",
@@ -37,7 +38,7 @@ export default function Home() {
       document.getElementById(scrollTarget)?.scrollIntoView({
         behavior: "smooth",
       });
-      window.history.replaceState(null, "", "/");
+      window.history.replaceState(null, "", "/4th-edition");
     });
   }, []);
 
@@ -46,6 +47,14 @@ export default function Home() {
       <Navbar />
 
       <main className="flex-1">
+        <div className="bg-dark-teal px-4 pb-4 pt-28 text-center">
+          <Link
+            href="/"
+            className="inline-flex font-semibold text-gold underline underline-offset-4 hover:text-white"
+          >
+            Visit the 5th Edition →
+          </Link>
+        </div>
         <Hero />
         <Introduction />
         <ExperienceMore />
