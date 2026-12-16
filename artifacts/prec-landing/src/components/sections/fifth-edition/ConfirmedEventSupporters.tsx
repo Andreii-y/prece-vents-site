@@ -24,7 +24,7 @@ const partners: Supporter[] = [
     size: "large",
   },
   {
-    name: "National Grid Corporation of the Philippine",
+    name: "National Grid Corporation of the Philippines",
     logoUrl: "/generated_images/supporters/ngcp.png",
     url: "https://www.ngcp.ph/",
     scale: 1.1,
@@ -509,7 +509,7 @@ const supporters: Supporter[] = [
     scale: 1.3,
   },
   {
-    name: "Eight-8-Ate Holdings, Inc.'s",
+    name: "Eight-8-Ate Holdings, Inc.",
     logoUrl: "/generated_images/supporters/eight.png",
     url: "https://eight8ate.ph/",
     scale: 1.3,

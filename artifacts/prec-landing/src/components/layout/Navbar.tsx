@@ -126,7 +126,7 @@ export function Navbar() {
           <Button
             onClick={() => {
               trackEvent("registration_cta_clicked", {
-                edition: 2026,
+                edition: 2027,
                 location: "navbar",
               });
               navigate("/register");

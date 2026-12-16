@@ -102,7 +102,7 @@ export function Registration() {
       {
         onSuccess: () => {
           trackEvent("registration_completed", {
-            edition: 2026,
+            edition: 2027,
             registration_type: data.registration_type,
           });
           setIsSuccess(true);

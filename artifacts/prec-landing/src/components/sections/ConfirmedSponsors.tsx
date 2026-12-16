@@ -74,7 +74,7 @@ const remainingSponsors: Sponsor[] = [
   {
     name: "Jinko Solar",
     logoUrl: "/generated_images/sponsors/JINKO.jpeg",
-    url: "https://www.jinkessolar.com/",
+    url: "https://www.jinkosolar.com/",
     scale: 2.2,
   },
   {

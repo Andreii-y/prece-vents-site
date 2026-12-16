@@ -1,4 +1,3 @@
-import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { useLocation } from "wouter";
@@ -12,49 +11,9 @@ const heroBg1920Avif = "/generated_images/hero-bg-2-1920.avif";
 const heroBg768Webp = "/generated_images/hero-bg-2-768.webp";
 const heroBg1440Webp = "/generated_images/hero-bg-2-1440.webp";
 const heroBg1920Webp = "/generated_images/hero-bg-2-1920.webp";
-const firstGenLogo = "/generated_images/FGen.png";
 
 export function Hero() {
   const [, navigate] = useLocation();
-
-  const [timeLeft, setTimeLeft] = useState({
-    days: 0,
-    hours: 0,
-    minutes: 0,
-    seconds: 0,
-  });
-
-  useEffect(() => {
-    // Target date: Oct 28, 2026 08:00 AM PHT (UTC+8)
-    const targetDate = new Date("2026-10-28T08:00:00+08:00").getTime();
-
-    const interval = setInterval(() => {
-      const now = new Date().getTime();
-      const difference = targetDate - now;
-
-      if (difference > 0) {
-        setTimeLeft({
-          days: Math.floor(difference / (1000 * 60 * 60 * 24)),
-          hours: Math.floor(
-            (difference % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60),
-          ),
-          minutes: Math.floor((difference % (1000 * 60 * 60)) / (1000 * 60)),
-          seconds: Math.floor((difference % (1000 * 60)) / 1000),
-        });
-      } else {
-        clearInterval(interval);
-      }
-    }, 1000);
-
-    return () => clearInterval(interval);
-  }, []);
-
-  const timeBlocks = [
-    { label: "Days", value: timeLeft.days },
-    { label: "Hours", value: timeLeft.hours },
-    { label: "Mins", value: timeLeft.minutes },
-    { label: "Secs", value: timeLeft.seconds },
-  ];
 
   const scrollTo = (id: string) => {
     const element = document.getElementById(id);
@@ -69,18 +28,18 @@ export function Hero() {
       <motion.button
         type="button"
         onClick={() => {
-          trackEvent("preregistration_cta_clicked", {
+          trackEvent("registration_cta_clicked", {
             edition: 2027,
             location: "floating_badge",
           });
-          navigate("/pre-register-2027");
+          navigate("/register");
         }}
         initial={{ opacity: 0, y: -10 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.6, delay: 0.6 }}
         className="fixed bottom-6 right-4 md:bottom-8 md:right-8 z-40 inline-flex items-center gap-2 rounded-full border-2 border-gold bg-gold px-10 py-4.5 text-base sm:text-lg font-bold text-black shadow-lg transition-colors hover:bg-gold/90"
       >
-        The 5th Edition 2027 →
+        Register for the 5th Edition 2027 →
       </motion.button>
 
       {/* Background Image with Overlay */}
@@ -118,59 +77,15 @@ export function Hero() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.2 }}
-            className="text-4xl md:text-6xl lg:text-7xl font-display font-bold text-white leading-tight md:leading-tight lg:leading-tight mb-6"
+            className="text-4xl md:text-6xl lg:text-7xl font-display font-bold text-white leading-tight md:leading-tight lg:leading-tight mb-8"
           >
-            The 4th Philippine <br className="hidden md:block" />
+            The 5th Philippine <br className="hidden md:block" />
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-secondary to-sky-blue">
               Renewable Energy
             </span>{" "}
             <br className="hidden md:block" />
-            Conference & Exhibition 2026
+            Conference & Exhibition 2027
           </motion.h1>
-
-          {/* Powered by: First Gen */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.2 }}
-            className="flex flex-col items-center justify-center gap-2 mb-8"
-          >
-            <span className="text-xl font-medium text-gold font-bold">
-              Powered by:
-            </span>
-            <img
-              src={firstGenLogo}
-              alt="First Gen"
-              width="3078"
-              height="1043"
-              fetchPriority="high"
-              decoding="async"
-              className="h-60 sm:h-68 w-auto object-contain"
-            />
-          </motion.div>
-
-          {/* Countdown Timer */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.3 }}
-            className="flex flex-wrap justify-center gap-4 max-w-2xl mx-auto mb-10"
-          >
-            {timeBlocks.map((block) => (
-              <div key={block.label} className="flex flex-col items-center">
-                <div className="w-16 h-20 sm:w-20 sm:h-24 bg-white/90 backdrop-blur-sm rounded-xl shadow-md border border-border flex items-center justify-center relative overflow-hidden">
-                  <div className="absolute inset-0 bg-gradient-to-b from-transparent to-black/5 pointer-events-none" />
-                  <div className="absolute top-1/2 left-0 right-0 h-px bg-border/50 pointer-events-none" />
-                  <span className="text-2xl sm:text-3xl font-display font-bold text-dark-teal tabular-nums">
-                    {block.value.toString().padStart(2, "0")}
-                  </span>
-                </div>
-                <span className="text-xs font-semibold text-white/80 mt-2 uppercase tracking-wider">
-                  {block.label}
-                </span>
-              </div>
-            ))}
-          </motion.div>
 
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -179,24 +94,14 @@ export function Hero() {
             className="flex flex-col sm:flex-row items-center justify-center gap-6 mb-12 text-white/90"
           >
             <div className="flex items-center gap-2">
-              <Calendar className="w-5 h-5 text-gold mt-0.5" />
-              <div className="flex flex-col">
-                <span className="font-medium text-white">
-                  October 28 to 29, 2026
-                </span>
-                <span className="text-sm text-white/70">
-                  (Wednesday, Thursday)
-                </span>
-              </div>
+              <Calendar className="w-5 h-5 text-gold" />
+              <span className="font-medium text-white">August 2027</span>
             </div>
             <div className="flex items-center gap-2">
               <MapPin className="w-5 h-5 text-gold" />
-              <div className="flex flex-col">
-                <span className="font-medium text-white">City of Dreams</span>
-                <span className="text-sm text-white/70">
-                  Manila, Philippines
-                </span>
-              </div>
+              <span className="font-medium text-white">
+                Manila, Philippines
+              </span>
             </div>
           </motion.div>
 
@@ -210,7 +115,7 @@ export function Hero() {
               size="lg"
               onClick={() => {
                 trackEvent("registration_cta_clicked", {
-                  edition: 2026,
+                  edition: 2027,
                   location: "hero",
                 });
                 navigate("/register");

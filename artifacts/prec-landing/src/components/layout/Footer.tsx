@@ -145,7 +145,7 @@ export function Footer() {
                   href="/register"
                   onClick={() =>
                     trackEvent("registration_cta_clicked", {
-                      edition: 2026,
+                      edition: 2027,
                       location: "footer",
                     })
                   }

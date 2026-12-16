@@ -17,8 +17,8 @@ export function Introduction() {
             Be Part of the Country&apos;s Leading Energy Event
           </h3>
           <p className="mt-5 text-base leading-8 text-muted-foreground">
-            Be part of the 4th Philippine Renewable Energy Conference &amp;
-            Exhibition 2026—the country&apos;s leading renewable energy event,
+            Be part of the 5th Philippine Renewable Energy Conference &amp;
+            Exhibition 2027—the country&apos;s leading renewable energy event,
             bringing together industry leaders, businesses, policymakers,
             investors, and technology providers.
           </p>
@@ -79,7 +79,8 @@ export function Introduction() {
             </p>
             <p>
               <span className="font-semibold text-foreground">
-                The 4th Philippine Renewable Energy Conference &amp; Exhibition
+                The 5th Philippine Renewable Energy Conference &amp; Exhibition
+                2027
               </span>{" "}
               returns to the spotlight, bringing together the Philippines&apos;
               and world&apos;s most influential energy leaders, policymakers,

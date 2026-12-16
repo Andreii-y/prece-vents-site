@@ -10,9 +10,9 @@ export type RouteMetadata = {
 
 export const ROUTE_METADATA: Record<string, RouteMetadata> = {
   "/": {
-    title: "4th Philippine Renewable Energy Conference & Exhibition 2026",
+    title: "5th Philippine Renewable Energy Conference & Exhibition 2027",
     description:
-      "Join Philippine renewable energy leaders on October 28–29, 2026, at City of Dreams Manila for insights, partnerships, and clean energy solutions.",
+      "Join Philippine renewable energy leaders in August 2027 in Manila, Philippines for insights, partnerships, and clean energy solutions.",
     path: "/",
   },
   "/4th-edition": {

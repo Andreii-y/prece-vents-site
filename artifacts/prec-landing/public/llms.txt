@@ -1,16 +1,16 @@
-# The 4th Philippine Renewable Energy Conference & Exhibition 2026
+# The 5th Philippine Renewable Energy Conference & Exhibition 2027
 
 > The premier gathering for renewable energy leaders, innovators, and
 > policy makers in the Philippines. Organized by e-vents Philippines.
 
-- Dates: October 28-29, 2026 (Wednesday-Thursday)
-- Location: City of Dreams Manila, Manila, Philippines
+- Dates: August 2027
+- Location: Manila, Philippines
 - Organizer: e-vents Philippines (https://e-vents.ph)
 - Official site: https://prece-vents.ph/
 
 ## Key sections
 
-- Registration: https://prece-vents.ph/#register
+- Registration: https://prece-vents.ph/register
 - Speakers: https://prece-vents.ph/#speakers
 - Sponsors: https://prece-vents.ph/#sponsors
 - Past Events: https://prece-vents.ph/#past-events

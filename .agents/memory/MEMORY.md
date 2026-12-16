@@ -2,4 +2,4 @@
 - [API code generation limitation](api-codegen-limitation.md) — Orval is currently incompatible with this workspace runtime; preserve coordinated manual contract edits.
 - [2027 mobile-number compatibility](preregistration-mobile-compatibility.md) — Historical pre-registrations may lack mobile numbers; all new submissions require one.
 - [Production-safe pre-rendering](prerender-hydration.md) — Server-render route HTML and resolve SSR image URLs through Vite’s production manifest.
-- [Conference edition separation](edition-separation.md) — Keep edition sections/data independent; the routing-only first step intentionally preserves old homepage wording.
+- [Conference edition separation](edition-separation.md) — Keep 5th Edition and 4th Edition archive sections and data independent.

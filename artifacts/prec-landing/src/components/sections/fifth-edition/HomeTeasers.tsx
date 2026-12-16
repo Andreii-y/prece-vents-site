@@ -17,17 +17,16 @@ export function PreRegistrationTeaser() {
           className="max-w-3xl mx-auto text-center"
         >
           <p className="text-sm font-semibold uppercase tracking-[0.2em] text-gold">
-            Looking ahead
+            Registration Open
           </p>
           <h2 className="mt-3 text-3xl md:text-4xl font-display font-bold">
             The 5th Edition 2027
           </h2>
           <p className="mt-4 text-white/80 leading-7">
-            Planning is underway. Register your interest now to be among the
-            first to hear when 2027 registration officially opens.{" "}
+            Registration is now open for the 5th Philippine Renewable Energy
+            Conference &amp; Exhibition 2027 in Manila, Philippines.{" "}
             <strong className="font-bold text-white">
-              Stay tuned for Early Bird updates as we gear up for the 5th
-              Edition 2027!
+              Secure your place today for August 2027!
             </strong>
           </p>
           <Button
@@ -36,15 +35,15 @@ export function PreRegistrationTeaser() {
             className="mt-8 border-white text-white hover:bg-white hover:text-[#3D7A8C]"
           >
             <Link
-              href="/pre-register-2027"
+              href="/register"
               onClick={() =>
-                trackEvent("preregistration_cta_clicked", {
+                trackEvent("registration_cta_clicked", {
                   edition: 2027,
                   location: "homepage_teaser",
                 })
               }
             >
-              Pre-Registration for the 5th Edition 2027
+              Registration for the 5th Edition 2027
               <ArrowRight className="h-4 w-4" />
             </Link>
           </Button>
