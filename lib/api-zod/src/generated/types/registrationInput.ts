@@ -35,4 +35,5 @@ export interface RegistrationInput {
   re_solutions: string;
   /** @minLength 1 */
   re_recommendations: string;
+  edition?: number;
 }

@@ -9,6 +9,7 @@ import type { RegistrationRegistrationType } from './registrationRegistrationTyp
 
 export interface Registration {
   id: number;
+  edition: number;
   company_name: string;
   company_office_number: string;
   company_address: string;

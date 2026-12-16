@@ -48,6 +48,7 @@ export interface RegistrationInput {
   re_solutions: string;
   /** @minLength 1 */
   re_recommendations: string;
+  edition?: number;
 }
 
 export type RegistrationRegistrationType =
@@ -62,6 +63,7 @@ export const RegistrationRegistrationType = {
 
 export interface Registration {
   id: number;
+  edition: number;
   company_name: string;
   company_office_number: string;
   company_address: string;

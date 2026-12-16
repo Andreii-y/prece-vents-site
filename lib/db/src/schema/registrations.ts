@@ -1,9 +1,17 @@
-import { boolean, pgTable, serial, text, timestamp } from "drizzle-orm/pg-core";
+import {
+  boolean,
+  integer,
+  pgTable,
+  serial,
+  text,
+  timestamp,
+} from "drizzle-orm/pg-core";
 import { createInsertSchema } from "drizzle-zod";
 import { z } from "zod/v4";
 
 export const registrationsTable = pgTable("registrations", {
   id: serial("id").primaryKey(),
+  edition: integer("edition").notNull().default(2026),
   company_name: text("company_name").notNull(),
   company_office_number: text("company_office_number").notNull(),
   company_address: text("company_address").notNull(),

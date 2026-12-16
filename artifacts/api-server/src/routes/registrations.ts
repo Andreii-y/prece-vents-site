@@ -61,9 +61,12 @@ router.post("/register", async (req, res): Promise<void> => {
     return;
   }
 
+  const edition = data.edition ?? 2027;
+
   const [inserted] = await db
     .insert(registrationsTable)
     .values({
+      edition,
       company_name: data.company_name,
       company_office_number: data.company_office_number,
       company_address: data.company_address,
@@ -84,7 +87,11 @@ router.post("/register", async (req, res): Promise<void> => {
     .returning();
 
   req.log.info(
-    { id: inserted.id, registration_type: inserted.registration_type },
+    {
+      id: inserted.id,
+      edition: inserted.edition,
+      registration_type: inserted.registration_type,
+    },
     "New registration",
   );
 
@@ -106,10 +113,11 @@ router.post("/register", async (req, res): Promise<void> => {
         await resend.emails.send({
           from: "Philippine Renewable Event Registration <notifications@prece-vents.ph>",
           to: recipients,
-          subject: `New PhREC 2026 Registration: ${inserted.full_name} (${inserted.registration_type})`,
+          subject: `[${inserted.edition} Edition] New PhREC Registration: ${inserted.full_name} (${inserted.registration_type})`,
           html: `
-            <h2>New Registration — 4th Philippine Renewable Energy Conference 2026</h2>
+            <h2>New Registration [${inserted.edition} Edition] — Philippine Renewable Energy Conference</h2>
             <table cellpadding="8" style="border-collapse:collapse;font-family:sans-serif;font-size:14px;">
+              <tr><td><strong>Edition</strong></td><td>${inserted.edition}</td></tr>
               <tr><td><strong>Full Name</strong></td><td>${inserted.full_name}</td></tr>
               <tr><td><strong>Job Title</strong></td><td>${inserted.job_title}</td></tr>
               <tr><td><strong>Company</strong></td><td>${inserted.company_name}</td></tr>

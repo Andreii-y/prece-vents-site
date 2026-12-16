@@ -158,11 +158,14 @@
                                     re_recommendations:
                                       type: string
                                       minLength: 1
+                                    edition:
+                                      type: number
 
                                 Registration:
                                   type: object
                                   required:
                                     - id
+                                    - edition
                                     - company_name
                                     - company_office_number
                                     - company_address
@@ -180,6 +183,8 @@
                                     - created_at
                                   properties:
                                     id:
+                                      type: number
+                                    edition:
                                       type: number
                                     company_name:
                                       type: string

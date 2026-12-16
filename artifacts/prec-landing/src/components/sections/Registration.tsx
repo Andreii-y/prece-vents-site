@@ -98,7 +98,7 @@ export function Registration() {
     const { recaptcha, ...submitData } = data;
 
     createRegistration.mutate(
-      { data: submitData },
+      { data: { ...submitData, edition: 2027 } },
       {
         onSuccess: () => {
           trackEvent("registration_completed", {

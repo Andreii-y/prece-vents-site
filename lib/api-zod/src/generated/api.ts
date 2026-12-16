@@ -45,10 +45,12 @@ export const CreateRegistrationBody = zod.object({
     ),
   re_solutions: zod.string().min(1),
   re_recommendations: zod.string().min(1),
+  edition: zod.number().optional(),
 });
 
 export const CreateRegistrationResponse = zod.object({
   id: zod.number(),
+  edition: zod.number(),
   company_name: zod.string(),
   company_office_number: zod.string(),
   company_address: zod.string(),
@@ -75,6 +77,7 @@ export const CreateRegistrationResponse = zod.object({
 
 export const ListRegistrationsResponseItem = zod.object({
   id: zod.number(),
+  edition: zod.number(),
   company_name: zod.string(),
   company_office_number: zod.string(),
   company_address: zod.string(),
