@@ -6,7 +6,6 @@ import { Introduction } from "@/components/sections/fifth-edition/Introduction";
 import { ConfirmedSponsors } from "@/components/sections/fifth-edition/ConfirmedSponsors";
 import { ConfirmedEventSupporters } from "@/components/sections/fifth-edition/ConfirmedEventSupporters";
 import {
-  EventsGalleryTeaser,
   PreRegistrationTeaser,
   PreviousSponsorsTeaser,
 } from "@/components/sections/fifth-edition/HomeTeasers";
@@ -51,7 +50,6 @@ export default function FifthEditionPage() {
 
         <Speakers />
         <PreviousSponsorsTeaser />
-        <EventsGalleryTeaser />
         <PreRegistrationTeaser />
         <PastEvents />
       </main>

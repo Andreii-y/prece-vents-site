@@ -4,7 +4,6 @@ import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
 import { trackEvent } from "@/lib/analytics";
 import { allSponsors } from "@/components/sections/fifth-edition/Sponsors";
-import { galleryImages } from "@/components/sections/fifth-edition/EventsGallery";
 
 export function PreRegistrationTeaser() {
   return (
@@ -102,65 +101,6 @@ export function PreviousSponsorsTeaser() {
               }
             >
               View All Previous Sponsors
-              <ArrowRight className="h-4 w-4" />
-            </Link>
-          </Button>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-export function EventsGalleryTeaser() {
-  const galleryList = galleryImages ? galleryImages.slice(0, 4) : [];
-
-  return (
-    <section className="py-20 bg-muted/30">
-      <div className="container mx-auto px-4 md:px-6">
-        <div className="max-w-3xl mx-auto text-center mb-10">
-          <div className="h-1 w-[120px] bg-[#002b49] mx-auto mb-6" />
-          <h2 className="text-3xl md:text-5xl font-display font-bold text-foreground">
-            Event Gallery
-          </h2>
-          <p className="mt-4 text-muted-foreground leading-7">
-            Take a look back at the people, conversations, and moments from
-            previous editions of the conference.
-          </p>
-        </div>
-
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-5xl mx-auto">
-          {galleryList.map((image, idx) => (
-            <div
-              key={image.url || idx}
-              className="aspect-[4/3] rounded-xl overflow-hidden border border-border bg-white shadow-sm"
-            >
-              <img
-                src={image.url}
-                srcSet={image.srcSet}
-                sizes="(min-width: 768px) 238px, calc(50vw - 24px)"
-                alt={image.alt}
-                width="960"
-                height="720"
-                loading="lazy"
-                decoding="async"
-                className="w-full h-full object-cover"
-              />
-            </div>
-          ))}
-        </div>
-
-        <div className="text-center mt-10">
-          <Button asChild variant="outline">
-            <Link
-              href="/events-gallery"
-              onClick={() =>
-                trackEvent("content_link_clicked", {
-                  destination: "events_gallery",
-                  location: "homepage_teaser",
-                })
-              }
-            >
-              View Full Gallery
               <ArrowRight className="h-4 w-4" />
             </Link>
           </Button>

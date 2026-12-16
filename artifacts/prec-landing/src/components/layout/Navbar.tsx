@@ -106,18 +106,20 @@ export function Navbar() {
               {item.label}
             </button>
           ))}
-          <Link
-            href="/events-gallery"
-            onClick={() =>
-              trackEvent("content_link_clicked", {
-                destination: "events_gallery",
-                location: "navbar",
-              })
-            }
-            className="whitespace-nowrap text-sm font-medium text-white/90 hover:text-white transition-colors tracking-wide"
-          >
-            Event Gallery
-          </Link>
+          {!isHomePage && (
+            <Link
+              href="/events-gallery"
+              onClick={() =>
+                trackEvent("content_link_clicked", {
+                  destination: "events_gallery",
+                  location: "navbar",
+                })
+              }
+              className="whitespace-nowrap text-sm font-medium text-white/90 hover:text-white transition-colors tracking-wide"
+            >
+              Event Gallery
+            </Link>
+          )}
         </nav>
 
         {!isArchivedEdition && (
